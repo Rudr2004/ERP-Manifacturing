@@ -1,0 +1,28 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "datum-site",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        ".claude/serve.py",
+        "5500"
+      ],
+      "port": 5500
+    },
+    {
+      "name": "mfg-site",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5600",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "D:/Salses/manufacturing-erp"
+      ],
+      "port": 5600
+    }
+  ]
+}

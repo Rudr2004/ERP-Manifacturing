@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manufacturing ERP Case Studies & Implementation Blueprints | DATUM by SoluLab</title>
+<meta name="description" content="How DATUM manufacturing ERP is applied to margin erosion, missed deliveries, blocked working capital, traceability and material shortages: six implementation blueprints with modules, rollout timelines and target KPIs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#14233C; --navy-2:#1E3254; --navy-3:#2A4270;
+  --red:#C52242; --red-d:#A31B37; --red-soft:#FBE9ED;
+  --bg:#F6F7FA; --white:#FFFFFF; --line:#E2E6EE; --line-2:#EEF1F6;
+  --ink:#14233C; --muted:#5B6678; --muted-2:#8A93A3;
+  --ok:#1F7A55; --ok-soft:#E6F3EC; --warn:#B7791F; --warn-soft:#FDF3E1;
+  --radius:14px; --shadow:0 10px 30px rgba(20,35,60,.08); --shadow-lg:0 24px 60px rgba(20,35,60,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);background:var(--white);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;margin:10px 0 14px}
+.lead{font-size:18px;color:var(--muted);max-width:720px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:14px 22px;font-weight:700;cursor:pointer;transition:.18s;white-space:nowrap}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 8px 20px rgba(197,34,66,.25)}
+.btn-red:hover{background:var(--red-d);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--navy);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--navy)}
+.btn-sm{padding:9px 14px;font-size:14px;border-radius:8px}
+section{padding:88px 0}
+.center{text-align:center}.center .lead{margin:0 auto}
+
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.logo-mark{width:34px;height:34px;border-radius:9px;background:var(--navy);display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800;position:relative}
+.logo-mark::after{content:"";position:absolute;right:-3px;bottom:-3px;width:11px;height:11px;border-radius:3px;background:var(--red)}
+.logo small{display:block;font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:-3px}
+.nav-links{display:flex;gap:26px;font-size:15px;font-weight:500;color:var(--muted)}
+.nav-links a:hover,.nav-links a.active{color:var(--navy)}
+.nav-links a.active{font-weight:700}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer}
+
+/* Hero */
+.hero{background:var(--navy);color:#fff;padding:80px 0 90px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 400px at 85% 10%,rgba(197,34,66,.28),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(42,66,112,.9),transparent 70%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hero .eyebrow{color:#FF8FA5}
+.hero h1{font-size:clamp(34px,4.6vw,54px);font-weight:800;margin:14px 0 20px}
+.hero h1 em{font-style:normal;color:#FF8FA5}
+.hero p{font-size:19px;color:#C9D2E3;max-width:580px}
+.hero-ctas{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.hero-ctas .btn-ghost{color:#fff;border-color:rgba(255,255,255,.3)}
+.hero-ctas .btn-ghost:hover{border-color:#fff}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hs{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:18px}
+.hs b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em}
+.hs span{font-size:13.5px;color:#C9D2E3}
+
+/* Matcher */
+.matcher{margin-top:-46px;position:relative;z-index:2}
+.m-card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-lg);padding:24px 26px;display:grid;grid-template-columns:auto 1fr 1fr auto;gap:16px;align-items:end}
+.m-card .m-t b{display:block;font-size:17px}
+.m-card .m-t span{font-size:13.5px;color:var(--muted)}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff;outline:none;transition:.15s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(20,35,60,.08)}
+.field .hint{font-weight:500;color:var(--muted-2)}
+
+/* Filters + grid */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 24px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:500;cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--navy)}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.cs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cs{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:.18s;cursor:pointer}
+.cs:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#cfd6e2}
+.cs.match{border-color:var(--red);box-shadow:0 0 0 3px rgba(197,34,66,.12)}
+.cs-top{background:var(--navy);color:#fff;padding:20px;position:relative;min-height:132px}
+.cs-top .seg{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#FF8FA5}
+.cs-top h3{font-size:19px;margin-top:8px}
+.cs-top .badge{position:absolute;top:16px;right:16px;background:var(--red);font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;display:none}
+.cs.match .badge{display:block}
+.cs-body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.cs-body p{font-size:14px;color:var(--muted);margin-bottom:14px}
+.cs-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.cs-metrics div{background:var(--bg);border-radius:10px;padding:10px 12px}
+.cs-metrics b{display:block;font-size:18px;font-weight:800}
+.cs-metrics span{font-size:12px;color:var(--muted)}
+.cs-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.tag.red{background:var(--red-soft);color:var(--red)}
+.tag.navy{background:#E8ECF4;color:var(--navy)}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.cs-link{margin-top:auto;font-weight:700;color:var(--red);font-size:14px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px;border:1.5px dashed var(--line);border-radius:14px}
+.note{font-size:13px;color:var(--muted);background:var(--bg);border-left:3px solid var(--navy);padding:12px 16px;border-radius:8px;margin-top:24px}
+
+/* Detail drawer */
+.overlay{position:fixed;inset:0;background:rgba(14,25,44,.55);z-index:80;opacity:0;pointer-events:none;transition:.2s}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(860px,100%);background:#fff;z-index:90;transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;box-shadow:var(--shadow-lg)}
+.drawer.open{transform:none}
+.d-head{background:var(--navy);color:#fff;padding:30px 34px 26px;position:relative}
+.d-head .seg{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#FF8FA5}
+.d-head h2{color:#fff;font-size:28px;margin:8px 0 10px}
+.d-head p{color:#C9D2E3;font-size:15px}
+.d-close{position:absolute;top:18px;right:18px;background:rgba(255,255,255,.12);border:0;color:#fff;width:36px;height:36px;border-radius:9px;font-size:20px;cursor:pointer}
+.d-profile{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.d-profile div{background:rgba(255,255,255,.08);border-radius:10px;padding:10px 12px}
+.d-profile span{display:block;font-size:11.5px;color:#C9D2E3;text-transform:uppercase;letter-spacing:.06em}
+.d-profile b{font-size:14.5px}
+.d-body{padding:28px 34px 40px}
+.d-sec{margin-bottom:30px}
+.d-sec h3{font-size:18px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.d-sec h3 .n{width:26px;height:26px;border-radius:7px;background:var(--red-soft);color:var(--red);font-size:13px;display:grid;place-items:center;font-weight:800}
+.d-sec p{color:var(--muted);font-size:15px}
+.pains{list-style:none;display:grid;gap:10px}
+.pains li{display:flex;gap:12px;border:1px solid var(--line);border-radius:11px;padding:12px 14px;font-size:14.5px}
+.pains li b{color:var(--red);font-size:13px;white-space:nowrap;min-width:110px}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted-2);font-weight:700;padding:8px;border-bottom:1px solid var(--line)}
+table.t td{padding:11px 8px;border-bottom:1px solid var(--line-2);vertical-align:top}
+.tbl-scroll{overflow-x:auto}
+.timeline{display:grid;gap:0;position:relative;margin-left:8px}
+.ph{position:relative;padding:0 0 18px 28px;border-left:2px solid var(--line)}
+.ph:last-child{border-left-color:transparent;padding-bottom:0}
+.ph::before{content:"";position:absolute;left:-8px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--red)}
+.ph b{font-size:15px}
+.ph .wk{font-size:12px;font-weight:700;color:var(--red);margin-left:8px}
+.ph p{font-size:14px;margin-top:2px}
+.kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kp{border:1px solid var(--line);border-radius:12px;padding:14px}
+.kp span{font-size:12.5px;color:var(--muted);font-weight:600}
+.kp b{display:block;font-size:22px;font-weight:800;margin:4px 0 2px}
+.kp small{font-size:12px;color:var(--muted)}
+.ai-box{background:var(--bg);border-radius:12px;padding:16px 18px}
+.ai-box ul{margin:8px 0 0 18px;color:var(--muted);font-size:14.5px;display:grid;gap:6px}
+.d-cta{background:var(--navy);color:#fff;border-radius:16px;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.d-cta b{font-size:18px}
+.d-cta p{color:#C9D2E3;font-size:14px}
+
+/* Approach */
+.approach{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+.ap{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.ap .n{font-size:13px;font-weight:800;color:var(--red);letter-spacing:.1em}
+.ap h3{font-size:18px;margin:8px 0}
+.ap p{font-size:14.5px;color:var(--muted)}
+
+/* Verified block */
+.verified{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
+.vbox{border:1.5px dashed #C9D1DE;border-radius:16px;padding:26px;background:#fff}
+.vbox h3{font-size:18px;margin-bottom:8px}
+.vbox p{font-size:14.5px;color:var(--muted)}
+.vbox ul{margin:12px 0 0 18px;color:var(--muted);font-size:14.5px;display:grid;gap:6px}
+
+/* Booking */
+.book{background:var(--navy);color:#fff}
+.book-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.book .eyebrow{color:#FF8FA5}
+.book h2{color:#fff}
+.book .lead{color:#C9D2E3}
+.book-list{list-style:none;margin-top:24px;display:grid;gap:12px;color:#DCE3F0}
+.book-list li::before{content:"✓";color:#FF8FA5;font-weight:800;margin-right:10px}
+.form-card{background:#fff;color:var(--ink);border-radius:18px;padding:28px;box-shadow:var(--shadow-lg)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-grid .full{grid-column:1/-1}
+.form-card .btn{width:100%;justify-content:center;margin-top:16px}
+.form-card small{display:block;color:var(--muted);font-size:12px;margin-top:10px;text-align:center}
+
+.faq{max-width:860px;margin:36px auto 0}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{font-weight:700;font-size:16.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";font-size:22px;color:var(--red);line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq details p{color:var(--muted);margin-top:10px;font-size:15px}
+
+footer{background:#0E192C;color:#9AA6BB;padding:40px 0;font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.foot a:hover{color:#fff}
+.foot-links{display:flex;gap:20px;flex-wrap:wrap}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(30px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;z-index:100;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.sticky-cta{display:none}
+
+@media (max-width:1000px){
+  .cs-grid{grid-template-columns:1fr 1fr}
+  .approach{grid-template-columns:1fr 1fr}
+  .m-card{grid-template-columns:1fr 1fr}
+  .m-card .m-t{grid-column:1/-1}
+}
+@media (max-width:860px){
+  .nav-links,.nav .btn-red{display:none}
+  .menu-btn{display:block}
+  .nav-links.open{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:#fff;padding:18px 24px;border-bottom:1px solid var(--line);gap:14px}
+  .hero .wrap,.book-grid,.verified{grid-template-columns:1fr}
+  .hero{padding:56px 0 80px}
+  section{padding:64px 0}
+  .d-profile,.kpi-grid{grid-template-columns:1fr 1fr}
+  .d-head,.d-body{padding-left:22px;padding-right:22px}
+  .pains li{flex-direction:column;gap:2px}
+  .sticky-cta{display:block;position:fixed;bottom:0;left:0;right:0;padding:10px 16px;background:#fff;border-top:1px solid var(--line);z-index:60}
+  .sticky-cta .btn{width:100%;justify-content:center}
+  footer{padding-bottom:90px}
+}
+@media (max-width:600px){
+  .cs-grid,.approach,.form-grid,.m-card{grid-template-columns:1fr}
+  .kpi-grid{grid-template-columns:1fr}
+}
+</style>
+<style id="vid-css">
+.vid{padding:80px 0;background:#fff}
+.vid-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:44px;align-items:center}
+.vid h2{font-size:clamp(26px,3vw,36px);font-weight:800;margin:10px 0 12px;letter-spacing:-.02em;line-height:1.15}
+.vid p.vl{color:#5B6678;font-size:16.5px}
+.vid ol{list-style:none;margin:20px 0 0;display:grid;gap:10px;counter-reset:c}
+.vid ol li{counter-increment:c;display:flex;gap:12px;align-items:center;font-weight:600;font-size:15px}
+.vid ol li::before{content:counter(c);flex:none;width:26px;height:26px;border-radius:7px;background:#FBE9ED;color:#C52242;display:grid;place-items:center;font-size:13px;font-weight:800}
+.vid-frame{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#14233C;border:0;width:100%;cursor:pointer;box-shadow:0 24px 60px rgba(20,35,60,.18);color:#fff;text-align:left;display:block;padding:0}
+.vid-frame::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 85% 10%,rgba(197,34,66,.45),transparent 60%),radial-gradient(60% 70% at 0% 100%,rgba(42,66,112,.95),transparent 70%)}
+.vid-frame .vgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:40px 40px}
+.vid-frame .vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:78px;height:78px;border-radius:50%;background:#C52242;display:grid;place-items:center;box-shadow:0 0 0 12px rgba(197,34,66,.25);transition:.2s}
+.vid-frame:hover .vplay{transform:translate(-50%,-50%) scale(1.07)}
+.vid-frame .vplay::after{content:"";border-left:24px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:6px}
+.vid-frame .vtop{position:absolute;top:16px;left:18px;right:18px;display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:700}
+.vid-frame .vbadge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 11px;letter-spacing:.04em}
+.vid-frame .vbadge.soon{background:#FF8FA5;color:#14233C;border-color:#FF8FA5}
+.vid-frame .vbot{position:absolute;left:20px;right:20px;bottom:18px}
+.vid-frame .vbot b{display:block;font-size:18px}
+.vid-frame .vbot span{font-size:13px;color:#C9D2E3}
+.vid-note{margin-top:12px;font-size:13.5px;color:#5B6678;display:none}
+.vid-note a{color:#C52242;font-weight:700}
+.vid-note.show{display:block}
+.vid-modal{position:fixed;inset:0;background:rgba(10,18,32,.82);z-index:200;display:none;align-items:center;justify-content:center;padding:24px}
+.vid-modal.open{display:flex}
+.vid-box{width:min(1000px,100%);aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;position:relative}
+.vid-box iframe,.vid-box video{width:100%;height:100%;border:0;display:block}
+.vid-x{position:absolute;top:18px;right:22px;background:#fff;color:#14233C;border:0;width:40px;height:40px;border-radius:50%;font-size:22px;font-weight:700;cursor:pointer}
+@media (max-width:860px){.vid{padding:56px 0}.vid-grid{grid-template-columns:1fr;gap:24px}.vid-frame .vplay{width:62px;height:62px}}
+</style>
+<style id="site-nav">
+.nav-links{align-items:center}
+.nav-links a.active{color:var(--navy);font-weight:700}
+.nav-links .dd{position:relative}
+.nav-links .dd>a::after{content:" \25BE";font-size:11px}
+.nav-links .dd-menu{display:none;position:absolute;top:100%;left:-14px;padding-top:14px;min-width:240px;z-index:60}
+.nav-links .dd-menu>div{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 24px 60px rgba(20,35,60,.16);padding:8px;display:flex;flex-direction:column}
+.nav-links .dd-menu a{padding:9px 12px;border-radius:8px;color:var(--ink,#14233C);font-size:14px;font-weight:500;white-space:nowrap}
+.nav-links .dd-menu a:hover,.nav-links .dd-menu a.active{background:#F6F7FA;color:var(--navy)}
+.nav-links .dd:hover .dd-menu,.nav-links .dd:focus-within .dd-menu{display:block}
+.nav-links.open{align-items:stretch;max-height:calc(100vh - 72px);overflow:auto}
+.nav-links.open .dd>a::after{content:""}
+.nav-links.open .dd-menu{display:block;position:static;padding:6px 0 0 14px;min-width:0}
+.nav-links.open .dd-menu>div{border:0;box-shadow:none;padding:0;background:none}
+.nav-links.open .dd-menu a{padding:6px 0;color:var(--muted)}
+</style>
+<style id="vid-portrait">.vid-box.portrait{aspect-ratio:9/16;width:auto;height:min(86vh,100%);max-width:100%}.vid-box.portrait video{object-fit:contain}</style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a href="index.html" class="logo">
+      <span class="logo-mark">D</span>
+      <span>DATUM<small>Manufacturing ERP</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="DATUM-Manufacturing-Capabilities.html">Platform</a>
+      <div class="dd"><a href="DATUM-Manufacturing-Solutions-by-Segment.html">Solutions</a><div class="dd-menu"><div><a href="DATUM-Manufacturing-Solutions-by-Segment.html">By manufacturing segment</a><a href="DATUM-Manufacturing-Solutions-by-Role.html">By business role</a><a href="DATUM-Manufacturing-Solutions-by-Challenge.html">By business challenge</a></div></div></div>
+      <a href="DATUM-Manufacturing-Use-Cases-v3.html">Use cases</a>
+      <a href="DATUM-Manufacturing-Interactive-Demo.html">Interactive demo</a>
+      <div class="dd"><a href="DATUM-Manufacturing-Case-Studies.html" class="active">Resources</a><div class="dd-menu"><div><a href="DATUM-Manufacturing-Case-Studies.html" class="active">Case studies</a><a href="DATUM-Manufacturing-ROI-Calculator.html">ROI calculator</a><a href="DATUM-Manufacturing-ERP-Readiness-Assessment.html">Readiness assessment</a><a href="DATUM-Manufacturing-Integrations.html">Integrations</a><a href="DATUM-Manufacturing-Security-Trust.html">Security &amp; trust</a><a href="DATUM-Manufacturing-FAQs.html">FAQs</a><a href="DATUM-Manufacturing-Brochure.html">Product brochure</a></div></div></div>
+      <a href="DATUM-Manufacturing-Pricing-Engagement.html">Pricing</a>
+    </nav>
+    <a href="#book" class="btn btn-red btn-sm">Book a tailored demo</a>
+    <button class="menu-btn" aria-label="Open menu" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">DATUM by SoluLab · Case studies</span>
+      <h1>How manufacturers like you <em>fix the problems that cost the most.</em></h1>
+      <p>Six implementation blueprints, one for each of the problems manufacturers raise most often. Each shows the starting situation, the DATUM modules involved, a realistic rollout plan and the KPIs we commit to measuring.</p>
+      <div class="hero-ctas">
+        <a href="#stories" class="btn btn-red">Find a scenario like mine →</a>
+        <a href="DATUM-Manufacturing-Interactive-Demo.html" class="btn btn-ghost">Try the interactive demo</a>
+      </div>
+    </div>
+    <div class="hero-stats" aria-label="Scope of the blueprints">
+      <div class="hs"><b>6</b><span>Manufacturing segments covered</span></div>
+      <div class="hs"><b>12</b><span>DATUM modules mapped to real workflows</span></div>
+      <div class="hs"><b>10–16</b><span>Weeks for a typical first phase</span></div>
+      <div class="hs"><b>30 min</b><span>To review the closest blueprint with you</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="matcher" id="stories">
+  <div class="wrap">
+    <form class="m-card" onsubmit="event.preventDefault();matchScenario()">
+      <div class="m-t"><b>Find the closest scenario</b><span>Pick your segment and challenge</span></div>
+      <div class="field"><label for="m-seg">Your segment</label>
+        <select id="m-seg">
+          <option value="">Any segment</option>
+          <option value="auto">Automotive components</option>
+          <option value="machinery">Industrial machinery</option>
+          <option value="plastics">Plastics & packaging</option>
+          <option value="food">Food & beverage</option>
+          <option value="electronics">Electrical & electronics</option>
+          <option value="chem">Chemicals & pharma</option>
+        </select></div>
+      <div class="field"><label for="m-ch">Biggest challenge</label>
+        <select id="m-ch">
+          <option value="">Any challenge</option>
+          <option value="margin">Margin erosion</option>
+          <option value="delays">Missed delivery dates</option>
+          <option value="inventory">Cash tied up in stock</option>
+          <option value="quality">Quality, traceability & compliance</option>
+          <option value="shortages">Material shortages</option>
+          <option value="visibility">No real-time visibility</option>
+        </select></div>
+      <button type="submit" class="btn btn-red">Show my match</button>
+    </form>
+  </div>
+</div>
+
+<section style="padding-top:56px">
+  <div class="wrap">
+    <span class="eyebrow">Implementation blueprints</span>
+    <h2>Six scenarios, from problem to measurable KPI</h2>
+    <p class="lead">Click any scenario to see the full blueprint: situation, root causes, modules, rollout timeline, AI use and target KPIs.</p>
+    <div class="filters" id="filters">
+      <button class="chip on" data-f="all">All</button>
+      <button class="chip" data-f="margin">Margin</button>
+      <button class="chip" data-f="delays">Delivery</button>
+      <button class="chip" data-f="inventory">Working capital</button>
+      <button class="chip" data-f="quality">Quality & traceability</button>
+      <button class="chip" data-f="shortages">Shortages</button>
+      <button class="chip" data-f="visibility">Visibility</button>
+    </div>
+    <div class="cs-grid" id="grid"></div>
+    <p class="note"><b>About these case studies.</b> Each blueprint is a composite scenario based on common patterns in its segment and on how we scope DATUM implementations. Company profiles are representative, not named clients, and KPI figures are the target ranges we plan against, not reported results. Named client stories with verified outcomes will be added here as they are approved for publication.</p>
+  </div>
+</section>
+
+<section style="background:var(--bg)">
+  <div class="wrap center">
+    <span class="eyebrow">How every engagement runs</span>
+    <h2>The same four steps behind every blueprint</h2>
+    <p class="lead">Each scenario follows a phased approach that delivers working modules early instead of a single go-live at the end.</p>
+    <div class="approach" style="text-align:left">
+      <div class="ap"><div class="n">01 · DISCOVER</div><h3>Baseline the problem</h3><p>Map the order-to-cash flow, collect 6–12 months of data and agree the 3–5 KPIs that define success.</p></div>
+      <div class="ap"><div class="n">02 · CONFIGURE</div><h3>Core ERP first</h3><p>Set up the ERPNext-based foundation: masters, BOMs, workstations, warehouses and accounting.</p></div>
+      <div class="ap"><div class="n">03 · EXTEND</div><h3>Close the gaps</h3><p>Add segment workflows, dashboards and integrations with machines, existing ERP, CRM or accounting.</p></div>
+      <div class="ap"><div class="n">04 · INTELLIGENCE</div><h3>Add AI where data allows</h3><p>Turn on forecasts, risk alerts and the assistant once there is enough clean history to validate them.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Verified client stories</span>
+    <h2>Want to speak with a manufacturer who has done this?</h2>
+    <p class="lead">Where clients agree to it, we arrange reference conversations during evaluation. Ask on your discovery call and we will match you with the most relevant reference available.</p>
+    <div class="verified">
+      <div class="vbox"><h3>What a published client story will include</h3><ul>
+        <li>Company profile and starting baseline</li>
+        <li>Modules implemented and timeline actually achieved</li>
+        <li>Before and after KPIs, measured on client data</li>
+        <li>Client quote and approval for publication</li>
+      </ul></div>
+      <div class="vbox"><h3>What you can get today</h3><ul>
+        <li>The blueprint closest to your plant, walked through live</li>
+        <li>A demo configured for your segment and challenge</li>
+        <li>A reference conversation, subject to availability</li>
+        <li>A phased scope with target KPIs for your business</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO PLACEHOLDER (overview): paste your YouTube, Vimeo or .mp4 link into data-video="" below -->
+<section class="vid" id="video" data-video="videos/DATUM_1min_Vertical.mp4" data-portrait="1" data-slot="overview">
+  <div class="wrap vid-grid">
+    <div>
+      <span class="eyebrow">Watch the overview</span>
+      <h2>How DATUM turns plant data into decisions.</h2>
+      <p class="vl">A one-minute overview of the problems DATUM solves and how a phased rollout delivers results.</p>
+      <ol><li>The problems manufacturers face</li><li>How DATUM sees, predicts and acts</li><li>How a phased rollout works</li></ol>
+    </div>
+    <div>
+      <button class="vid-frame" type="button" aria-label="Play video: DATUM in 1 minute">
+        <span class="vgrid"></span>
+        <span class="vtop"><span class="vbadge soon">Video coming soon</span><span class="vbadge">1:00</span></span>
+        <span class="vplay"></span>
+        <span class="vbot"><b>DATUM in 1 minute</b><span>DATUM by SoluLab</span></span>
+      </button>
+      <p class="vid-note" role="status">This video is being produced. Until then, <a href="#book">book a live demo</a> and we'll walk you through it personally.</p>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap book-grid">
+    <div>
+      <span class="eyebrow">Book your tailored demo</span>
+      <h2>Walk through the blueprint closest to your plant.</h2>
+      <p class="lead">Tell us which scenario fits. We'll come to the call with it adapted to your segment, systems and numbers.</p>
+      <ul class="book-list">
+        <li>Your closest blueprint, adapted to your operation</li>
+        <li>Target KPIs and a realistic timeline</li>
+        <li>Full ERP vs. AI layer over your current systems</li>
+        <li>A reference conversation where available</li>
+      </ul>
+    </div>
+    <form class="form-card" onsubmit="event.preventDefault();submitBooking()">
+      <div class="form-grid">
+        <div class="field"><label for="b-name">Full name *</label><input id="b-name" required maxlength="80"></div>
+        <div class="field"><label for="b-email">Work email *</label><input id="b-email" type="email" required maxlength="120"></div>
+        <div class="field"><label for="b-company">Company *</label><input id="b-company" required maxlength="80"></div>
+        <div class="field"><label for="b-phone">Phone <span class="hint">(optional)</span></label><input id="b-phone" type="tel" maxlength="30"></div>
+        <div class="field full"><label for="b-scenario">Scenario closest to yours</label><select id="b-scenario"></select></div>
+        <div class="field full"><label for="b-notes">What would you like to cover?</label><textarea id="b-notes" rows="3" maxlength="800" placeholder="Plants, current systems, timelines…"></textarea></div>
+      </div>
+      <button type="submit" class="btn btn-red">Request my tailored demo →</button>
+      <small>We reply within one business day. Your details are used only to arrange this call.</small>
+    </form>
+  </div>
+</section>
+
+<section id="faq" style="background:var(--bg)">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">Questions</span><h2>About these case studies</h2></div>
+    <div class="faq">
+      <details><summary>Are these real client case studies?</summary><p>They are composite implementation blueprints. Each one combines common patterns in its segment with the way we scope and phase DATUM projects. They are not named clients, and the KPI figures are target ranges, not reported results. Verified client stories will be published here once clients approve them.</p></details>
+      <details><summary>How are the target KPI ranges set?</summary><p>They come from the typical gap between a manufacturer's baseline and what becomes achievable once planning, costing and inventory run on connected data. For your project we set targets from your own baseline during discovery.</p></details>
+      <details><summary>My situation doesn't match any scenario exactly. Is that a problem?</summary><p>No. Most manufacturers combine two or three of these problems. The blueprints are starting points; the discovery call maps them to your actual processes.</p></details>
+      <details><summary>Can we start with one module instead of a full ERP?</summary><p>Yes. Several blueprints start with one problem area, or with an AI intelligence layer over an existing ERP, and expand once the first phase shows results.</p></details>
+      <details><summary>Can we speak with an existing client?</summary><p>Where clients agree, we arrange reference conversations during evaluation. Ask on your discovery call.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><b style="color:#fff">DATUM</b> by SoluLab · AI-powered manufacturing ERP</div>
+    <div class="foot-links">
+      <a href="index.html">Overview</a>
+      <a href="DATUM-Manufacturing-Capabilities.html">Platform</a>
+      <a href="DATUM-Manufacturing-Use-Cases-v3.html">Use cases</a>
+      <a href="DATUM-Manufacturing-Interactive-Demo.html">Interactive demo</a>
+      <a href="#book">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle"></aside>
+<div class="sticky-cta"><a href="#book" class="btn btn-red">Book a tailored demo</a></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const CASES=[
+ {id:'auto-margin',seg:'auto',segLabel:'Automotive components',ch:'margin',chLabel:'Margin erosion',
+  title:'Protecting margin on die-cast and machined parts',
+  teaser:'A two-plant Tier-2 supplier saw margins slip between quotation and dispatch as alloy prices, scrap and overtime rose.',
+  profile:{size:'≈ $60M revenue',plants:'2 plants',people:'≈ 450 people',systems:'Accounting + Excel'},
+  metrics:[['+2–4 pts','Target gross margin'],['−25–35%','Target scrap cost']],
+  situation:'Quotes were built on a standard cost sheet updated twice a year. Actual material, scrap and overtime costs were only visible at month-end close, by which time loss-making orders had already shipped.',
+  pains:[['Costing','No work-order-level actual cost; margin known only at month end'],['Materials','Alloy price increases not reflected in open orders or new quotes'],['Quality','Porosity scrap on die-cast parts not traced to cost or cause'],['Labour','Overtime booked to plant overhead, hiding its real drivers']],
+  modules:[['Manufacturing cost & margin','Work-order costing, quoted vs actual margin per order','Core + Extension'],['Procurement','Supplier price tracking and committed-cost exposure','Core'],['Quality','In-process inspection, NCR and scrap cost by defect','Core + Extension'],['AI alerts','Margin-at-risk forecast on open orders','AI']],
+  phases:[['Discover & baseline','Weeks 1–2','Cost structure, top 50 SKUs, 12 months of scrap and purchase data'],['Core ERP','Weeks 3–8','BOMs, routings, workstations, work orders, inventory and accounting'],['Costing & quality extensions','Weeks 9–12','Order margin dashboard, scrap costing, supplier price variance'],['AI margin alerts','Weeks 13–16','Forecast margin on open orders and alert the commercial owner']],
+  kpis:[['Gross margin','+2–4 pts','within 2 quarters'],['Scrap & rework cost','−25–35%','vs baseline'],['Quote turnaround','−40–60%','with live BOM cost'],['Month-end close','−3–5 days','for costing'],['Orders below target margin','Flagged before dispatch','not after'],['Purchase price variance','Visible weekly','by supplier']],
+  ai:['Forecasts final margin for each open order as costs are booked','Flags orders likely to fall below target margin and names the driver','Estimates the impact of supplier price increases on product margins']},
+ {id:'mach-delays',seg:'machinery',segLabel:'Industrial machinery',ch:'delays',chLabel:'Missed delivery dates',
+  title:'Hitting delivery dates on engineered-to-order equipment',
+  teaser:'A make-to-order machinery builder was missing one in four committed dates because design changes, sub-contracting and long-lead parts were tracked separately.',
+  profile:{size:'≈ $35M revenue',plants:'1 plant + vendors',people:'≈ 300 people',systems:'Legacy ERP + Excel'},
+  metrics:[['75% → 90%+','Target on-time delivery'],['−20–30%','Target lead time']],
+  situation:'Sales committed dates without a view of shop capacity. Engineering changes reached the floor late, sub-contracted machining was chased by phone, and long-lead items were ordered only after the design was frozen.',
+  pains:[['Planning','Delivery dates set without capacity or material checks'],['Engineering','Revisions reached the floor late, causing rework'],['Sub-contracting','No visibility of parts at vendor sites'],['Purchasing','Long-lead parts ordered too late']],
+  modules:[['Production planning','Capacity-based scheduling across workstations','Core'],['Engineering, BOM & ECR','Versioned BOMs and controlled change release','Core + Extension'],['Subcontracting','Job-work orders, supplied materials and reconciliation','Core'],['Order fulfilment','Capable-to-promise check before committing dates','Extension'],['AI delay prediction','Delivery-risk forecast for each project','AI']],
+  phases:[['Discover & baseline','Weeks 1–2','Order book, routings, vendor list, last 12 months of delivery performance'],['Core planning','Weeks 3–8','Projects, BOMs, work orders, subcontracting, purchasing'],['ECR & capable-to-promise','Weeks 9–12','Change workflow and date-commit check for sales'],['AI delivery risk','Weeks 13–16','Weekly risk scoring of each order with suggested recovery actions']],
+  kpis:[['On-time delivery','75% → 90%+','within 3 quarters'],['Manufacturing lead time','−20–30%','vs baseline'],['Rework from late ECOs','−50%+','vs baseline'],['Vendor WIP visibility','100% of jobs','tracked in system'],['Expedite costs','−30–40%','freight and overtime'],['Date-commit accuracy','Checked before quoting','every order']],
+  ai:['Predicts which orders will slip, using progress, material and capacity data','Recommends re-sequencing or alternate workstations for bottlenecks','Summarises project status for the weekly review']},
+ {id:'plastics-inventory',seg:'plastics',segLabel:'Plastics & packaging',ch:'inventory',chLabel:'Cash tied up in stock',
+  title:'Releasing cash locked in resin and finished goods',
+  teaser:'A packaging converter held over 100 days of stock "just in case" yet still ran short of key resins and fast-moving SKUs.',
+  profile:{size:'≈ $45M revenue',plants:'3 plants',people:'≈ 380 people',systems:'Accounting + Excel'},
+  metrics:[['−15–25%','Target inventory value'],['−20–30 days','Target inventory days']],
+  situation:'Each plant planned its own stock. Reorder levels were set years ago, transfers between plants were informal, and finished goods were produced to forecasts that sales rarely updated.',
+  pains:[['Inventory','Stock spread across 3 plants with no shared view'],['Planning','Static reorder levels; overproduction of slow SKUs'],['Purchasing','Emergency resin buys at premium prices'],['Finance','Working capital rising faster than sales']],
+  modules:[['Inventory & material management','Multi-warehouse stock, reorder levels, transfers, barcode movements','Core + Extension'],['Demand forecasting','Forecast by SKU and customer using order history and seasonality','AI'],['Procurement','Purchase recommendations from planned production','Core + AI'],['Finance & working capital','Working-capital dashboard across RM, WIP and FG','Extension']],
+  phases:[['Discover & baseline','Weeks 1–2','Stock ageing, consumption history, top-200 SKU analysis'],['Core inventory','Weeks 3–7','Warehouses, barcode movements, cycle counts, inter-plant transfers'],['Planning & purchasing','Weeks 8–11','MRP, reorder policies and purchase recommendations'],['AI forecasting','Weeks 12–15','SKU-level forecasts and excess-stock recommendations']],
+  kpis:[['Inventory value','−15–25%','within 2–3 quarters'],['Days inventory outstanding','−20–30 days','vs baseline'],['Stock-outs on A-class SKUs','−40–60%','vs baseline'],['Emergency purchases','−50%','by value'],['Inventory accuracy','95%+','with cycle counts'],['Obsolete stock','Identified monthly','with action plan']],
+  ai:['Forecasts demand by SKU and customer, highlighting forecast changes','Recommends safety stock and reorder levels for each item','Flags slow-moving and obsolete stock with suggested actions']},
+ {id:'food-quality',seg:'food',segLabel:'Food & beverage',ch:'quality',chLabel:'Quality, traceability & compliance',
+  title:'Batch traceability and audit-ready quality records',
+  teaser:'A snacks and beverages manufacturer needed hours to trace a batch and days to prepare for customer and regulatory audits.',
+  profile:{size:'≈ $30M revenue',plants:'2 plants',people:'≈ 500 people',systems:'Paper QC + Excel'},
+  metrics:[['Hours → minutes','Target batch trace time'],['−50–70%','Target audit preparation']],
+  situation:'Quality checks were recorded on paper, batch numbers were written manually and lot links between raw material, production and dispatch lived in separate spreadsheets.',
+  pains:[['Traceability','Tracing a finished batch back to supplier lots took hours'],['Quality','Inspection results on paper; trends invisible'],['Compliance','Audit preparation took days of manual work'],['Shelf life','Near-expiry stock found too late']],
+  modules:[['Quality management','Incoming, in-process and final inspection templates','Core + Extension'],['Batch traceability','Batch and expiry tracking from receipt to dispatch','Core'],['Compliance reporting','Approval trails and audit report packs','Extension'],['AI defect analysis','Defect trends and root-cause suggestions','AI']],
+  phases:[['Discover & baseline','Weeks 1–2','Quality plans, audit requirements, batch flow mapping'],['Core batch & inventory','Weeks 3–7','Batch-tracked items, expiry, warehouse locations'],['Quality & compliance','Weeks 8–12','Inspection templates, NCR/CAPA, audit packs, tablet data entry'],['AI quality insights','Weeks 13–15','Defect trend analysis and early warnings']],
+  kpis:[['Batch trace time','Hours → minutes','forward and backward'],['Audit preparation time','−50–70%','vs baseline'],['Near-expiry write-offs','−30–50%','vs baseline'],['Inspection records','100% digital','with approvals'],['Customer complaints','−20–30%','within a year'],['First-pass yield','+2–5 pts','vs baseline']],
+  ai:['Spots defect trends by line, shift, supplier and recipe','Suggests likely root causes when an NCR is raised','Warns about stock approaching expiry against open orders']},
+ {id:'elec-shortages',seg:'electronics',segLabel:'Electrical & electronics',ch:'shortages',chLabel:'Material shortages',
+  title:'Ending line stoppages caused by component shortages',
+  teaser:'An electronics assembler lost production days every month waiting for components, while its stores held millions in the wrong parts.',
+  profile:{size:'≈ $50M revenue',plants:'1 plant',people:'≈ 350 people',systems:'Legacy ERP'},
+  metrics:[['−50–70%','Target shortage stoppages'],['+15–20 pts','Target supplier OTD']],
+  situation:'Material planning ran on weekly spreadsheet exports. Supplier lead times were not tracked, so long-lead ICs were ordered late and lines stopped while other components piled up.',
+  pains:[['Planning','MRP run weekly in Excel; no projected availability'],['Suppliers','No lead-time or on-time tracking by supplier'],['Production','Lines stopped for missing parts'],['Inventory','High value of slow-moving components']],
+  modules:[['Material requirements planning','Projected availability and shortage alerts','Core + Extension'],['Procurement & supplier management','Supplier scorecards, RFQ comparison, PO tracking','Core + Extension'],['Production planning','Schedule only work orders with material ready','Core'],['AI supplier risk','Delivery-risk prediction for critical POs','AI']],
+  phases:[['Discover & baseline','Weeks 1–2','BOMs, supplier lead times, 12 months of PO history'],['Core MRP','Weeks 3–8','Items, BOMs, MRP, purchase orders, receipts'],['Supplier management','Weeks 9–12','Scorecards, RFQ comparison, escalation workflow'],['AI risk alerts','Weeks 13–16','Supplier delay prediction and shortage early warnings']],
+  kpis:[['Stoppages from shortages','−50–70%','vs baseline'],['Supplier on-time delivery','+15–20 pts','within a year'],['Emergency purchases','−40–60%','by value'],['Component inventory','−10–20%','by value'],['MRP cycle','Weekly → daily','automated'],['Single-source risk','Mapped','for all critical parts']],
+  ai:['Predicts which purchase orders will arrive late','Warns of shortages days before the line is affected','Highlights single-source dependencies and qualified alternatives']},
+ {id:'chem-visibility',seg:'chem',segLabel:'Chemicals & pharma',ch:'visibility',chLabel:'No real-time visibility',
+  title:'A management command center over an existing ERP',
+  teaser:'A multi-plant chemicals group kept its ERP but needed one view of margin, production and cash instead of weekly spreadsheet packs.',
+  profile:{size:'≈ $120M revenue',plants:'4 plants',people:'≈ 900 people',systems:'SAP / Oracle-class ERP'},
+  metrics:[['Weekly → daily','Target reporting cycle'],['−60–80%','Target report preparation']],
+  situation:'Each plant sent spreadsheets to head office every week. By the time leadership saw margin, yield or receivables problems, they were two to three weeks old. Replacing the ERP was not an option.',
+  pains:[['Reporting','Leadership packs built manually every week'],['Visibility','No cross-plant comparison of yield, OEE or cost'],['Decisions','Problems found after financial damage'],['Data','Answers needed analyst time, even for simple questions']],
+  modules:[['AI intelligence layer','DATUM connected to the existing ERP through integrations','Extension'],['Management command center','Live KPIs for margin, production, inventory and cash','Extension'],['Cross-plant benchmarking','Plant-by-plant performance comparison','Extension'],['Conversational assistant','Permission-controlled questions over ERP data','AI']],
+  phases:[['Discover & data mapping','Weeks 1–3','KPI definitions, data sources, access model'],['Integrations','Weeks 4–8','Connectors to ERP, MES and accounting data'],['Command center','Weeks 9–12','Executive and plant dashboards, cross-plant benchmarks'],['AI alerts & assistant','Weeks 13–16','Proactive risk alerts and the conversational assistant']],
+  kpis:[['Reporting cycle','Weekly → daily','for leadership KPIs'],['Report preparation','−60–80%','analyst time'],['Risk resolution time','−30–50%','vs baseline'],['Plants benchmarked','All 4','on common KPIs'],['ERP replaced','None','existing ERP retained'],['Self-serve questions','Answered in seconds','with permissions']],
+  ai:['Sends proactive alerts on margin, production, inventory and cash risks','Answers leadership questions from permission-controlled ERP data','Explains what changed week on week, by plant']}
+];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let filter='all',matchId=null;
+
+function render(){
+  const list=CASES.filter(c=>filter==='all'||c.ch===filter);
+  $('grid').innerHTML=list.length?list.map(c=>`
+    <article class="cs ${c.id===matchId?'match':''}" data-id="${c.id}" tabindex="0" role="button" aria-label="Open blueprint: ${esc(c.title)}">
+      <div class="cs-top"><span class="badge">Closest match</span><div class="seg">${esc(c.segLabel)}</div><h3>${esc(c.title)}</h3></div>
+      <div class="cs-body">
+        <p>${esc(c.teaser)}</p>
+        <div class="cs-metrics">${c.metrics.map(m=>`<div><b>${esc(m[0])}</b><span>${esc(m[1])}</span></div>`).join('')}</div>
+        <div class="cs-tags"><span class="tag red">${esc(c.chLabel)}</span><span class="tag navy">${c.modules.length} modules</span><span class="tag navy">${esc(c.phases[c.phases.length-1][1].replace('Weeks ','~').split('–')[1]||'')} weeks</span></div>
+        <span class="cs-link">Read the blueprint →</span>
+      </div>
+    </article>`).join(''):'<div class="empty">No scenarios for this filter yet.</div>';
+  document.querySelectorAll('.cs').forEach(el=>{
+    el.addEventListener('click',()=>openCase(el.dataset.id));
+    el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCase(el.dataset.id)}});
+  });
+}
+document.querySelectorAll('#filters .chip').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#filters .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');filter=b.dataset.f;render();
+}));
+
+function matchScenario(){
+  const seg=$('m-seg').value,ch=$('m-ch').value;
+  let best=null,score=-1;
+  CASES.forEach(c=>{const s=(c.ch===ch?2:0)+(c.seg===seg?1:0);if(s>score){score=s;best=c}});
+  if(!seg&&!ch){toast('Pick a segment or a challenge');return}
+  matchId=best.id;filter='all';
+  document.querySelectorAll('#filters .chip').forEach(x=>x.classList.toggle('on',x.dataset.f==='all'));
+  render();$('b-scenario').value=best.id;
+  const el=document.querySelector(`.cs[data-id="${best.id}"]`);el.scrollIntoView({behavior:'smooth',block:'center'});
+  toast(score>=2?'Closest match found':'No exact match — this is the nearest scenario');
+}
+
+let lastFocus=null;
+function openCase(id){
+  const c=CASES.find(x=>x.id===id);if(!c)return;
+  lastFocus=document.activeElement;
+  const typeTag=t=>t==='AI'?'red':t.includes('AI')?'warn':t==='Core'?'ok':'navy';
+  $('drawer').innerHTML=`
+    <div class="d-head">
+      <button class="d-close" aria-label="Close" onclick="closeCase()">×</button>
+      <div class="seg">${esc(c.segLabel)} · ${esc(c.chLabel)}</div>
+      <h2 id="dTitle">${esc(c.title)}</h2>
+      <p>${esc(c.teaser)}</p>
+      <div class="d-profile">${[['Size',c.profile.size],['Footprint',c.profile.plants],['Workforce',c.profile.people],['Starting systems',c.profile.systems]].map(p=>`<div><span>${p[0]}</span><b>${esc(p[1])}</b></div>`).join('')}</div>
+    </div>
+    <div class="d-body">
+      <div class="d-sec"><h3><span class="n">1</span>The situation</h3><p>${esc(c.situation)}</p></div>
+      <div class="d-sec"><h3><span class="n">2</span>Root causes</h3><ul class="pains">${c.pains.map(p=>`<li><b>${esc(p[0])}</b><span>${esc(p[1])}</span></li>`).join('')}</ul></div>
+      <div class="d-sec"><h3><span class="n">3</span>What DATUM puts in place</h3><div class="tbl-scroll"><table class="t"><tr><th>Module</th><th>What it does here</th><th>Type</th></tr>
+        ${c.modules.map(m=>`<tr><td><b>${esc(m[0])}</b></td><td>${esc(m[1])}</td><td><span class="tag ${typeTag(m[2])}">${esc(m[2])}</span></td></tr>`).join('')}</table></div>
+        <p style="font-size:12.5px;margin-top:8px">Core = ERPNext functionality, configured · Extension = dashboards, workflows or integrations we build · AI = developed and validated on client data.</p></div>
+      <div class="d-sec"><h3><span class="n">4</span>Rollout plan</h3><div class="timeline">${c.phases.map(p=>`<div class="ph"><b>${esc(p[0])}</b><span class="wk">${esc(p[1])}</span><p>${esc(p[2])}</p></div>`).join('')}</div></div>
+      <div class="d-sec"><h3><span class="n">5</span>Target KPIs</h3><div class="kpi-grid">${c.kpis.map(k=>`<div class="kp"><span>${esc(k[0])}</span><b>${esc(k[1])}</b><small>${esc(k[2])}</small></div>`).join('')}</div>
+        <p style="font-size:12.5px;margin-top:8px">Target ranges we plan against for this scenario, not reported results. Your targets are set from your own baseline.</p></div>
+      <div class="d-sec"><h3><span class="n">6</span>Where AI helps</h3><div class="ai-box"><b style="font-size:14.5px">Once enough clean history is available, DATUM AI:</b><ul>${c.ai.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div></div>
+      <div class="d-cta"><div><b>Does this look like your plant?</b><p>We'll walk through this blueprint adapted to your operation.</p></div>
+        <button class="btn btn-red" onclick="bookFor('${c.id}')">Discuss this scenario →</button></div>
+    </div>`;
+  $('drawer').classList.add('open');$('overlay').classList.add('open');document.body.style.overflow='hidden';
+  $('drawer').scrollTop=0;$('drawer').querySelector('.d-close').focus();
+  setHash('#case-'+id);
+}
+function setHash(h){try{history.replaceState(null,'',h||(location.pathname+location.search))}catch(e){}}
+function closeCase(){
+  $('drawer').classList.remove('open');$('overlay').classList.remove('open');document.body.style.overflow='';
+  setHash('');
+  if(lastFocus)lastFocus.focus();
+}
+function bookFor(id){closeCase();$('b-scenario').value=id;$('book').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('b-name').focus({preventScroll:true}),600)}
+$('overlay').addEventListener('click',closeCase);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('drawer').classList.contains('open'))closeCase()});
+
+$('b-scenario').innerHTML=CASES.map(c=>`<option value="${c.id}">${esc(c.segLabel)}: ${esc(c.title)}</option>`).join('')+'<option value="other">None of these / a mix</option>';
+
+function submitBooking(){
+  const name=$('b-name').value.trim(),email=$('b-email').value.trim(),co=$('b-company').value.trim();
+  if(!name||!email||!co){toast('Please fill in the required fields');return}
+  const sc=$('b-scenario');
+  const body=`Name: ${name}\nEmail: ${email}\nCompany: ${co}\nPhone: ${$('b-phone').value.trim()||'-'}\nClosest scenario: ${sc.options[sc.selectedIndex].text}\n\nNotes: ${$('b-notes').value.trim()||'-'}`;
+  window.location.href=`mailto:scaling@solulab.com?subject=${encodeURIComponent('DATUM Manufacturing demo request: '+co)}&body=${encodeURIComponent(body)}`;
+  toast('Opening your email app with the request…');
+}
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
+
+render();
+// Deep links for outbound: #case-<id> opens a blueprint; ?segment=&challenge= preselects the matcher
+(function(){
+  const q=new URLSearchParams(location.search);
+  if(q.get('segment'))$('m-seg').value=q.get('segment');
+  if(q.get('challenge'))$('m-ch').value=q.get('challenge');
+  if(q.get('segment')||q.get('challenge'))matchScenario();
+  const h=location.hash.match(/^#case-([\w-]+)/);if(h)openCase(h[1]);
+})();
+</script>
+<script id="vid-js">
+(function(){
+  function embed(u){
+    var m;
+    if(/\.(mp4|webm)(\?|#|$)/i.test(u))return {t:'v',src:u,start:(typeof t==='number'?t:0)};
+    if(!/^https?:\/\//i.test(u))return null;
+    if((m=u.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/)))return {t:'if',src:'https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1&rel=0'};
+    if((m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/)))return {t:'if',src:'https://player.vimeo.com/video/'+m[1]+'?autoplay=1'};
+    if(/\.(mp4|webm)(\?|$)/i.test(u))return {t:'v',src:u};
+    return {t:'if',src:u};
+  }
+  var modal=document.createElement('div');modal.className='vid-modal';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label','Video player');
+  modal.innerHTML='<button class="vid-x" aria-label="Close video">\u00d7</button><div class="vid-box"></div>';
+  document.body.appendChild(modal);
+  var box=modal.querySelector('.vid-box');
+  function close(){modal.classList.remove('open');box.innerHTML=''}
+  modal.addEventListener('click',function(e){if(e.target===modal||e.target.classList.contains('vid-x'))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))close()});
+  document.querySelectorAll('.vid').forEach(function(sec){
+    var url=(sec.dataset.video||'').trim(),e=url&&embed(url),btn=sec.querySelector('.vid-frame'),note=sec.querySelector('.vid-note');
+    if(e){var b=sec.querySelector('.vbadge.soon');if(b){b.textContent='Watch now';b.classList.remove('soon')}}
+    btn.addEventListener('click',function(){
+      if(!e){note.classList.add('show');return}
+      box.innerHTML='';box.classList.toggle('portrait',sec.dataset.portrait==='1');
+      var el;
+      if(e.t==='v'){el=document.createElement('video');el.controls=true;el.autoplay=true;el.playsInline=true;el.preload='auto'}
+      else{el=document.createElement('iframe');el.allow='autoplay; fullscreen; picture-in-picture';el.allowFullscreen=true;el.title=btn.querySelector('b').textContent}
+      el.src=e.src;box.appendChild(el);modal.classList.add('open');
+    });
+  });
+})();
+</script>
+</body>
+</html>

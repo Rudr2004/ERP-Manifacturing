@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DATUM Manufacturing ERP | Page index</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:#F6F7FA;color:#14233C;line-height:1.5}
+.hero{background:#14233C;color:#fff;padding:48px 24px 90px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 350px at 90% 0%,rgba(197,34,66,.35),transparent 60%)}
+.in{max-width:1100px;margin:0 auto;position:relative}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+.mark{width:34px;height:34px;border-radius:9px;background:#fff;color:#14233C;display:grid;place-items:center;font-weight:800;position:relative}
+.mark::after{content:"";position:absolute;right:-3px;bottom:-3px;width:11px;height:11px;border-radius:3px;background:#C52242}
+h1{font-size:clamp(28px,4vw,40px);margin:28px 0 8px;letter-spacing:-.02em}
+.hero p{color:#C9D2E3}
+.grid{max-width:1100px;margin:-60px auto 60px;padding:0 24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;position:relative}
+a.card{background:#fff;border:1px solid #E2E6EE;border-radius:14px;padding:18px;text-decoration:none;color:inherit;box-shadow:0 10px 30px rgba(20,35,60,.06);transition:.15s;display:block}
+a.card:hover{border-color:#C52242;transform:translateY(-2px)}
+.n{font-size:12px;font-weight:800;color:#C52242;letter-spacing:.08em}
+.card b{display:block;font-size:16px;margin:4px 0}
+.card span{font-size:13.5px;color:#5B6678}
+.card.missing{opacity:.55}
+.card.missing .n::after{content:" · NOT IN FOLDER YET";color:#8A93A3}
+</style>
+</head>
+<body>
+<div class="hero"><div class="in">
+  <div class="logo"><span class="mark">D</span>DATUM Manufacturing ERP</div>
+  <h1>Website pages for review</h1>
+  <p>Internal index of every DATUM page. Click a card to open it.</p>
+</div></div>
+<div class="grid" id="grid"></div>
+<script>
+const P=[
+ ['01','index.html','Homepage','Overview and main conversion page'],
+ ['02','DATUM-Manufacturing-Capabilities.html','Capabilities','Platform modules and AI'],
+ ['03','DATUM-Manufacturing-Use-Cases-v3.html','Use cases','Real-world scenarios'],
+ ['04','DATUM-Manufacturing-Interactive-Demo.html','Interactive demo','Personalised mock workspace'],
+ ['05','DATUM-Manufacturing-Case-Studies.html','Case studies','Six implementation blueprints'],
+ ['06','DATUM-Manufacturing-ROI-Calculator.html','ROI calculator','Profit impact and payback'],
+ ['07','DATUM-Manufacturing-Solutions-by-Segment.html','Solutions by segment','Seven manufacturing segments'],
+ ['08','DATUM-Manufacturing-Solutions-by-Role.html','Solutions by role','Seven leadership roles'],
+ ['09','DATUM-Manufacturing-Solutions-by-Challenge.html','Solutions by challenge','Symptom check and fixes'],
+ ['10','DATUM-Manufacturing-ERP-Readiness-Assessment.html','Readiness assessment','18-question scored assessment'],
+ ['11','DATUM-Manufacturing-Integrations.html','Integrations','Patterns and system catalogue'],
+ ['12','DATUM-Manufacturing-Security-Trust.html','Security & trust','Controls, deployment, AI safety'],
+ ['13','DATUM-Manufacturing-Pricing-Engagement.html','Pricing & engagement','Models and scope estimator'],
+ ['14','DATUM-Manufacturing-FAQs.html','FAQs','45 searchable answers'],
+ ['15','DATUM-Manufacturing-Brochure.html','Brochure','Seven-page A4, download as PDF']
+];
+document.getElementById('grid').innerHTML=P.map(p=>`<a class="card" href="${p[1]}" data-f="${p[1]}"><div class="n">PAGE ${p[0]}</div><b>${p[2]}</b><span>${p[3]}</span></a>`).join('');
+// Grey out pages that aren't in the folder yet (works when served over http)
+document.querySelectorAll('.card').forEach(c=>fetch(c.dataset.f,{method:'HEAD'}).then(r=>{if(!r.ok)c.classList.add('missing')}).catch(()=>{}));
+</script>
+</body>
+</html>

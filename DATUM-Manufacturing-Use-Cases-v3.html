@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>20 Manufacturing ERP Use Cases | DATUM by SoluLab</title>
+<meta name="description" content="20 manufacturing ERP use cases from quoting to cash: planning, shop floor, inventory, purchasing, quality, maintenance and finance, each with the KPIs it moves and where AI helps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#14233C; --navy-2:#1E3254; --navy-3:#2A4270;
+  --red:#C52242; --red-d:#A31B37; --red-soft:#FBE9ED; --pink:#FF8FA5;
+  --bg:#F6F7FA; --line:#E2E6EE; --line-2:#EEF1F6;
+  --ink:#14233C; --muted:#5B6678; --muted-2:#8A93A3;
+  --shadow:0 10px 30px rgba(20,35,60,.08); --shadow-lg:0 24px 60px rgba(20,35,60,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;margin:10px 0 14px}
+.lead{font-size:18px;color:var(--muted);max-width:720px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:14px 22px;font-weight:700;cursor:pointer;transition:.18s;white-space:nowrap}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 8px 20px rgba(197,34,66,.25)}
+.btn-red:hover{background:var(--red-d);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--navy);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--navy)}
+.btn-light{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.3)}
+.btn-light:hover{border-color:#fff}
+.btn-sm{padding:9px 14px;font-size:14px;border-radius:8px}
+section{padding:80px 0}
+.alt{background:var(--bg)}
+.center{text-align:center}.center .lead{margin:0 auto}
+
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.logo-mark{width:34px;height:34px;border-radius:9px;background:var(--navy);display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800;position:relative}
+.logo-mark::after{content:"";position:absolute;right:-3px;bottom:-3px;width:11px;height:11px;border-radius:3px;background:var(--red)}
+.logo small{display:block;font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:-3px}
+.nav-links{display:flex;gap:22px;font-size:15px;font-weight:500;color:var(--muted)}
+.nav-links a:hover,.nav-links a.active{color:var(--navy)}
+.nav-links a.active{font-weight:700}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer}
+
+.hero{background:var(--navy);color:#fff;padding:68px 0 76px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 400px at 85% 10%,rgba(197,34,66,.28),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(42,66,112,.9),transparent 70%)}
+.hero .wrap{position:relative}
+.hero .eyebrow{color:var(--pink)}
+.hero h1{font-size:clamp(34px,4.6vw,54px);font-weight:800;margin:14px 0 18px;max-width:900px}
+.hero h1 em{font-style:normal;color:var(--pink)}
+.hero p{font-size:19px;color:#C9D2E3;max-width:740px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.stage-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:38px}
+.stage-strip button{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:14px;color:#fff;text-align:left;cursor:pointer;transition:.15s}
+.stage-strip button:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+.stage-strip b{display:block;font-size:22px}
+.stage-strip span{font-size:13px;color:#C9D2E3}
+
+/* Filters */
+.filters{position:sticky;top:72px;z-index:40;background:#fff;border-bottom:1px solid var(--line);padding:12px 0}
+.f-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.f-row input[type=search]{flex:1;min-width:220px;border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;outline:none}
+.f-row input[type=search]:focus{border-color:var(--navy)}
+.f-row select{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;font-weight:600;font-size:14px}
+.ai-tg{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px}
+.ai-tg input{accent-color:var(--red)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chips button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer}
+.chips button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:26px 0 16px}
+.meta p{font-size:14px;color:var(--muted)}
+.meta button{background:none;border:0;color:var(--red);font-weight:700;font-size:14px;cursor:pointer}
+
+/* Cards */
+.ucs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.uc{border:1px solid var(--line);border-radius:16px;background:#fff;display:flex;flex-direction:column;transition:.18s}
+.uc:hover{box-shadow:var(--shadow)}
+.uc.flash{box-shadow:0 0 0 3px rgba(197,34,66,.3)}
+.uc-h{padding:20px 22px 0}
+.uc-tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.uc-tags .n{font-size:12px;font-weight:800;color:var(--muted-2);margin-right:4px}
+.tag{font-size:11.5px;font-weight:700;border-radius:6px;padding:3px 8px;background:var(--bg);color:var(--navy-3)}
+.tag.ai{background:var(--navy);color:#fff}
+.tag.ai::before{content:"✧ ";color:var(--pink)}
+.uc h3{font-size:18.5px;margin:10px 0 8px}
+.uc .chal{font-size:14.5px;color:var(--muted)}
+.uc .chal b{color:var(--ink)}
+.uc details{padding:0 22px}
+.uc summary{list-style:none;cursor:pointer;font-size:14px;font-weight:700;color:var(--red);padding:12px 0}
+.uc summary::-webkit-details-marker{display:none}
+.uc summary::after{content:" ↓"}
+.uc details[open] summary::after{content:" ↑"}
+.uc ol{margin:0 0 12px 18px;display:grid;gap:6px}
+.uc ol li{font-size:14px}
+.uc .who{font-size:13.5px;color:var(--muted);margin-bottom:12px}
+.uc .who b{color:var(--ink)}
+.kpis{display:flex;gap:6px;flex-wrap:wrap;padding:0 22px 14px}
+.kpis span{font-size:12px;font-weight:700;background:var(--red-soft);color:var(--red);border-radius:7px;padding:4px 9px}
+.uc-f{margin-top:auto;border-top:1px solid var(--line-2);padding:12px 22px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.uc-f a{font-size:13.5px;font-weight:700;color:var(--navy-3)}
+.uc-f a:hover{color:var(--red)}
+.add{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:6px 11px;font-size:13px;font-weight:700;cursor:pointer;color:var(--navy)}
+.add:hover{border-color:var(--navy)}
+.add.on{background:var(--red);border-color:var(--red);color:#fff}
+.none{grid-column:1/-1;text-align:center;border:1.5px dashed var(--line);border-radius:14px;padding:36px;color:var(--muted)}
+.none b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}
+
+/* Shortlist bar */
+.slbar{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;border-radius:14px;padding:10px 10px 10px 18px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow-lg);z-index:70;transition:.25s;max-width:calc(100% - 32px)}
+.slbar.show{transform:translateX(-50%)}
+.slbar span{font-size:14px;font-weight:600;white-space:nowrap}
+.slbar b{color:var(--pink)}
+
+/* Bundles */
+.bund{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}
+.bd{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column}
+.bd.feat{border:2px solid var(--red)}
+.bd .k{font-size:12px;font-weight:800;color:var(--red);letter-spacing:.08em;text-transform:uppercase}
+.bd h3{font-size:20px;margin:6px 0 8px}
+.bd p{font-size:14.5px;color:var(--muted)}
+.bd ul{list-style:none;margin:14px 0 18px;display:grid;gap:7px;flex:1}
+.bd li{font-size:14px;padding-left:20px;position:relative}
+.bd li::before{content:"✓";position:absolute;left:0;color:var(--red);font-weight:800}
+.bd .btn{justify-content:center}
+
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:32px}
+.tl{background:var(--navy);color:#fff;border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:8px}
+.tl h3{font-size:20px}
+.tl p{color:#C9D2E3;font-size:15px;flex:1}
+.tl .btn{align-self:flex-start;margin-top:8px}
+
+/* Booking */
+.book{background:var(--navy);color:#fff}
+.book-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.book .eyebrow{color:var(--pink)}
+.book h2{color:#fff}
+.book .lead{color:#C9D2E3}
+.book-list{list-style:none;margin-top:24px;display:grid;gap:12px;color:#DCE3F0}
+.book-list li::before{content:"✓";color:var(--pink);font-weight:800;margin-right:10px}
+.form-card{background:#fff;color:var(--ink);border-radius:18px;padding:28px;box-shadow:var(--shadow-lg)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-grid .full{grid-column:1/-1}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:6px}
+.field input,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff;outline:none;transition:.15s}
+.field input:focus,.field textarea:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(20,35,60,.08)}
+.field .hint{font-weight:500;color:var(--muted-2)}
+.sl-box{background:var(--bg);border-radius:10px;padding:12px 14px;font-size:13.5px;color:var(--muted);min-height:46px}
+.sl-box ul{list-style:none;display:grid;gap:4px}
+.sl-box li{display:flex;justify-content:space-between;gap:10px;color:var(--ink);font-weight:600}
+.sl-box li button{background:none;border:0;color:var(--muted-2);cursor:pointer;font-size:16px;line-height:1}
+.form-card .btn{width:100%;justify-content:center;margin-top:16px}
+.form-card small{display:block;color:var(--muted);font-size:12px;margin-top:10px;text-align:center}
+
+footer{background:#0E192C;color:#9AA6BB;padding:40px 0;font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.foot a:hover{color:#fff}
+.foot-links{display:flex;gap:20px;flex-wrap:wrap}
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%) translateY(30px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;z-index:100;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.sticky-cta{display:none}
+
+@media (max-width:960px){
+  .ucs,.bund,.tools{grid-template-columns:1fr}
+  .stage-strip{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:860px){
+  .nav-links,.nav .btn-red{display:none}
+  .menu-btn{display:block}
+  .nav-links.open{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:#fff;padding:18px 24px;border-bottom:1px solid var(--line);gap:14px}
+  .book-grid{grid-template-columns:1fr}
+  section{padding:60px 0}
+  .filters{position:static}
+  .sticky-cta{display:block;position:fixed;bottom:0;left:0;right:0;padding:10px 16px;background:#fff;border-top:1px solid var(--line);z-index:60}
+  .sticky-cta .btn{width:100%;justify-content:center}
+  .slbar{bottom:76px}
+  footer{padding-bottom:90px}
+}
+@media (max-width:600px){
+  .stage-strip{grid-template-columns:1fr 1fr}
+  .form-grid{grid-template-columns:1fr}
+  .f-row select,.ai-tg{flex:1}
+  .slbar{left:12px;right:12px;max-width:none;transform:translateY(160px);justify-content:space-between;padding-left:14px}
+  .slbar.show{transform:none}
+  .slbar .btn{padding:9px 12px}
+  .slbar .long{display:none}
+}
+</style>
+<style id="site-nav">
+.nav-links{align-items:center}
+.nav-links a.active{color:var(--navy);font-weight:700}
+.nav-links .dd{position:relative}
+.nav-links .dd>a::after{content:" \25BE";font-size:11px}
+.nav-links .dd-menu{display:none;position:absolute;top:100%;left:-14px;padding-top:14px;min-width:240px;z-index:60}
+.nav-links .dd-menu>div{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 24px 60px rgba(20,35,60,.16);padding:8px;display:flex;flex-direction:column}
+.nav-links .dd-menu a{padding:9px 12px;border-radius:8px;color:var(--ink,#14233C);font-size:14px;font-weight:500;white-space:nowrap}
+.nav-links .dd-menu a:hover,.nav-links .dd-menu a.active{background:#F6F7FA;color:var(--navy)}
+.nav-links .dd:hover .dd-menu,.nav-links .dd:focus-within .dd-menu{display:block}
+.nav-links.open{align-items:stretch;max-height:calc(100vh - 72px);overflow:auto}
+.nav-links.open .dd>a::after{content:""}
+.nav-links.open .dd-menu{display:block;position:static;padding:6px 0 0 14px;min-width:0}
+.nav-links.open .dd-menu>div{border:0;box-shadow:none;padding:0;background:none}
+.nav-links.open .dd-menu a{padding:6px 0;color:var(--muted)}
+</style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a href="index.html" class="logo">
+      <span class="logo-mark">D</span>
+      <span>DATUM<small>Manufacturing ERP</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="DATUM-Manufacturing-Capabilities.html">Platform</a>
+      <div class="dd"><a href="DATUM-Manufacturing-Solutions-by-Segment.html">Solutions</a><div class="dd-menu"><div><a href="DATUM-Manufacturing-Solutions-by-Segment.html">By manufacturing segment</a><a href="DATUM-Manufacturing-Solutions-by-Role.html">By business role</a><a href="DATUM-Manufacturing-Solutions-by-Challenge.html">By business challenge</a></div></div></div>
+      <a href="DATUM-Manufacturing-Use-Cases-v3.html" class="active">Use cases</a>
+      <a href="DATUM-Manufacturing-Interactive-Demo.html">Interactive demo</a>
+      <div class="dd"><a href="DATUM-Manufacturing-Case-Studies.html">Resources</a><div class="dd-menu"><div><a href="DATUM-Manufacturing-Case-Studies.html">Case studies</a><a href="DATUM-Manufacturing-ROI-Calculator.html">ROI calculator</a><a href="DATUM-Manufacturing-ERP-Readiness-Assessment.html">Readiness assessment</a><a href="DATUM-Manufacturing-Integrations.html">Integrations</a><a href="DATUM-Manufacturing-Security-Trust.html">Security &amp; trust</a><a href="DATUM-Manufacturing-FAQs.html">FAQs</a><a href="DATUM-Manufacturing-Brochure.html">Product brochure</a></div></div></div>
+      <a href="DATUM-Manufacturing-Pricing-Engagement.html">Pricing</a>
+    </nav>
+    <a href="#book" class="btn btn-red btn-sm">Book a demo</a>
+    <button class="menu-btn" aria-label="Open menu" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">DATUM by SoluLab · 20 manufacturing use cases</span>
+    <h1>Every workflow from <em>first quote to final payment</em>, in one system.</h1>
+    <p>Twenty real workflows across sales, planning, the shop floor, supply, quality, maintenance and finance. Each shows the problem, how DATUM handles it, who uses it and the KPIs it moves.</p>
+    <div class="hero-cta">
+      <a href="#list" class="btn btn-red">Browse the use cases ↓</a>
+      <a href="DATUM-Manufacturing-Interactive-Demo.html" class="btn btn-light">Try the interactive demo</a>
+    </div>
+    <div class="stage-strip" id="stageStrip"></div>
+  </div>
+</section>
+
+<div class="filters" id="list">
+  <div class="wrap">
+    <div class="f-row">
+      <input id="q" type="search" placeholder="Search use cases, e.g. scrap, MRP, traceability" maxlength="60" aria-label="Search use cases">
+      <select id="team" aria-label="Filter by team"></select>
+      <label class="ai-tg"><input type="checkbox" id="aiOnly">AI-assisted only</label>
+    </div>
+    <div class="chips" id="stageChips" role="group" aria-label="Filter by stage"></div>
+  </div>
+</div>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="meta"><p id="count"></p><button id="clear" hidden onclick="resetFilters()">Clear filters</button></div>
+    <div class="ucs" id="ucs" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">Where to start</span><h2>Most requested starting points</h2>
+    <p class="lead">Most manufacturers don't switch on all 20 workflows on day one. They start with the bundle that fixes their most expensive problem, then add the rest in phases.</p></div>
+    <div class="bund" id="bundles"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">Next step</span><h2>Size the impact, then check your readiness</h2></div>
+    <div class="tools">
+      <div class="tl"><h3>ROI calculator</h3><p>Estimate what fixing scrap, stock, downtime and delays is worth in profit, cash and payback, using your own numbers.</p><a href="DATUM-Manufacturing-ROI-Calculator.html" class="btn btn-red btn-sm">Calculate ROI →</a></div>
+      <div class="tl"><h3>Readiness assessment</h3><p>18 questions across strategy, processes, data, systems, people and budget, with the implementation path that fits you.</p><a href="DATUM-Manufacturing-ERP-Readiness-Assessment.html" class="btn btn-light btn-sm">Check readiness →</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap book-grid">
+    <div>
+      <span class="eyebrow">Book a demo</span>
+      <h2>See your workflows running on your own products and plants.</h2>
+      <p class="lead">Shortlist the use cases that matter to you and we'll walk through exactly those, configured for your segment.</p>
+      <ul class="book-list">
+        <li>Only the workflows you shortlisted</li>
+        <li>Your segment's terms, products and reports</li>
+        <li>Which bundle to start with, and why</li>
+        <li>A realistic first-phase timeline</li>
+      </ul>
+    </div>
+    <form class="form-card" onsubmit="event.preventDefault();submitBooking()">
+      <div class="form-grid">
+        <div class="field"><label for="b-name">Full name *</label><input id="b-name" required maxlength="80" autocomplete="name"></div>
+        <div class="field"><label for="b-email">Work email *</label><input id="b-email" type="email" required maxlength="120" autocomplete="email"></div>
+        <div class="field full"><label for="b-company">Company *</label><input id="b-company" required maxlength="80" autocomplete="organization"></div>
+        <div class="field full"><label>Your shortlisted use cases</label><div class="sl-box" id="slBox"></div></div>
+        <div class="field full"><label for="b-msg">Anything else? <span class="hint">(optional)</span></label><textarea id="b-msg" rows="3" maxlength="800" placeholder="Segment, plants, current systems…"></textarea></div>
+      </div>
+      <button type="submit" class="btn btn-red">Request my tailored demo →</button>
+      <small>We reply within one business day. Your details are used only to arrange your demo.</small>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><b style="color:#fff">DATUM</b> by SoluLab · AI-powered manufacturing ERP</div>
+    <div class="foot-links">
+      <a href="index.html">Overview</a>
+      <a href="DATUM-Manufacturing-Capabilities.html">Capabilities</a>
+      <a href="DATUM-Manufacturing-Case-Studies.html">Blueprints</a>
+      <a href="DATUM-Manufacturing-Pricing-Engagement.html">Pricing</a>
+      <a href="#book">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<div class="slbar" id="slbar"><span><b id="slN">0</b> shortlisted</span><a href="#book" class="btn btn-red btn-sm">Book a demo<span class="long"> of these</span> →</a></div>
+<div class="sticky-cta"><a href="#book" class="btn btn-red">Book a tailored demo</a></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const STAGES={sell:['Sell & plan','📋'],source:['Source & stock','📦'],make:['Make','🏭'],qm:['Quality & maintain','✅'],fin:['Finance & insight','💰']};
+const TEAMS={leadership:'Leadership',sales:'Sales',ops:'Operations & planning',plant:'Plant & shop floor',supply:'Supply chain',quality:'Quality',maint:'Maintenance',finance:'Finance'};
+const C='DATUM-Manufacturing-Capabilities.html#';
+// id, stage, ai, title, challenge, steps[4], who, teams[], kpis[], module[id,label]
+const UC=[
+ ['costed-quotes','sell',true,'Costed quoting and price checks',
+  'A sales engineer quotes a repeat part at last year\'s price, but resin is up 9% and the order ships at a 4% margin instead of 18%.',
+  ['Build the quote from the BOM, routing and current purchase prices.','DATUM adds labour, machine and overhead rates by work centre.','AI flags any line priced below current cost or target margin.','A manager approves exceptions, and the quote converts to an order in one click.'],
+  'Sales, estimating, finance',['sales','finance'],['Quote margin vs target','Quote turnaround time','Win rate'],['sales','Sales & orders']],
+ ['promise-dates','sell',true,'Realistic delivery promise dates',
+  'Sales promises two weeks because "it\'s usually two weeks", but Line 2 is full and a key component has six days of cover.',
+  ['Check available-to-promise stock and open work orders.','Check capacity on the work centres the order needs.','AI suggests a realistic date and the risk behind it.','Sales confirms the date, and the customer gets an accurate promise.'],
+  'Sales, planners, customer service',['sales','ops'],['On-time delivery','Promise date accuracy','Expedite costs'],['sales','Sales & orders']],
+ ['demand-forecast','sell',true,'Demand forecasting',
+  'Planners guess next quarter\'s volumes from a spreadsheet, so the plant over-builds one product and runs short of another.',
+  ['Combine order history, open orders and customer schedules.','AI forecasts demand by item, customer and season.','Planners review and adjust the forecast with known events.','The approved forecast drives MRP and purchasing.'],
+  'Planners, sales, supply chain',['ops','sales','supply'],['Forecast accuracy','Stockouts','Finished-goods inventory days'],['planning','Planning & MRP']],
+ ['mrp','sell',false,'MRP and material planning',
+  'Buyers re-key the production plan into purchase requests, and a missed sub-assembly component stops final assembly for a day.',
+  ['Explode multi-level BOMs against demand and stock.','Net requirements against open POs and work orders.','Generate suggested purchase and work orders with dates.','Planners release them, and changes re-plan automatically.'],
+  'Planners, buyers',['ops','supply'],['Material shortages','Planning time per week','Schedule adherence'],['planning','Planning & MRP']],
+ ['capacity-schedule','sell',true,'Capacity planning and scheduling',
+  'A rush order is squeezed onto the injection line, and three other jobs quietly slip past their ship dates.',
+  ['See load by machine and shift on a schedule board.','Drag jobs between machines or test what-if scenarios.','AI warns when a change will overload a line or break a promise date.','The released schedule goes to supervisors and job cards.'],
+  'Planners, plant heads',['ops','plant'],['Capacity utilisation','Schedule adherence','Changeover time'],['planning','Planning & MRP']],
+
+ ['supplier-risk','source',true,'Purchasing and supplier risk',
+  'A resin delivery slips four days. Nobody notices until the line runs dry and three customer orders are late.',
+  ['Create POs from MRP suggestions with approval by value.','Suppliers confirm dates on a portal or by email.','AI predicts late deliveries and the orders they will affect.','Buyers expedite or switch to an approved alternate supplier.'],
+  'Buyers, supply chain managers',['supply'],['Supplier on-time rate','Late-delivery impact','Expedite costs'],['purchasing','Purchasing']],
+ ['landed-cost','source',false,'Landed cost and price variance',
+  'Imported components look cheap on the PO, but freight and duty add 14% and the product\'s standard cost is now wrong.',
+  ['Record freight, duty and handling against receipts.','DATUM allocates landed cost to each item.','Price variance against standard is posted automatically.','Finance reviews variance and updates standards.'],
+  'Buyers, cost accountants',['supply','finance'],['Purchase price variance','Landed cost accuracy','Margin by product'],['purchasing','Purchasing']],
+ ['inventory-optimise','source',true,'Inventory optimisation',
+  '$400K of stock hasn\'t moved in four months, while the line keeps waiting for one fast-moving part.',
+  ['Classify items by value and movement.','AI recommends safety stock and reorder points from real demand.','Flag slow and dead stock with suggested actions.','Planners approve new levels, and purchasing follows them.'],
+  'Supply chain, finance, planners',['supply','finance'],['Inventory days','Slow-moving stock value','Stockouts'],['inventory','Inventory']],
+ ['barcode-warehouse','source',false,'Barcode receiving, picking and transfers',
+  'Stock records say 500 units, the shelf has 320, and a picker grabs the wrong batch for a customer order.',
+  ['Receive against POs by scanning labels.','Pick and issue to work orders by scan, with batch checks.','Transfer between warehouses and plants with full history.','Cycle counts keep records and shelves in step.'],
+  'Storekeepers, warehouse teams',['supply','plant'],['Stock accuracy','Picking errors','Count variance'],['inventory','Inventory']],
+
+ ['shop-floor','make',false,'Digital job cards and shop-floor tracking',
+  'Paper job cards reach the office a day late, so supervisors find out about yesterday\'s problems tomorrow.',
+  ['Operators start and stop jobs on a tablet or by scanning.','Output, scrap and downtime are captured with reasons.','Supervisors see live progress by line and shift.','Actual time and material post to the job cost automatically.'],
+  'Operators, supervisors, plant heads',['plant'],['Data entry time','Reporting delay','Labour efficiency'],['production','Production']],
+ ['oee','make',true,'OEE and downtime analysis',
+  'The plant "feels busy", but nobody can say how much capacity is lost to changeovers, minor stops and slow running.',
+  ['Capture run time, stops and output from job cards or machines.','DATUM calculates availability, performance and quality.','AI ranks the biggest losses and their causes.','Teams target the top loss each week and track the gain.'],
+  'Plant heads, operations, maintenance',['plant','ops','maint'],['OEE','Unplanned downtime','Changeover time'],['production','Production']],
+ ['scrap-rework','make',true,'Scrap and rework control',
+  'Scrap on one line doubles after a tooling change, and finance only sees it in the month-end variance.',
+  ['Record scrap and rework at the operation with reason codes.','Compare actual scrap to the standard by job and line.','AI alerts supervisors when scrap drifts and suggests likely causes.','Quality opens a non-conformance if needed, with cost captured.'],
+  'Supervisors, quality, finance',['plant','quality','finance'],['Scrap rate','Rework hours','Cost of poor quality'],['production','Production']],
+ ['subcontracting','make',false,'Subcontracting and outside operations',
+  'Parts go out for plating on a delivery note, and nobody knows how many are at the supplier or when they\'re due back.',
+  ['Create subcontract orders from the routing.','Issue materials to the subcontractor with tracking.','Receive finished parts back against the order.','Subcontract cost posts to the job automatically.'],
+  'Planners, buyers, stores',['ops','supply'],['Subcontract lead time','Stock at suppliers','Job cost accuracy'],['production','Production']],
+
+ ['inspections','qm',false,'Inspections and non-conformance',
+  'Inspection results sit in binders, so it takes days to see that the same defect has appeared on four lots.',
+  ['Define inspection plans for incoming, in-process and final checks.','Record results on a tablet with pass or fail rules.','Failures raise a non-conformance with containment steps.','CAPA actions are assigned and tracked to closure.'],
+  'Quality inspectors, quality managers',['quality'],['First-pass yield','NCR closure time','Defects by cause'],['quality','Quality']],
+ ['traceability','qm',false,'Lot traceability and recall readiness',
+  'A customer reports a defect. Tracing which raw material lots went into which shipments takes three people two days.',
+  ['Record batches and serials at receipt, production and dispatch.','DATUM builds forward and backward genealogy automatically.','Trace any lot to its materials, machines and customers in seconds.','Export the trace for customers or auditors.'],
+  'Quality, customer service, compliance',['quality'],['Trace time','Recall scope','Audit findings'],['quality','Quality']],
+ ['supplier-quality','qm',true,'Supplier quality monitoring',
+  'One supplier\'s material is slowly drifting out of spec, but each lot passes inspection on its own.',
+  ['Record incoming inspection results by supplier and lot.','Build supplier quality scorecards automatically.','AI spots trends across lots before they fail.','Quality holds deliveries or raises a supplier corrective action.'],
+  'Quality, purchasing',['quality','supply'],['Supplier PPM','Incoming rejection rate','Supplier corrective actions'],['quality','Quality']],
+ ['predictive-maint','qm',true,'Preventive and predictive maintenance',
+  'A press fails mid-shift, the schedule collapses, and the breakdown costs three days of output.',
+  ['Set preventive schedules by time, cycles or meter readings.','Log breakdowns with causes, parts and costs.','AI uses history and machine signals to flag likely failures.','Planners schedule maintenance around production.'],
+  'Maintenance, plant heads, planners',['maint','plant'],['Unplanned downtime','MTBF','Maintenance cost per unit'],['maintenance','Maintenance']],
+
+ ['job-costing','fin',true,'Real-time job costing and margin',
+  'Finance finds out a product line lost money three weeks after month-end, too late to re-price or fix the process.',
+  ['Post actual material, labour and machine time to each job as it happens.','Compare actual to standard cost by job, product and customer.','AI explains what drove each variance.','Finance and sales act on pricing and process while the job is live.'],
+  'CFO, cost accountants, CEO',['finance','leadership'],['Gross margin by product','Cost variance','Days to close'],['costing','Costing & finance']],
+ ['cash-receivables','fin',false,'Cash, receivables and working capital',
+  'Shipped orders wait days for invoices, and nobody can say how much cash is tied up in stock and receivables right now.',
+  ['Invoice automatically on dispatch.','Track receivables by customer with ageing.','See working capital across stock, receivables and payables.','Forecast cash from open orders and POs.'],
+  'CFO, finance team',['finance'],['Days sales outstanding','Cash conversion cycle','Invoice delay'],['costing','Costing & finance']],
+ ['exec-ai','fin',true,'Executive dashboards and AI briefings',
+  'The leadership meeting starts with 20 minutes of arguing about whose numbers are right.',
+  ['One command center for all plants, from the same data.','Role dashboards for finance, operations, supply and quality.','A daily AI briefing on the biggest risks and changes.','Leaders ask DATUM questions and get answers with sources.'],
+  'CEO, leadership team',['leadership','finance','ops'],['Time to decision','Reporting effort','KPI visibility'],['ai','AI & reporting']]
+];
+const BUNDLES=[
+ {k:'Most common start',h:'Margin control',p:'For manufacturers whose biggest worry is profit they can\'t see.',ids:['costed-quotes','job-costing','scrap-rework','landed-cost'],feat:true},
+ {k:'For late deliveries',h:'Plan-to-ship',p:'For plants where shortages and schedule changes cause late orders.',ids:['promise-dates','mrp','capacity-schedule','supplier-risk']},
+ {k:'For cash and stock',h:'Stock-to-cash',p:'For businesses with cash tied up in inventory and receivables.',ids:['inventory-optimise','demand-forecast','barcode-warehouse','cash-receivables']}
+];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let stage='all';const SL=new Set();
+
+$('stageStrip').innerHTML=Object.entries(STAGES).map(([k,v])=>`<button type="button" data-s="${k}"><b>${UC.filter(u=>u[1]===k).length}</b><span>${v[1]} ${esc(v[0])}</span></button>`).join('');
+document.querySelectorAll('#stageStrip button').forEach(b=>b.addEventListener('click',()=>{stage=b.dataset.s;render();$('list').scrollIntoView({behavior:'smooth'})}));
+$('team').innerHTML='<option value="">All teams</option>'+Object.entries(TEAMS).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('');
+
+function render(){
+  $('stageChips').innerHTML=`<button type="button" data-s="all" class="${stage==='all'?'on':''}">All stages</button>`+Object.entries(STAGES).map(([k,v])=>`<button type="button" data-s="${k}" class="${stage===k?'on':''}">${esc(v[0])}</button>`).join('');
+  document.querySelectorAll('#stageChips button').forEach(b=>b.addEventListener('click',()=>{stage=b.dataset.s;render()}));
+  const q=$('q').value.trim().toLowerCase(),team=$('team').value,ai=$('aiOnly').checked;
+  const list=UC.filter(u=>(stage==='all'||u[1]===stage)&&(!team||u[7].includes(team))&&(!ai||u[2])&&(!q||(u[3]+' '+u[4]+' '+u[5].join(' ')+' '+u[8].join(' ')).toLowerCase().includes(q)));
+  const filtered=stage!=='all'||team||ai||q;
+  $('clear').hidden=!filtered;
+  $('count').textContent=filtered?`Showing ${list.length} of ${UC.length} use cases`:`All ${UC.length} use cases`;
+  $('ucs').innerHTML=list.length?list.map(u=>{const n=UC.indexOf(u)+1;return `<article class="uc" id="uc-${u[0]}">
+    <div class="uc-h"><div class="uc-tags"><span class="n">${String(n).padStart(2,'0')}</span><span class="tag">${esc(STAGES[u[1]][0])}</span>${u[2]?'<span class="tag ai">AI-assisted</span>':''}</div>
+    <h3>${esc(u[3])}</h3><p class="chal"><b>The challenge:</b> ${esc(u[4])}</p></div>
+    <details><summary>How DATUM handles it</summary><ol>${u[5].map(s=>`<li>${esc(s)}</li>`).join('')}</ol><p class="who"><b>Who uses it:</b> ${esc(u[6])}</p></details>
+    <div class="kpis">${u[8].map(k=>`<span>${esc(k)}</span>`).join('')}</div>
+    <div class="uc-f"><a href="${C}${u[9][0]}">${esc(u[9][1])} module →</a><button type="button" class="add ${SL.has(u[0])?'on':''}" data-id="${u[0]}">${SL.has(u[0])?'✓ Shortlisted':'+ Shortlist'}</button></div>
+  </article>`}).join(''):`<div class="none"><b>No use cases match these filters</b>Try fewer filters, or tell us your workflow in the form below.<br><br><button class="btn btn-ghost btn-sm" type="button" onclick="resetFilters()">Clear filters</button></div>`;
+  document.querySelectorAll('#ucs .add').forEach(b=>b.addEventListener('click',()=>toggle(b.dataset.id)));
+}
+function resetFilters(){stage='all';$('q').value='';$('team').value='';$('aiOnly').checked=false;render()}
+let st;$('q').addEventListener('input',()=>{clearTimeout(st);st=setTimeout(render,120)});
+$('team').addEventListener('change',render);$('aiOnly').addEventListener('change',render);
+
+function title(id){return UC.find(u=>u[0]===id)[3]}
+function toggle(id,force){
+  if(force===true)SL.add(id);else if(SL.has(id))SL.delete(id);else SL.add(id);
+  document.querySelectorAll(`.add[data-id="${id}"]`).forEach(b=>{b.classList.toggle('on',SL.has(id));b.textContent=SL.has(id)?'✓ Shortlisted':'+ Shortlist'});
+  updSL();
+}
+function updSL(){
+  $('slN').textContent=SL.size;$('slbar').classList.toggle('show',SL.size>0);
+  $('slBox').innerHTML=SL.size?`<ul>${[...SL].map(id=>`<li>${esc(title(id))}<button type="button" aria-label="Remove ${esc(title(id))}" data-rm="${id}">×</button></li>`).join('')}</ul>`:'None yet. Use "+ Shortlist" on any use case, or pick a starting bundle.';
+  document.querySelectorAll('[data-rm]').forEach(b=>b.addEventListener('click',()=>toggle(b.dataset.rm)));
+}
+
+$('bundles').innerHTML=BUNDLES.map((b,i)=>`<div class="bd ${b.feat?'feat':''}"><span class="k">${esc(b.k)}</span><h3>${esc(b.h)}</h3><p>${esc(b.p)}</p>
+  <ul>${b.ids.map(id=>`<li>${esc(title(id))}</li>`).join('')}</ul><button type="button" class="btn ${b.feat?'btn-red':'btn-ghost'} btn-sm" data-b="${i}">Demo this bundle →</button></div>`).join('');
+document.querySelectorAll('[data-b]').forEach(b=>b.addEventListener('click',()=>{BUNDLES[+b.dataset.b].ids.forEach(id=>toggle(id,true));$('book').scrollIntoView({behavior:'smooth'});toast('Bundle added to your shortlist')}));
+
+// Deep links: #uc-<id> opens a use case; ?stage=make&team=quality&ai=1 pre-filters
+(function(){
+  const p=new URLSearchParams(location.search);
+  if(STAGES[p.get('stage')])stage=p.get('stage');
+  if(TEAMS[p.get('team')])$('team').value=p.get('team');
+  if(p.get('ai')==='1')$('aiOnly').checked=true;
+  render();updSL();
+  const m=location.hash.match(/^#uc-([\w-]+)/);
+  if(m){const el=$('uc-'+m[1]);if(el){el.querySelector('details').open=true;el.classList.add('flash');setTimeout(()=>window.scrollTo({top:el.getBoundingClientRect().top+scrollY-150,behavior:'instant'}),50);setTimeout(()=>el.classList.remove('flash'),2200)}}
+})();
+
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
+function submitBooking(){
+  const name=$('b-name').value.trim(),email=$('b-email').value.trim(),co=$('b-company').value.trim();
+  if(!name||!email||!co){toast('Please fill in the required fields');return}
+  const body=`Name: ${name}\nEmail: ${email}\nCompany: ${co}\n\nShortlisted use cases:\n${[...SL].map(id=>'- '+title(id)).join('\n')||'- None selected'}\n\nNotes: ${$('b-msg').value.trim()||'-'}`;
+  window.location.href=`mailto:scaling@solulab.com?subject=${encodeURIComponent('DATUM Manufacturing use-case demo request: '+co)}&body=${encodeURIComponent(body)}`;
+  toast('Opening your email app with the request…');
+}
+</script>
+</body>
+</html>

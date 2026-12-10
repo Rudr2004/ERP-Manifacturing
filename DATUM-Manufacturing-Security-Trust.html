@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Security & Trust | DATUM Manufacturing ERP by SoluLab</title>
+<meta name="description" content="How DATUM protects manufacturing data: role-based access, encryption, audit trails, deployment options, backups, permission-aware AI and answers to common security questionnaire items.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#14233C; --navy-2:#1E3254; --navy-3:#2A4270;
+  --red:#C52242; --red-d:#A31B37; --red-soft:#FBE9ED;
+  --bg:#F6F7FA; --white:#FFFFFF; --line:#E2E6EE; --line-2:#EEF1F6;
+  --ink:#14233C; --muted:#5B6678; --muted-2:#8A93A3;
+  --radius:14px; --shadow:0 10px 30px rgba(20,35,60,.08); --shadow-lg:0 24px 60px rgba(20,35,60,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);background:var(--white);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;margin:10px 0 14px}
+.lead{font-size:18px;color:var(--muted);max-width:720px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:14px 22px;font-weight:700;cursor:pointer;transition:.18s;white-space:nowrap}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 8px 20px rgba(197,34,66,.25)}
+.btn-red:hover{background:var(--red-d);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--navy);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--navy)}
+.btn-sm{padding:9px 14px;font-size:14px;border-radius:8px}
+section{padding:88px 0}
+.center{text-align:center}.center .lead{margin:0 auto}
+
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.logo-mark{width:34px;height:34px;border-radius:9px;background:var(--navy);display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800;position:relative}
+.logo-mark::after{content:"";position:absolute;right:-3px;bottom:-3px;width:11px;height:11px;border-radius:3px;background:var(--red)}
+.logo small{display:block;font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:-3px}
+.nav-links{display:flex;gap:22px;font-size:15px;font-weight:500;color:var(--muted)}
+.nav-links a:hover,.nav-links a.active{color:var(--navy)}
+.nav-links a.active{font-weight:700}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer}
+
+.hero{background:var(--navy);color:#fff;padding:72px 0 84px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 400px at 85% 10%,rgba(197,34,66,.28),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(42,66,112,.9),transparent 70%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero .eyebrow{color:#FF8FA5}
+.hero h1{font-size:clamp(34px,4.6vw,54px);font-weight:800;margin:14px 0 18px}
+.hero h1 em{font-style:normal;color:#FF8FA5}
+.hero p{font-size:19px;color:#C9D2E3;max-width:600px}
+.hero-ctas{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.hero-ctas .btn-ghost{color:#fff;border-color:rgba(255,255,255,.3)}
+.hero-ctas .btn-ghost:hover{border-color:#fff}
+.layers{display:grid;gap:8px}
+.ly{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 16px}
+.ly .ic{flex:none;width:34px;height:34px;border-radius:9px;background:rgba(197,34,66,.25);display:grid;place-items:center;font-size:16px}
+.ly b{display:block;font-size:14.5px}
+.ly span{font-size:12.5px;color:#C9D2E3}
+
+/* Pillars */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.pl{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;border-top:3px solid var(--navy)}
+.pl:nth-child(even){border-top-color:var(--red)}
+.pl h3{font-size:18px;margin-bottom:6px}
+.pl>p{font-size:14px;color:var(--muted);margin-bottom:12px}
+.pl ul{list-style:none;display:grid;gap:8px}
+.pl li{font-size:14px;padding-left:22px;position:relative}
+.pl li::before{content:"✓";position:absolute;left:0;color:var(--red);font-weight:800}
+
+/* Deployment */
+.dep-tabs{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;margin-top:28px;flex-wrap:wrap}
+.dep-tabs button{border:0;background:none;padding:10px 16px;border-radius:9px;font-weight:600;font-size:14.5px;cursor:pointer;color:var(--muted)}
+.dep-tabs button.on{background:var(--navy);color:#fff}
+.dep{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;margin-top:20px;align-items:start}
+.dep-card{background:var(--navy);color:#fff;border-radius:16px;padding:24px}
+.dep-card h3{font-size:20px;margin-bottom:8px}
+.dep-card p{color:#C9D2E3;font-size:15px}
+.dep-card ul{list-style:none;display:grid;gap:10px;margin-top:16px}
+.dep-card li{font-size:14px;color:#DCE3F0;padding-left:22px;position:relative}
+.dep-card li::before{content:"✓";position:absolute;left:0;color:#FF8FA5;font-weight:800}
+.dep-card .best{margin-top:16px;font-size:13px;background:rgba(255,255,255,.08);border-radius:9px;padding:10px 12px}
+.resp{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.resp h3{font-size:16px;padding:16px 18px 4px}
+.resp .sub{font-size:13px;color:var(--muted);padding:0 18px 10px}
+table.rt{width:100%;border-collapse:collapse;font-size:14px}
+table.rt th,table.rt td{padding:10px 18px;border-top:1px solid var(--line-2);text-align:left}
+table.rt th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted-2);font-weight:700;background:var(--bg)}
+table.rt td:not(:first-child),table.rt th:not(:first-child){text-align:center;width:120px}
+.who{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+.who.s{background:var(--navy);color:#fff}
+.who.c{background:var(--red-soft);color:var(--red)}
+.who.b{background:#E8ECF4;color:var(--navy)}
+
+/* AI trust */
+.ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px;align-items:center}
+.flow{display:grid;gap:10px}
+.fs{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;position:relative}
+.fs .n{flex:none;width:30px;height:30px;border-radius:8px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+.fs.gate .n{background:var(--red)}
+.fs b{display:block;font-size:15px}
+.fs p{font-size:13.5px;color:var(--muted)}
+.ai-points{display:grid;gap:14px}
+.ap{border-left:3px solid var(--red);padding:4px 0 4px 16px}
+.ap b{display:block;font-size:16px}
+.ap p{font-size:14.5px;color:var(--muted)}
+
+/* Questionnaire */
+.qa-tools{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 8px}
+.search{flex:1;min-width:240px;position:relative}
+.search input{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px 12px 38px;outline:none;background:#fff}
+.search input:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(20,35,60,.08)}
+.search::before{content:"⌕";position:absolute;left:13px;top:50%;transform:translateY(-52%);color:var(--muted-2);font-size:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.qa details{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:8px;background:#fff}
+.qa summary{font-weight:700;font-size:15.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.qa summary .cat{font-size:11px;font-weight:700;color:var(--muted-2);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;margin-left:auto}
+.qa summary::after{content:"+";font-size:20px;color:var(--red);line-height:1}
+.qa details[open] summary::after{content:"−"}
+.qa details p{color:var(--muted);margin-top:10px;font-size:14.5px}
+.qa .empty{text-align:center;color:var(--muted);padding:28px;border:1.5px dashed var(--line);border-radius:12px}
+.qa-count{font-size:13px;color:var(--muted);margin-bottom:12px}
+.note{font-size:13px;color:var(--muted);background:var(--bg);border-left:3px solid var(--navy);padding:12px 16px;border-radius:8px;margin-top:20px}
+
+/* Pack */
+.book{background:var(--navy);color:#fff}
+.book-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.book .eyebrow{color:#FF8FA5}
+.book h2{color:#fff}
+.book .lead{color:#C9D2E3}
+.book-list{list-style:none;margin-top:24px;display:grid;gap:12px;color:#DCE3F0}
+.book-list li::before{content:"✓";color:#FF8FA5;font-weight:800;margin-right:10px}
+.form-card{background:#fff;color:var(--ink);border-radius:18px;padding:28px;box-shadow:var(--shadow-lg)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-grid .full{grid-column:1/-1}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff;outline:none;transition:.15s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(20,35,60,.08)}
+.field .hint{font-weight:500;color:var(--muted-2)}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.checks label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13.5px;font-weight:600;cursor:pointer;margin:0}
+.checks input{width:auto;accent-color:var(--red)}
+.form-card .btn{width:100%;justify-content:center;margin-top:16px}
+.form-card small{display:block;color:var(--muted);font-size:12px;margin-top:10px;text-align:center}
+
+footer{background:#0E192C;color:#9AA6BB;padding:40px 0;font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.foot a:hover{color:#fff}
+.foot-links{display:flex;gap:20px;flex-wrap:wrap}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(30px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;z-index:100;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.sticky-cta{display:none}
+
+@media (max-width:1000px){
+  .pillars{grid-template-columns:1fr 1fr}
+  .dep,.ai-grid{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .nav-links,.nav .btn-red{display:none}
+  .menu-btn{display:block}
+  .nav-links.open{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:#fff;padding:18px 24px;border-bottom:1px solid var(--line);gap:14px}
+  .hero .wrap,.book-grid{grid-template-columns:1fr}
+  section{padding:64px 0}
+  .sticky-cta{display:block;position:fixed;bottom:0;left:0;right:0;padding:10px 16px;background:#fff;border-top:1px solid var(--line);z-index:60}
+  .sticky-cta .btn{width:100%;justify-content:center}
+  footer{padding-bottom:90px}
+}
+@media (max-width:600px){
+  .pillars,.form-grid,.checks{grid-template-columns:1fr}
+  table.rt th,table.rt td{padding:9px 10px}
+  table.rt td:not(:first-child),table.rt th:not(:first-child){width:84px}
+  .qa summary .cat{display:none}
+}
+</style>
+<style id="vid-css">
+.vid{padding:80px 0;background:#fff}
+.vid-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:44px;align-items:center}
+.vid h2{font-size:clamp(26px,3vw,36px);font-weight:800;margin:10px 0 12px;letter-spacing:-.02em;line-height:1.15}
+.vid p.vl{color:#5B6678;font-size:16.5px}
+.vid ol{list-style:none;margin:20px 0 0;display:grid;gap:10px;counter-reset:c}
+.vid ol li{counter-increment:c;display:flex;gap:12px;align-items:center;font-weight:600;font-size:15px}
+.vid ol li::before{content:counter(c);flex:none;width:26px;height:26px;border-radius:7px;background:#FBE9ED;color:#C52242;display:grid;place-items:center;font-size:13px;font-weight:800}
+.vid-frame{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#14233C;border:0;width:100%;cursor:pointer;box-shadow:0 24px 60px rgba(20,35,60,.18);color:#fff;text-align:left;display:block;padding:0}
+.vid-frame::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 85% 10%,rgba(197,34,66,.45),transparent 60%),radial-gradient(60% 70% at 0% 100%,rgba(42,66,112,.95),transparent 70%)}
+.vid-frame .vgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:40px 40px}
+.vid-frame .vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:78px;height:78px;border-radius:50%;background:#C52242;display:grid;place-items:center;box-shadow:0 0 0 12px rgba(197,34,66,.25);transition:.2s}
+.vid-frame:hover .vplay{transform:translate(-50%,-50%) scale(1.07)}
+.vid-frame .vplay::after{content:"";border-left:24px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:6px}
+.vid-frame .vtop{position:absolute;top:16px;left:18px;right:18px;display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:700}
+.vid-frame .vbadge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 11px;letter-spacing:.04em}
+.vid-frame .vbadge.soon{background:#FF8FA5;color:#14233C;border-color:#FF8FA5}
+.vid-frame .vbot{position:absolute;left:20px;right:20px;bottom:18px}
+.vid-frame .vbot b{display:block;font-size:18px}
+.vid-frame .vbot span{font-size:13px;color:#C9D2E3}
+.vid-note{margin-top:12px;font-size:13.5px;color:#5B6678;display:none}
+.vid-note a{color:#C52242;font-weight:700}
+.vid-note.show{display:block}
+.vid-modal{position:fixed;inset:0;background:rgba(10,18,32,.82);z-index:200;display:none;align-items:center;justify-content:center;padding:24px}
+.vid-modal.open{display:flex}
+.vid-box{width:min(1000px,100%);aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;position:relative}
+.vid-box iframe,.vid-box video{width:100%;height:100%;border:0;display:block}
+.vid-x{position:absolute;top:18px;right:22px;background:#fff;color:#14233C;border:0;width:40px;height:40px;border-radius:50%;font-size:22px;font-weight:700;cursor:pointer}
+@media (max-width:860px){.vid{padding:56px 0}.vid-grid{grid-template-columns:1fr;gap:24px}.vid-frame .vplay{width:62px;height:62px}}
+</style>
+<style id="site-nav">
+.nav-links{align-items:center}
+.nav-links a.active{color:var(--navy);font-weight:700}
+.nav-links .dd{position:relative}
+.nav-links .dd>a::after{content:" \25BE";font-size:11px}
+.nav-links .dd-menu{display:none;position:absolute;top:100%;left:-14px;padding-top:14px;min-width:240px;z-index:60}
+.nav-links .dd-menu>div{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 24px 60px rgba(20,35,60,.16);padding:8px;display:flex;flex-direction:column}
+.nav-links .dd-menu a{padding:9px 12px;border-radius:8px;color:var(--ink,#14233C);font-size:14px;font-weight:500;white-space:nowrap}
+.nav-links .dd-menu a:hover,.nav-links .dd-menu a.active{background:#F6F7FA;color:var(--navy)}
+.nav-links .dd:hover .dd-menu,.nav-links .dd:focus-within .dd-menu{display:block}
+.nav-links.open{align-items:stretch;max-height:calc(100vh - 72px);overflow:auto}
+.nav-links.open .dd>a::after{content:""}
+.nav-links.open .dd-menu{display:block;position:static;padding:6px 0 0 14px;min-width:0}
+.nav-links.open .dd-menu>div{border:0;box-shadow:none;padding:0;background:none}
+.nav-links.open .dd-menu a{padding:6px 0;color:var(--muted)}
+</style>
+<style id="vid-portrait">.vid-box.portrait{aspect-ratio:9/16;width:auto;height:min(86vh,100%);max-width:100%}.vid-box.portrait video{object-fit:contain}</style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a href="index.html" class="logo">
+      <span class="logo-mark">D</span>
+      <span>DATUM<small>Manufacturing ERP</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="DATUM-Manufacturing-Capabilities.html">Platform</a>
+      <div class="dd"><a href="DATUM-Manufacturing-Solutions-by-Segment.html">Solutions</a><div class="dd-menu"><div><a href="DATUM-Manufacturing-Solutions-by-Segment.html">By manufacturing segment</a><a href="DATUM-Manufacturing-Solutions-by-Role.html">By business role</a><a href="DATUM-Manufacturing-Solutions-by-Challenge.html">By business challenge</a></div></div></div>
+      <a href="DATUM-Manufacturing-Use-Cases-v3.html">Use cases</a>
+      <a href="DATUM-Manufacturing-Interactive-Demo.html">Interactive demo</a>
+      <div class="dd"><a href="DATUM-Manufacturing-Case-Studies.html" class="active">Resources</a><div class="dd-menu"><div><a href="DATUM-Manufacturing-Case-Studies.html">Case studies</a><a href="DATUM-Manufacturing-ROI-Calculator.html">ROI calculator</a><a href="DATUM-Manufacturing-ERP-Readiness-Assessment.html">Readiness assessment</a><a href="DATUM-Manufacturing-Integrations.html">Integrations</a><a href="DATUM-Manufacturing-Security-Trust.html" class="active">Security &amp; trust</a><a href="DATUM-Manufacturing-FAQs.html">FAQs</a><a href="DATUM-Manufacturing-Brochure.html">Product brochure</a></div></div></div>
+      <a href="DATUM-Manufacturing-Pricing-Engagement.html">Pricing</a>
+    </nav>
+    <a href="#pack" class="btn btn-red btn-sm">Request security pack</a>
+    <button class="menu-btn" aria-label="Open menu" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">DATUM by SoluLab · Security & trust</span>
+      <h1>Your production data, <em>protected at every layer.</em></h1>
+      <p>Costs, recipes, customer prices and supplier terms are some of your most sensitive data. DATUM controls who sees what, records who changed what, and lets you choose where the data lives, including the AI.</p>
+      <div class="hero-ctas">
+        <a href="#pack" class="btn btn-red">Request the security pack →</a>
+        <a href="#questionnaire" class="btn btn-ghost">Security Q&amp;A for IT teams</a>
+      </div>
+    </div>
+    <div class="layers" aria-label="Layers of protection">
+      <div class="ly"><span class="ic" aria-hidden="true">👤</span><div><b>Identity & access</b><span>SSO, two-factor, role and field-level permissions</span></div></div>
+      <div class="ly"><span class="ic" aria-hidden="true">🔒</span><div><b>Data protection</b><span>Encryption in transit and at rest, plant-level separation</span></div></div>
+      <div class="ly"><span class="ic" aria-hidden="true">📜</span><div><b>Audit & traceability</b><span>Version history and activity logs on every record</span></div></div>
+      <div class="ly"><span class="ic" aria-hidden="true">🤖</span><div><b>Governed AI</b><span>Permission-aware answers with sources, humans approve actions</span></div></div>
+      <div class="ly"><span class="ic" aria-hidden="true">☁️</span><div><b>Your choice of hosting</b><span>Managed cloud, your own cloud account or on-premise</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="controls">
+  <div class="wrap">
+    <span class="eyebrow">Security controls</span>
+    <h2>Six layers of protection, built into the platform</h2>
+    <p class="lead">DATUM is built on the open-source ERPNext / Frappe framework, whose code is publicly reviewable, with SoluLab's extensions and AI layer on top.</p>
+    <div class="pillars">
+      <div class="pl"><h3>Access control</h3><p>People see only what their role needs.</p><ul>
+        <li>Role-based permissions by document type and action</li>
+        <li>Field-level restrictions for costs, prices and salaries</li>
+        <li>Record-level rules by plant, warehouse or customer</li>
+        <li>Single sign-on (OAuth / SAML via your IdP) and LDAP</li>
+        <li>Two-factor authentication and password policies</li>
+      </ul></div>
+      <div class="pl"><h3>Data protection</h3><p>Data is protected in transit and at rest.</p><ul>
+        <li>TLS encryption for all connections</li>
+        <li>Encrypted storage and backups (hosting-dependent)</li>
+        <li>Separate environments for test and production</li>
+        <li>Data stays in the region or country you choose</li>
+        <li>Your data remains yours, exportable at any time</li>
+      </ul></div>
+      <div class="pl"><h3>Audit & traceability</h3><p>Every change can be traced.</p><ul>
+        <li>Version history showing who changed what, and when</li>
+        <li>Submit, amend and cancel workflows instead of silent edits</li>
+        <li>Login and activity logs</li>
+        <li>Approval workflows with recorded sign-offs</li>
+        <li>Integration logs for every message exchanged</li>
+      </ul></div>
+      <div class="pl"><h3>Application security</h3><p>Secure by design and kept up to date.</p><ul>
+        <li>Open-source core with an active security community</li>
+        <li>Regular framework and dependency updates</li>
+        <li>Code review for SoluLab extensions</li>
+        <li>Scoped API keys per integration</li>
+        <li>Session timeouts and IP restrictions</li>
+      </ul></div>
+      <div class="pl"><h3>Infrastructure & resilience</h3><p>Built to keep plants running.</p><ul>
+        <li>Automated daily backups with tested restores</li>
+        <li>Backup retention and recovery targets agreed upfront</li>
+        <li>Monitoring and alerting on availability</li>
+        <li>Offline-tolerant shop-floor capture where needed</li>
+        <li>Documented disaster recovery procedure</li>
+      </ul></div>
+      <div class="pl"><h3>AI governance</h3><p>Useful AI, under your control.</p><ul>
+        <li>The assistant uses the asking user's permissions</li>
+        <li>Answers show the data sources used</li>
+        <li>AI suggests; people approve transactions</li>
+        <li>AI prompts and responses can be logged for review</li>
+        <li>Model hosting options agreed with you</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--bg)" id="deploy">
+  <div class="wrap">
+    <span class="eyebrow">Deployment options</span>
+    <h2>Choose where DATUM runs, and who manages what</h2>
+    <p class="lead">Each option comes with a clear split of responsibilities, so your IT and security teams know exactly what they own.</p>
+    <div class="dep-tabs" role="tablist" id="depTabs">
+      <button data-d="managed" class="on" role="tab">Managed cloud</button>
+      <button data-d="own" role="tab">Your cloud account</button>
+      <button data-d="onprem" role="tab">On-premise</button>
+    </div>
+    <div class="dep" id="dep"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Trustworthy AI</span>
+    <h2>How the DATUM assistant answers safely</h2>
+    <p class="lead">AI in an ERP must never become a back door to data. Every question goes through the same controls as the rest of the system.</p>
+    <div class="ai-grid">
+      <div class="flow">
+        <div class="fs"><span class="n">1</span><div><b>User asks a question</b><p>"Which open orders are below target margin?"</p></div></div>
+        <div class="fs gate"><span class="n">2</span><div><b>Permission check</b><p>Only data this user is allowed to see is retrieved: their plants, their documents, their fields.</p></div></div>
+        <div class="fs"><span class="n">3</span><div><b>Answer from ERP data</b><p>The model summarises the retrieved records; it doesn't invent figures.</p></div></div>
+        <div class="fs"><span class="n">4</span><div><b>Sources shown</b><p>The answer lists the reports and records used, so it can be checked.</p></div></div>
+        <div class="fs gate"><span class="n">5</span><div><b>Human approval for actions</b><p>Suggested actions, such as a PO or reschedule, are drafts until a person approves them.</p></div></div>
+      </div>
+      <div class="ai-points">
+        <div class="ap"><b>No access beyond the user's role</b><p>A plant supervisor asking about margins gets only what their role allows: no cost or price data unless they already have it.</p></div>
+        <div class="ap"><b>Grounded in your data</b><p>Answers are built from ERP records and reports, with sources, rather than from the model's general knowledge.</p></div>
+        <div class="ap"><b>You choose where models run</b><p>Options include providers under enterprise data terms or models hosted in your own cloud, agreed during scoping.</p></div>
+        <div class="ap"><b>Logged and reviewable</b><p>Questions, answers and AI-suggested actions can be logged for audit and quality review.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--bg)" id="questionnaire">
+  <div class="wrap">
+    <span class="eyebrow">For IT & security teams</span>
+    <h2>Security questionnaire: quick answers</h2>
+    <p class="lead">Answers to the questions we're asked most often in vendor security reviews. Search, or filter by topic.</p>
+    <div class="qa-tools"><label class="search"><span style="position:absolute;left:-9999px">Search questions</span><input id="qaQ" type="search" placeholder="Search, e.g. SSO, backup, encryption, data residency" maxlength="60"></label></div>
+    <div class="chips" id="qaChips"></div>
+    <div class="qa-count" id="qaCount"></div>
+    <div class="qa" id="qa"></div>
+    <p class="note"><b>Your own questionnaire?</b> Send it with your security pack request and we'll complete it. Specific controls, certifications and contractual terms are confirmed in writing during evaluation.</p>
+  </div>
+</section>
+
+<!-- VIDEO PLACEHOLDER (overview): paste your YouTube, Vimeo or .mp4 link into data-video="" below -->
+<section class="vid" id="video" data-video="videos/DATUM_1min_Vertical.mp4" data-portrait="1" data-slot="overview">
+  <div class="wrap vid-grid">
+    <div>
+      <span class="eyebrow">Watch the overview</span>
+      <h2>DATUM in one minute.</h2>
+      <p class="vl">The platform, the AI and how it's delivered, before you dig into the security detail.</p>
+      <ol><li>The platform and AI</li><li>Deployment choices</li><li>Permission-aware AI</li></ol>
+    </div>
+    <div>
+      <button class="vid-frame" type="button" aria-label="Play video: DATUM in 1 minute">
+        <span class="vgrid"></span>
+        <span class="vtop"><span class="vbadge soon">Video coming soon</span><span class="vbadge">1:00</span></span>
+        <span class="vplay"></span>
+        <span class="vbot"><b>DATUM in 1 minute</b><span>DATUM by SoluLab</span></span>
+      </button>
+      <p class="vid-note" role="status">This video is being produced. Until then, <a href="#pack">book a live demo</a> and we'll walk you through it personally.</p>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="pack">
+  <div class="wrap book-grid">
+    <div>
+      <span class="eyebrow">Security review</span>
+      <h2>Get the security pack for your review.</h2>
+      <p class="lead">Tell us what your security and IT teams need. We'll send the documents and, if helpful, set up a call with a solution architect.</p>
+      <ul class="book-list">
+        <li>Architecture and data-flow documentation</li>
+        <li>Your security questionnaire completed</li>
+        <li>Access-control model for your roles</li>
+        <li>Hosting, backup and recovery details</li>
+      </ul>
+    </div>
+    <form class="form-card" onsubmit="event.preventDefault();submitBooking()">
+      <div class="form-grid">
+        <div class="field"><label for="b-name">Full name *</label><input id="b-name" required maxlength="80"></div>
+        <div class="field"><label for="b-email">Work email *</label><input id="b-email" type="email" required maxlength="120"></div>
+        <div class="field"><label for="b-company">Company *</label><input id="b-company" required maxlength="80"></div>
+        <div class="field"><label for="b-dep">Preferred deployment</label>
+          <select id="b-dep"><option value="managed">Managed cloud</option><option value="own">Your cloud account</option><option value="onprem">On-premise</option><option value="unsure">Not decided</option></select></div>
+        <div class="field full"><label>What do you need?</label><div class="checks" id="needs">
+          <label><input type="checkbox" value="Architecture & data-flow documentation" checked>Architecture & data flows</label>
+          <label><input type="checkbox" value="Completion of our security questionnaire">Complete our questionnaire</label>
+          <label><input type="checkbox" value="Data processing agreement">Data processing agreement</label>
+          <label><input type="checkbox" value="Hosting, backup & recovery details" checked>Hosting, backup & DR</label>
+          <label><input type="checkbox" value="Access-control model">Access-control model</label>
+          <label><input type="checkbox" value="AI data-handling details">AI data handling</label>
+          <label><input type="checkbox" value="Call with a solution architect">Architect call</label>
+          <label><input type="checkbox" value="Certifications & compliance documents">Certifications</label>
+        </div></div>
+        <div class="field full"><label for="b-notes">Specific requirements <span class="hint">(optional)</span></label><textarea id="b-notes" rows="3" maxlength="800" placeholder="e.g. data must stay in India, ISO 27001 controls mapping, customer audit requirements…"></textarea></div>
+      </div>
+      <button type="submit" class="btn btn-red">Request the security pack →</button>
+      <small>We reply within one business day. Your details are used only for this request.</small>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><b style="color:#fff">DATUM</b> by SoluLab · AI-powered manufacturing ERP</div>
+    <div class="foot-links">
+      <a href="index.html">Overview</a>
+      <a href="DATUM-Manufacturing-Capabilities.html">Platform</a>
+      <a href="DATUM-Manufacturing-Integrations.html">Integrations</a>
+      <a href="DATUM-Manufacturing-Solutions-by-Role.html#cio">For CIOs</a>
+      <a href="#pack">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-cta"><a href="#pack" class="btn btn-red">Request the security pack</a></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const DEP={
+ managed:{name:'Managed cloud',desc:'SoluLab hosts and operates DATUM for you in a dedicated environment, in the region you choose.',
+  pts:['Dedicated instance, not shared with other customers','Hosting region chosen by you','Updates, backups and monitoring handled by SoluLab','Fastest to start and simplest to run'],
+  best:'Best for: manufacturers without a large IT team who want a fully managed service.',
+  r:['s','s','s','s','b','c','c']},
+ own:{name:'Your cloud account',desc:'DATUM runs in your AWS, Azure or Google Cloud account, under your security policies, with SoluLab operating the application.',
+  pts:['Data stays inside your cloud tenancy','Your network, identity and security tooling apply','Use existing cloud agreements and credits','SoluLab can operate the application under agreed access'],
+  best:'Best for: companies with a cloud strategy, data-residency rules or central security operations.',
+  r:['c','b','s','b','b','c','c']},
+ onprem:{name:'On-premise',desc:'DATUM runs on servers in your data centre or plant, managed by your IT team with SoluLab support.',
+  pts:['Full physical control of infrastructure','Works with restricted or segmented plant networks','Your backup and DR procedures apply','SoluLab provides installation, updates and support'],
+  best:'Best for: sites with strict network isolation or regulatory requirements to keep systems on site.',
+  r:['c','c','b','c','b','c','c']}
+};
+const AREAS=['Infrastructure & hosting','Network & firewall','Application updates','Backups & recovery','Monitoring & incident response','User access & roles','Data ownership'];
+const WHO={s:['SoluLab','s'],c:['You','c'],b:['Shared','b']};
+
+const QA=[
+ ['access','Do you support single sign-on (SSO)?','Yes. DATUM supports SSO through OAuth 2.0 / OpenID Connect providers such as Microsoft Entra ID and Google Workspace, and LDAP / Active Directory. SAML can be provided through your identity provider or a connector, confirmed during scoping.'],
+ ['access','Is multi-factor authentication available?','Yes. Two-factor authentication can be enforced for all users or specific roles, alongside password strength and expiry policies.'],
+ ['access','How granular are permissions?','Permissions are set by role for each document type and action (read, write, create, submit, cancel, export). Field-level restrictions hide sensitive values like costs and prices, and record-level rules limit users to their plant, warehouse, customer or other dimension.'],
+ ['access','How are user accounts reviewed and removed?','Administrators can list users by role and last login, disable accounts immediately, and run periodic access reviews. With SSO, disabling a user in your identity provider blocks access to DATUM.'],
+ ['data','Is data encrypted in transit and at rest?','All connections use TLS. Encryption at rest is applied at the storage and backup level; the exact method depends on the hosting option and is documented in the security pack.'],
+ ['data','Where is our data stored? Can it stay in our country?','You choose. With managed cloud, we deploy in the region you select. With your own cloud or on-premise, data stays wherever you host it.'],
+ ['data','Who owns the data? Can we export it?','You own your data. It can be exported at any time through reports, data export tools or APIs, and a full export is provided at the end of a contract.'],
+ ['data','Is our data shared with other customers?','No. Each customer runs in its own dedicated instance and database.'],
+ ['audit','Is there an audit trail of changes?','Yes. Documents keep a version history showing what changed, who changed it and when. Submitted transactions are amended or cancelled rather than silently edited, preserving the record.'],
+ ['audit','Do you support electronic signatures for regulated industries?','Approval workflows record who approved what and when. For regulated environments such as pharmaceuticals, e-signature and audit-trail controls to support 21 CFR Part 11 programmes are configured and validated as part of implementation.'],
+ ['audit','Are logins and API calls logged?','Yes. Login activity, user actions and integration messages are logged and can be reviewed by administrators or exported to your logging tools.'],
+ ['ops','How are backups handled?','Automated backups run at least daily, with retention and recovery-point and recovery-time objectives agreed in the service terms. Restores are tested.'],
+ ['ops','How do you handle security updates?','Framework and dependency updates are applied on a regular schedule, with critical security fixes prioritised. Updates are tested in a staging environment before production.'],
+ ['ops','What happens during an incident?','Incidents follow a documented response process: detection, containment, communication with your named contacts, resolution and a post-incident report. Notification timelines are set out in the agreement.'],
+ ['ops','What uptime do you commit to?','Availability targets and support response times are defined in the service agreement for managed deployments, and agreed with you for other options.'],
+ ['ai','Does the AI assistant see data the user can\'t?','No. The assistant retrieves data using the same permissions as the user asking. If a user cannot open a report or field, the assistant cannot use it.'],
+ ['ai','Is our data used to train AI models?','Model hosting and data terms are agreed with you during scoping. Options include providers under enterprise terms that exclude training on your data, or models hosted in your own cloud.'],
+ ['ai','Can the AI change data on its own?','No. The AI can suggest actions and prepare drafts, but transactions are created or changed only when a user with the right permissions approves them.'],
+ ['compliance','Which certifications do you hold?','Please request our current certifications and compliance documents with the security pack. We provide them in writing during evaluation rather than listing them here, so you always receive the latest versions.'],
+ ['compliance','Can DATUM help us meet data protection laws?','DATUM provides controls that support obligations under laws such as GDPR and India\'s DPDP Act: access control, data export, retention settings and audit logs. A data processing agreement is available.'],
+ ['compliance','Can we run a penetration test?','Yes, by arrangement. Customers can test their own environment under an agreed scope and schedule, and we work with you on any findings.']
+];
+const QCATS={all:'All',access:'Access & identity',data:'Data protection',audit:'Audit',ops:'Operations',ai:'AI',compliance:'Compliance'};
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let qcat='all';
+
+function renderDep(k){
+  const d=DEP[k];
+  document.querySelectorAll('#depTabs button').forEach(b=>{const on=b.dataset.d===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+  $('dep').innerHTML=`<div class="dep-card"><h3>${esc(d.name)}</h3><p>${esc(d.desc)}</p><ul>${d.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><div class="best">${esc(d.best)}</div></div>
+    <div class="resp"><h3>Who is responsible</h3><p class="sub">Typical split for this option; final terms are agreed in your contract.</p>
+    <table class="rt"><tr><th>Area</th><th>Owner</th></tr>${AREAS.map((a,i)=>{const w=WHO[d.r[i]];return `<tr><td>${esc(a)}</td><td><span class="who ${w[1]}">${w[0]}</span></td></tr>`}).join('')}</table></div>`;
+  if($('b-dep'))$('b-dep').value=k;
+}
+document.querySelectorAll('#depTabs button').forEach(b=>b.addEventListener('click',()=>renderDep(b.dataset.d)));
+
+function renderQA(){
+  const q=$('qaQ').value.trim().toLowerCase();
+  $('qaChips').innerHTML=Object.entries(QCATS).map(([k,v])=>`<button class="chip ${qcat===k?'on':''}" data-c="${k}">${esc(v)}</button>`).join('');
+  document.querySelectorAll('#qaChips .chip').forEach(b=>b.addEventListener('click',()=>{qcat=b.dataset.c;renderQA()}));
+  const list=QA.filter(x=>(qcat==='all'||x[0]===qcat)&&(!q||(x[1]+' '+x[2]).toLowerCase().includes(q)));
+  $('qaCount').textContent=`${list.length} of ${QA.length} questions`;
+  $('qa').innerHTML=list.length?list.map(x=>`<details${q&&list.length<=3?' open':''}><summary>${esc(x[1])}<span class="cat">${esc(QCATS[x[0]])}</span></summary><p>${esc(x[2])}</p></details>`).join('')
+    :`<div class="empty">No answer found for "${esc(q)}". <a href="#pack" style="color:var(--red);font-weight:700">Ask us directly →</a></div>`;
+}
+$('qaQ').addEventListener('input',renderQA);
+
+function submitBooking(){
+  const name=$('b-name').value.trim(),email=$('b-email').value.trim(),co=$('b-company').value.trim();
+  if(!name||!email||!co){toast('Please fill in the required fields');return}
+  const needs=[...document.querySelectorAll('#needs input:checked')].map(i=>'  · '+i.value).join('\n')||'  (none selected)';
+  const dep=$('b-dep');
+  const body=`Name: ${name}\nEmail: ${email}\nCompany: ${co}\nPreferred deployment: ${dep.options[dep.selectedIndex].text}\n\nRequested:\n${needs}\n\nRequirements: ${$('b-notes').value.trim()||'-'}`;
+  window.location.href=`mailto:scaling@solulab.com?subject=${encodeURIComponent('DATUM security pack request: '+co)}&body=${encodeURIComponent(body)}`;
+  toast('Opening your email app with the request…');
+}
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
+
+renderDep('managed');renderQA();
+</script>
+<script id="vid-js">
+(function(){
+  function embed(u){
+    var m;
+    if(/\.(mp4|webm)(\?|#|$)/i.test(u))return {t:'v',src:u,start:(typeof t==='number'?t:0)};
+    if(!/^https?:\/\//i.test(u))return null;
+    if((m=u.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/)))return {t:'if',src:'https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1&rel=0'};
+    if((m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/)))return {t:'if',src:'https://player.vimeo.com/video/'+m[1]+'?autoplay=1'};
+    if(/\.(mp4|webm)(\?|$)/i.test(u))return {t:'v',src:u};
+    return {t:'if',src:u};
+  }
+  var modal=document.createElement('div');modal.className='vid-modal';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label','Video player');
+  modal.innerHTML='<button class="vid-x" aria-label="Close video">\u00d7</button><div class="vid-box"></div>';
+  document.body.appendChild(modal);
+  var box=modal.querySelector('.vid-box');
+  function close(){modal.classList.remove('open');box.innerHTML=''}
+  modal.addEventListener('click',function(e){if(e.target===modal||e.target.classList.contains('vid-x'))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))close()});
+  document.querySelectorAll('.vid').forEach(function(sec){
+    var url=(sec.dataset.video||'').trim(),e=url&&embed(url),btn=sec.querySelector('.vid-frame'),note=sec.querySelector('.vid-note');
+    if(e){var b=sec.querySelector('.vbadge.soon');if(b){b.textContent='Watch now';b.classList.remove('soon')}}
+    btn.addEventListener('click',function(){
+      if(!e){note.classList.add('show');return}
+      box.innerHTML='';box.classList.toggle('portrait',sec.dataset.portrait==='1');
+      var el;
+      if(e.t==='v'){el=document.createElement('video');el.controls=true;el.autoplay=true;el.playsInline=true;el.preload='auto'}
+      else{el=document.createElement('iframe');el.allow='autoplay; fullscreen; picture-in-picture';el.allowFullscreen=true;el.title=btn.querySelector('b').textContent}
+      el.src=e.src;box.appendChild(el);modal.classList.add('open');
+    });
+  });
+})();
+</script>
+</body>
+</html>

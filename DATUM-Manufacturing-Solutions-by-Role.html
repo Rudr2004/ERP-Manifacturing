@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manufacturing ERP for CEOs, CFOs, Operations, Plant, Supply Chain, Quality & IT | DATUM by SoluLab</title>
+<meta name="description" content="What DATUM manufacturing ERP does for each leader: the CEO, CFO, COO, plant head, supply chain head, quality head and CIO. Daily view, alerts, AI questions and KPIs by role.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#14233C; --navy-2:#1E3254; --navy-3:#2A4270;
+  --red:#C52242; --red-d:#A31B37; --red-soft:#FBE9ED;
+  --bg:#F6F7FA; --white:#FFFFFF; --line:#E2E6EE; --line-2:#EEF1F6;
+  --ink:#14233C; --muted:#5B6678; --muted-2:#8A93A3;
+  --warn:#B7791F; --warn-soft:#FDF3E1;
+  --radius:14px; --shadow:0 10px 30px rgba(20,35,60,.08); --shadow-lg:0 24px 60px rgba(20,35,60,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);background:var(--white);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;margin:10px 0 14px}
+.lead{font-size:18px;color:var(--muted);max-width:720px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:14px 22px;font-weight:700;cursor:pointer;transition:.18s;white-space:nowrap}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 8px 20px rgba(197,34,66,.25)}
+.btn-red:hover{background:var(--red-d);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--navy);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--navy)}
+.btn-sm{padding:9px 14px;font-size:14px;border-radius:8px}
+section{padding:88px 0}
+.center{text-align:center}.center .lead{margin:0 auto}
+
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.logo-mark{width:34px;height:34px;border-radius:9px;background:var(--navy);display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800;position:relative}
+.logo-mark::after{content:"";position:absolute;right:-3px;bottom:-3px;width:11px;height:11px;border-radius:3px;background:var(--red)}
+.logo small{display:block;font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:-3px}
+.nav-links{display:flex;gap:22px;font-size:15px;font-weight:500;color:var(--muted)}
+.nav-links a:hover,.nav-links a.active{color:var(--navy)}
+.nav-links a.active{font-weight:700}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer}
+
+.hero{background:var(--navy);color:#fff;padding:72px 0 80px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 400px at 85% 10%,rgba(197,34,66,.28),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(42,66,112,.9),transparent 70%)}
+.hero .wrap{position:relative}
+.hero .eyebrow{color:#FF8FA5}
+.hero h1{font-size:clamp(34px,4.6vw,54px);font-weight:800;margin:14px 0 18px;max-width:900px}
+.hero h1 em{font-style:normal;color:#FF8FA5}
+.hero p{font-size:19px;color:#C9D2E3;max-width:700px}
+.role-pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.rp{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:10px 16px;font-weight:600;font-size:14.5px;cursor:pointer;transition:.15s}
+.rp:hover{border-color:#fff}
+.rp.on{background:#fff;color:var(--navy);border-color:#fff}
+
+/* Role view */
+.role{padding:64px 0 80px}
+.r-head{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+.r-head h2{margin-top:8px}
+.quote{margin-top:20px;border-left:3px solid var(--red);padding:4px 0 4px 16px;font-size:16.5px;color:var(--navy);font-weight:600}
+.quote small{display:block;font-weight:500;color:var(--muted);font-size:13px;margin-top:4px}
+
+/* Mock dashboard */
+.dash{background:var(--navy);border-radius:18px;padding:18px;box-shadow:var(--shadow-lg);color:#fff}
+.dash-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:13px;color:#C9D2E3}
+.dash-top b{color:#fff;font-size:14px}
+.dash-top .live{display:inline-flex;align-items:center;gap:6px}
+.dash-top .live::before{content:"";width:8px;height:8px;border-radius:50%;background:#FF8FA5}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 14px}
+.tile span{display:block;font-size:12px;color:#C9D2E3}
+.tile b{display:block;font-size:22px;font-weight:800;margin-top:2px}
+.tile small{font-size:12px;font-weight:600}
+.tile small.up{color:#B8C7E6}
+.tile small.dn{color:#FF8FA5}
+.alerts{margin-top:10px;display:grid;gap:8px}
+.al{background:#fff;color:var(--ink);border-radius:11px;padding:10px 12px;font-size:13px;display:flex;gap:10px;align-items:flex-start}
+.al i{flex:none;width:8px;height:8px;border-radius:50%;margin-top:6px;background:var(--red)}
+.al i.w{background:var(--warn)}
+.al b{display:block;font-size:13.5px}
+.al span{color:var(--muted)}
+.dash-note{font-size:11.5px;color:#9AA6BB;margin-top:10px}
+
+.blk{margin-top:48px}
+.blk>h3{font-size:22px;margin-bottom:6px}
+.blk>.sub{color:var(--muted);font-size:15px;margin-bottom:18px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ba>div{padding:22px}
+.ba .bf{background:var(--bg)}
+.ba h4{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.ba .bf h4{color:var(--muted)}
+.ba .af h4{color:var(--red)}
+.ba ul{list-style:none;display:grid;gap:10px}
+.ba li{font-size:14.5px;padding-left:24px;position:relative}
+.ba .bf li{color:var(--muted)}
+.ba .bf li::before{content:"✕";position:absolute;left:0;color:var(--muted-2);font-weight:700}
+.ba .af li::before{content:"✓";position:absolute;left:0;color:var(--red);font-weight:800}
+
+.ask{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px}
+.qs{display:grid;gap:8px;align-content:start}
+.q{background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:12px 14px;text-align:left;font-size:14.5px;font-weight:600;cursor:pointer;transition:.15s}
+.q:hover{border-color:var(--navy)}
+.q.on{border-color:var(--red);background:var(--red-soft)}
+.ans{background:var(--bg);border-radius:16px;padding:20px;min-height:220px}
+.msg{border-radius:12px;padding:12px 14px;font-size:14.5px;max-width:92%;margin-bottom:10px}
+.msg.u{background:var(--navy);color:#fff;margin-left:auto}
+.msg.a{background:#fff;border:1px solid var(--line)}
+.msg.a b{color:var(--navy)}
+.msg.a .src{display:block;font-size:12px;color:var(--muted-2);margin-top:8px}
+.typing{display:inline-flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--muted-2);animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,100%{opacity:.3}50%{opacity:1}}
+
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.kp{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff}
+.kp b{display:block;font-size:15px}
+.kp span{font-size:13px;color:var(--muted)}
+.concerns{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cn{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff}
+.cn b{display:block;font-size:15.5px;margin-bottom:6px}
+.cn b::before{content:"“";color:var(--red);font-size:20px;margin-right:2px}
+.cn p{font-size:14px;color:var(--muted)}
+
+.role-cta{margin-top:48px;background:var(--red-soft);border:1px solid #F4C9D3;border-radius:16px;padding:22px 24px;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+.role-cta b{font-size:17px}
+.role-cta p{font-size:14px;color:var(--muted)}
+.role-cta .btns{display:flex;gap:8px;flex-wrap:wrap}
+
+/* Committee */
+.committee-wrap{overflow-x:auto;margin-top:32px;background:#fff;border:1px solid var(--line);border-radius:16px}
+table.cm{width:100%;border-collapse:collapse;font-size:14px;min-width:860px}
+table.cm th,table.cm td{padding:13px 14px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:top}
+table.cm th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted-2);font-weight:700;background:var(--bg)}
+table.cm tr:last-child td{border-bottom:0}
+table.cm td:first-child{font-weight:700;white-space:nowrap}
+table.cm tr.cur td{background:#F1F3F8}
+table.cm tr.cur td:first-child{box-shadow:inset 3px 0 0 var(--red)}
+
+.book{background:var(--navy);color:#fff}
+.book-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.book .eyebrow{color:#FF8FA5}
+.book h2{color:#fff}
+.book .lead{color:#C9D2E3}
+.book-list{list-style:none;margin-top:24px;display:grid;gap:12px;color:#DCE3F0}
+.book-list li::before{content:"✓";color:#FF8FA5;font-weight:800;margin-right:10px}
+.form-card{background:#fff;color:var(--ink);border-radius:18px;padding:28px;box-shadow:var(--shadow-lg)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-grid .full{grid-column:1/-1}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff;outline:none;transition:.15s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(20,35,60,.08)}
+.field .hint{font-weight:500;color:var(--muted-2)}
+.form-card .btn{width:100%;justify-content:center;margin-top:16px}
+.form-card small{display:block;color:var(--muted);font-size:12px;margin-top:10px;text-align:center}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;margin:0}
+.checks input{width:auto;accent-color:var(--red)}
+
+.faq{max-width:860px;margin:36px auto 0}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{font-weight:700;font-size:16.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";font-size:22px;color:var(--red);line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq details p{color:var(--muted);margin-top:10px;font-size:15px}
+
+footer{background:#0E192C;color:#9AA6BB;padding:40px 0;font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.foot a:hover{color:#fff}
+.foot-links{display:flex;gap:20px;flex-wrap:wrap}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(30px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;z-index:100;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.sticky-cta{display:none}
+.fade{animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+@media (max-width:960px){
+  .r-head,.ask{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .nav-links,.nav .btn-red{display:none}
+  .menu-btn{display:block}
+  .nav-links.open{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:#fff;padding:18px 24px;border-bottom:1px solid var(--line);gap:14px}
+  .book-grid{grid-template-columns:1fr}
+  section{padding:64px 0}
+  .grid3{grid-template-columns:1fr 1fr}
+  .sticky-cta{display:block;position:fixed;bottom:0;left:0;right:0;padding:10px 16px;background:#fff;border-top:1px solid var(--line);z-index:60}
+  .sticky-cta .btn{width:100%;justify-content:center}
+  footer{padding-bottom:90px}
+}
+@media (max-width:600px){
+  .ba,.concerns,.grid3,.form-grid{grid-template-columns:1fr}
+  .role-cta .btns,.role-cta .btn{width:100%;justify-content:center}
+  .tile b{font-size:19px}
+}
+</style>
+<style id="vid-css">
+.vid{padding:80px 0;background:#fff}
+.vid-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:44px;align-items:center}
+.vid h2{font-size:clamp(26px,3vw,36px);font-weight:800;margin:10px 0 12px;letter-spacing:-.02em;line-height:1.15}
+.vid p.vl{color:#5B6678;font-size:16.5px}
+.vid ol{list-style:none;margin:20px 0 0;display:grid;gap:10px;counter-reset:c}
+.vid ol li{counter-increment:c;display:flex;gap:12px;align-items:center;font-weight:600;font-size:15px}
+.vid ol li::before{content:counter(c);flex:none;width:26px;height:26px;border-radius:7px;background:#FBE9ED;color:#C52242;display:grid;place-items:center;font-size:13px;font-weight:800}
+.vid-frame{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#14233C;border:0;width:100%;cursor:pointer;box-shadow:0 24px 60px rgba(20,35,60,.18);color:#fff;text-align:left;display:block;padding:0}
+.vid-frame::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 85% 10%,rgba(197,34,66,.45),transparent 60%),radial-gradient(60% 70% at 0% 100%,rgba(42,66,112,.95),transparent 70%)}
+.vid-frame .vgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:40px 40px}
+.vid-frame .vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:78px;height:78px;border-radius:50%;background:#C52242;display:grid;place-items:center;box-shadow:0 0 0 12px rgba(197,34,66,.25);transition:.2s}
+.vid-frame:hover .vplay{transform:translate(-50%,-50%) scale(1.07)}
+.vid-frame .vplay::after{content:"";border-left:24px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:6px}
+.vid-frame .vtop{position:absolute;top:16px;left:18px;right:18px;display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:700}
+.vid-frame .vbadge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 11px;letter-spacing:.04em}
+.vid-frame .vbadge.soon{background:#FF8FA5;color:#14233C;border-color:#FF8FA5}
+.vid-frame .vbot{position:absolute;left:20px;right:20px;bottom:18px}
+.vid-frame .vbot b{display:block;font-size:18px}
+.vid-frame .vbot span{font-size:13px;color:#C9D2E3}
+.vid-note{margin-top:12px;font-size:13.5px;color:#5B6678;display:none}
+.vid-note a{color:#C52242;font-weight:700}
+.vid-note.show{display:block}
+.vid-modal{position:fixed;inset:0;background:rgba(10,18,32,.82);z-index:200;display:none;align-items:center;justify-content:center;padding:24px}
+.vid-modal.open{display:flex}
+.vid-box{width:min(1000px,100%);aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;position:relative}
+.vid-box iframe,.vid-box video{width:100%;height:100%;border:0;display:block}
+.vid-x{position:absolute;top:18px;right:22px;background:#fff;color:#14233C;border:0;width:40px;height:40px;border-radius:50%;font-size:22px;font-weight:700;cursor:pointer}
+@media (max-width:860px){.vid{padding:56px 0}.vid-grid{grid-template-columns:1fr;gap:24px}.vid-frame .vplay{width:62px;height:62px}}
+</style>
+<style id="site-nav">
+.nav-links{align-items:center}
+.nav-links a.active{color:var(--navy);font-weight:700}
+.nav-links .dd{position:relative}
+.nav-links .dd>a::after{content:" \25BE";font-size:11px}
+.nav-links .dd-menu{display:none;position:absolute;top:100%;left:-14px;padding-top:14px;min-width:240px;z-index:60}
+.nav-links .dd-menu>div{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 24px 60px rgba(20,35,60,.16);padding:8px;display:flex;flex-direction:column}
+.nav-links .dd-menu a{padding:9px 12px;border-radius:8px;color:var(--ink,#14233C);font-size:14px;font-weight:500;white-space:nowrap}
+.nav-links .dd-menu a:hover,.nav-links .dd-menu a.active{background:#F6F7FA;color:var(--navy)}
+.nav-links .dd:hover .dd-menu,.nav-links .dd:focus-within .dd-menu{display:block}
+.nav-links.open{align-items:stretch;max-height:calc(100vh - 72px);overflow:auto}
+.nav-links.open .dd>a::after{content:""}
+.nav-links.open .dd-menu{display:block;position:static;padding:6px 0 0 14px;min-width:0}
+.nav-links.open .dd-menu>div{border:0;box-shadow:none;padding:0;background:none}
+.nav-links.open .dd-menu a{padding:6px 0;color:var(--muted)}
+</style>
+<style id="vid-portrait">.vid-box.portrait{aspect-ratio:9/16;width:auto;height:min(86vh,100%);max-width:100%}.vid-box.portrait video{object-fit:contain}</style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a href="index.html" class="logo">
+      <span class="logo-mark">D</span>
+      <span>DATUM<small>Manufacturing ERP</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="DATUM-Manufacturing-Capabilities.html">Platform</a>
+      <div class="dd"><a href="DATUM-Manufacturing-Solutions-by-Segment.html" class="active">Solutions</a><div class="dd-menu"><div><a href="DATUM-Manufacturing-Solutions-by-Segment.html">By manufacturing segment</a><a href="DATUM-Manufacturing-Solutions-by-Role.html" class="active">By business role</a><a href="DATUM-Manufacturing-Solutions-by-Challenge.html">By business challenge</a></div></div></div>
+      <a href="DATUM-Manufacturing-Use-Cases-v3.html">Use cases</a>
+      <a href="DATUM-Manufacturing-Interactive-Demo.html">Interactive demo</a>
+      <div class="dd"><a href="DATUM-Manufacturing-Case-Studies.html">Resources</a><div class="dd-menu"><div><a href="DATUM-Manufacturing-Case-Studies.html">Case studies</a><a href="DATUM-Manufacturing-ROI-Calculator.html">ROI calculator</a><a href="DATUM-Manufacturing-ERP-Readiness-Assessment.html">Readiness assessment</a><a href="DATUM-Manufacturing-Integrations.html">Integrations</a><a href="DATUM-Manufacturing-Security-Trust.html">Security &amp; trust</a><a href="DATUM-Manufacturing-FAQs.html">FAQs</a><a href="DATUM-Manufacturing-Brochure.html">Product brochure</a></div></div></div>
+      <a href="DATUM-Manufacturing-Pricing-Engagement.html">Pricing</a>
+    </nav>
+    <a href="#book" class="btn btn-red btn-sm">Book a tailored demo</a>
+    <button class="menu-btn" aria-label="Open menu" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<section class="hero" id="roles">
+  <div class="wrap">
+    <span class="eyebrow">DATUM by SoluLab · Solutions by role</span>
+    <h1>One system. <em>The answers each leader actually needs.</em></h1>
+    <p>Your CFO wants margin by order, your plant head wants the bottleneck, your CIO wants it secure. DATUM gives each role its own view, alerts and AI assistant, all working from the same numbers.</p>
+    <div class="role-pills" id="rolePills" role="tablist" aria-label="Choose your role"></div>
+  </div>
+</section>
+
+<div class="role">
+  <div class="wrap" id="roleView" aria-live="polite"></div>
+</div>
+
+<section style="background:var(--bg)">
+  <div class="wrap">
+    <span class="eyebrow">For the buying committee</span>
+    <h2>An ERP decision involves everyone. Here's what each person gets.</h2>
+    <p class="lead">Share this table with your evaluation team. Each row is what that leader typically needs to see before saying yes.</p>
+    <div class="committee-wrap"><table class="cm" id="committee"></table></div>
+    <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-ghost btn-sm" onclick="copyRoleLink()">Copy a link to this role's page</button>
+      <a href="#book" class="btn btn-red btn-sm">Book a demo for the whole team</a>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO PLACEHOLDER (overview): paste your YouTube, Vimeo or .mp4 link into data-video="" below -->
+<section class="vid" id="video" data-video="videos/DATUM_1min_Vertical.mp4" data-portrait="1" data-slot="overview">
+  <div class="wrap vid-grid">
+    <div>
+      <span class="eyebrow">Watch the overview</span>
+      <h2>One version of the truth, for every leader.</h2>
+      <p class="vl">See how DATUM gives each role the view they need, from boardroom to shop floor.</p>
+      <ol><li>Live dashboards for every role</li><li>AI alerts before costs land</li><li>Answers from your own data</li></ol>
+    </div>
+    <div>
+      <button class="vid-frame" type="button" aria-label="Play video: DATUM in 1 minute">
+        <span class="vgrid"></span>
+        <span class="vtop"><span class="vbadge soon">Video coming soon</span><span class="vbadge">1:00</span></span>
+        <span class="vplay"></span>
+        <span class="vbot"><b>DATUM in 1 minute</b><span>DATUM by SoluLab</span></span>
+      </button>
+      <p class="vid-note" role="status">This video is being produced. Until then, <a href="#book">book a live demo</a> and we'll walk you through it personally.</p>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap book-grid">
+    <div>
+      <span class="eyebrow">Book your tailored demo</span>
+      <h2>A demo built around <span id="bookRole">your role</span>.</h2>
+      <p class="lead">We'll open the view you'd use every day, answer the questions you'd ask, and cover what the rest of your team needs to see.</p>
+      <ul class="book-list">
+        <li>Your role's dashboard and alerts on realistic data</li>
+        <li>The AI assistant answering your real questions</li>
+        <li>Concerns from your role addressed directly</li>
+        <li>Colleagues welcome: we'll cover each role on one call</li>
+      </ul>
+    </div>
+    <form class="form-card" onsubmit="event.preventDefault();submitBooking()">
+      <div class="form-grid">
+        <div class="field"><label for="b-name">Full name *</label><input id="b-name" required maxlength="80"></div>
+        <div class="field"><label for="b-email">Work email *</label><input id="b-email" type="email" required maxlength="120"></div>
+        <div class="field"><label for="b-company">Company *</label><input id="b-company" required maxlength="80"></div>
+        <div class="field"><label for="b-role">Your role</label><select id="b-role"></select></div>
+        <div class="field full"><label>Who else will join? <span class="hint">(optional)</span></label><div class="checks" id="b-team"></div></div>
+        <div class="field full"><label for="b-notes">What would you like to see?</label><textarea id="b-notes" rows="3" maxlength="800" placeholder="Questions you'd like answered, current systems, timelines…"></textarea></div>
+      </div>
+      <button type="submit" class="btn btn-red">Request my tailored demo →</button>
+      <small>We reply within one business day. Your details are used only to arrange this call.</small>
+    </form>
+  </div>
+</section>
+
+<section id="faq" style="background:var(--bg)">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">Questions</span><h2>About role-based access</h2></div>
+    <div class="faq">
+      <details><summary>Does each role see different data?</summary><p>Yes. Dashboards, alerts and the AI assistant follow role-based permissions. A plant head sees their plant; a CFO sees consolidated financials; sensitive cost and payroll data is visible only to roles that are allowed to see it.</p></details>
+      <details><summary>Can the AI assistant reveal data a user shouldn't see?</summary><p>No. The assistant answers using the same permissions as the user asking. If a user cannot open a report, the assistant cannot use that data in its answer.</p></details>
+      <details><summary>Can we change the dashboards for our team?</summary><p>Yes. Role dashboards are a starting point. KPIs, layouts and alert thresholds are configured during implementation and can be adjusted later without development work.</p></details>
+      <details><summary>Do people on the shop floor need training?</summary><p>Shop-floor screens are designed for tablets and kiosks with a few large actions: start job, record output, report a problem. Most operators are productive after a short session.</p></details>
+      <details><summary>Can several of our leaders join one demo?</summary><p>Yes, and we recommend it. Tell us who will attend and we'll cover each role's view and concerns on the same call.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><b style="color:#fff">DATUM</b> by SoluLab · AI-powered manufacturing ERP</div>
+    <div class="foot-links">
+      <a href="index.html">Overview</a>
+      <a href="DATUM-Manufacturing-Capabilities.html">Platform</a>
+      <a href="DATUM-Manufacturing-Solutions-by-Segment.html">Industries</a>
+      <a href="DATUM-Manufacturing-Interactive-Demo.html">Interactive demo</a>
+      <a href="DATUM-Manufacturing-ROI-Calculator.html">ROI calculator</a>
+      <a href="#book">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-cta"><a href="#book" class="btn btn-red">Book a tailored demo</a></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const ROLES=[
+ {k:'ceo',name:'CEO / Managing Director',short:'CEO',ch:'margin',
+  head:'See the whole business in one view, and act before problems reach the P&L',
+  intro:'You need to know whether the business is on track for profit, cash and customers, without waiting for month-end packs or chasing five people for one answer.',
+  quote:'“I find out about problems at the monthly review, when it is already too late to fix them.”',
+  tiles:[['Gross margin (MTD)','23.4%','▼ 1.1 pts vs target','dn'],['Revenue (MTD)','$4.9M','▲ 6% vs last month','up'],['On-time delivery','88%','▼ 4 pts this week','dn'],['Cash conversion','71 days','▲ 3 days better','up']],
+  alerts:[['r','Margin at risk on 3 large orders','Alloy cost +9% since quotation'],['w','Plant 2 output behind plan','Line 4 downtime, 11 hours this week']],
+  before:['Monthly packs built by hand, two weeks late','Different numbers from finance and operations','Problems found after customers complain','Growth decisions made on partial data'],
+  after:['Live view of profit, cash, delivery and capacity','One source of truth for every department','Proactive alerts on margin, delays and cash','Ask any question in plain English and get an answer in seconds'],
+  qs:[['Are we on track for this quarter\'s margin?','Not quite. Quarter-to-date gross margin is <b>23.4%</b> against a <b>26%</b> target. Most of the gap comes from <b>three customers</b> where alloy cost rose after quotation, and from scrap on Line 4. Repricing the next releases for those customers would recover about <b>0.8 pts</b>.','Margin dashboard · open sales orders · purchase price variance'],
+      ['Which plant needs my attention this week?','<b>Plant 2.</b> Output is <b>7% behind plan</b>, mainly from unplanned downtime on Line 4 (11 hours). Two customer orders due next week are at risk. Plant 1 is on plan.','Production plan vs actual · downtime log · delivery risk'],
+      ['Where is our cash tied up?','<b>$12.1M</b> in inventory, of which <b>$2.3M</b> has not moved in 120+ days, and <b>$8.4M</b> in receivables, with <b>$1.6M</b> overdue more than 60 days from four customers.','Inventory ageing · receivables ageing']],
+  kpis:[['Gross & EBITDA margin','By plant, customer and product'],['Revenue vs plan','Monthly and quarter-to-date'],['On-time delivery','By customer'],['Cash conversion cycle','Inventory, receivables, payables'],['Capacity utilisation','By plant'],['Top risks','Ranked by financial impact']],
+  concerns:[['Will my team actually use it?','Role-based screens, tablet-friendly shop-floor entry and a phased rollout keep adoption high. We track adoption as a KPI during rollout.'],['How long before we see value?','First modules usually go live within 10–16 weeks, with dashboards and alerts working from the first phase.'],['Is this a risky, multi-year project?','No big-bang go-live. Each phase delivers working modules and measurable KPIs before the next one starts.'],['What will it cost?','Cost depends on plants, modules and integrations. Use the ROI calculator for a payback view, and we\'ll give you a scoped range on the call.']]},
+ {k:'cfo',name:'CFO / Finance Head',short:'CFO',ch:'margin',
+  head:'Know real margin by order, release cash and close faster',
+  intro:'You are accountable for margin, cash and reporting, but costs are only visible at month end and inventory numbers rarely match the books.',
+  quote:'“I can tell you last month\'s margin. I can\'t tell you which orders are losing money right now.”',
+  tiles:[['Order margin (open)','21.8%','▼ 2.2 pts vs quote','dn'],['Inventory value','$12.1M','▲ $0.6M this month','dn'],['Overdue receivables','$1.6M','4 customers > 60 days','dn'],['Close time','6 days','▲ 3 days faster','up']],
+  alerts:[['r','14 open orders below target margin','Total exposure $186K'],['w','Slow-moving stock up 8%','$2.3M older than 120 days']],
+  before:['Standard costs updated once or twice a year','Margin known only after month-end close','Inventory value disputed between finance and stores','Working capital rising faster than sales'],
+  after:['Actual cost and margin on every work order','Margin-at-risk alerts before orders ship','Perpetual inventory reconciled with the ledger','Working-capital dashboard across RM, WIP and FG'],
+  qs:[['Which orders are losing money?','<b>14 open orders</b> are forecast below the 22% target margin, with total exposure of <b>$186K</b>. The largest is a <b>$410K</b> order at <b>14.2%</b>, caused by overtime and a supplier price increase.','Work-order costing · quoted vs actual margin'],
+      ['How much cash could we release from inventory?','Bringing slow-moving stock and safety stock in line with demand could release <b>$1.8M–$2.4M</b>. The biggest opportunity is <b>finished goods at Plant 1</b> ($1.1M older than 90 days).','Inventory ageing · demand forecast · reorder policies'],
+      ['Why did gross margin drop this month?','Margin fell <b>1.1 pts</b>: <b>0.6</b> from material price variance (aluminium and packaging), <b>0.3</b> from scrap on Line 4 and <b>0.2</b> from product mix.','Margin bridge · purchase price variance · scrap cost']],
+  kpis:[['Gross margin','By order, product and customer'],['Cost variance','Material, labour, overhead'],['Inventory & DIO','By plant and category'],['Receivables & DSO','With overdue ageing'],['Cash conversion cycle','Trend by month'],['Close time','Days to close']],
+  concerns:[['What is the payback?','Model it in the ROI calculator; most value comes from margin recovery, scrap and inventory. We validate it against your data during discovery.'],['Will costing match our accounting?','Costing and accounting run in one system, so work-order costs flow directly to the ledger. No reconciliation between separate tools.'],['Can we keep our current accounting system?','Yes, if needed. DATUM can integrate with existing accounting, or replace it as part of the core ERP.'],['How predictable is the project budget?','Phased scope with fixed deliverables per phase, so you approve spend in stages against results.']]},
+ {k:'coo',name:'COO / Operations Head',short:'COO',ch:'delays',
+  head:'Deliver on time across every plant, without firefighting',
+  intro:'You need plants that hit the plan, predictable lead times and early warning on what is about to go wrong, not daily calls to find out what happened.',
+  quote:'“Every morning starts with calls to each plant to find out what went wrong yesterday.”',
+  tiles:[['On-time delivery','88%','▼ 4 pts this week','dn'],['Plan attainment','93%','Plant 2 at 86%','dn'],['OEE (all plants)','64%','▲ 2 pts this month','up'],['Orders at risk','9','Due in next 10 days','dn']],
+  alerts:[['r','9 orders at risk of late delivery','5 due to material, 4 due to capacity'],['w','Line 4 bottleneck forming','Queue 2.3 days and rising']],
+  before:['Delivery dates promised without capacity checks','Status gathered by phone and email','Bottlenecks found after orders are late','Each plant reports differently'],
+  after:['Capacity-checked delivery promises','Live status of every order across plants','Delay prediction with suggested recovery actions','Common KPIs and benchmarks for all plants'],
+  qs:[['Which orders will be late this month?','<b>9 orders</b> are at risk. <b>5</b> wait on materials (two supplier POs are late), <b>4</b> are capacity-bound at Line 4. Moving two jobs to Line 2 recovers <b>3 of the 4</b>.','Delivery-risk model · production plan · open POs'],
+      ['Where is our biggest bottleneck?','<b>Line 4 at Plant 2</b>: utilisation <b>97%</b>, queue <b>2.3 days</b>, and 11 hours of unplanned downtime this week. It holds <b>$1.2M</b> of orders.','Capacity load · downtime log'],
+      ['How do our plants compare on OEE?','Plant 1: <b>68%</b>. Plant 2: <b>59%</b>, mainly from availability losses (changeovers and breakdowns). Closing half the gap at Plant 2 adds about <b>6%</b> capacity.','OEE by plant · loss categories']],
+  kpis:[['On-time in full','By plant and customer'],['Plan attainment','Daily and weekly'],['OEE','Availability, performance, quality'],['Lead time','Order to dispatch'],['Capacity load','By work centre'],['Expedite cost','Freight and overtime']],
+  concerns:[['Will it disrupt production during rollout?','Rollout is phased by plant or module, with parallel running where needed and cutover planned around production schedules.'],['Can it handle our routings and variants?','Multi-level BOMs, alternate routings and workstations are standard. Segment-specific workflows are configured during implementation.'],['Do we need machine integration on day one?','No. Start with manual or tablet entry, then connect machines in a later phase.'],['Will plant teams accept it?','Plant heads get their own dashboards and simple shop-floor screens. We involve them in design workshops from week one.']]},
+ {k:'plant',name:'Plant Head',short:'Plant head',ch:'downtime',
+  head:'Run your shift with a live view of every line, job and machine',
+  intro:'You are measured on output, quality and cost, but data arrives at the end of the shift on paper or in spreadsheets, long after the moment to act has passed.',
+  quote:'“By the time I see the shift report, the problem is already 8 hours old.”',
+  tiles:[['Output today','86%','of shift plan','dn'],['OEE (live)','61%','▼ Line 4 at 48%','dn'],['Downtime today','3.2 h','2 breakdowns','dn'],['First-pass yield','96.1%','▲ 0.4 pts','up']],
+  alerts:[['r','Line 4 stopped 42 min','Hydraulic fault on press P-07'],['w','Preventive maintenance overdue','CNC-12, 3 days overdue']],
+  before:['Shift reports on paper, available next morning','Downtime reasons guessed or missing','Maintenance done when machines break','Scrap counted but not explained'],
+  after:['Live line and machine status on a screen','Downtime captured with reason codes as it happens','Preventive and condition-based maintenance plans','Scrap tied to machine, shift and cause'],
+  qs:[['Why is Line 4 behind today?','Line 4 lost <b>2.1 hours</b> today: <b>42 min</b> hydraulic fault on press P-07, <b>55 min</b> changeover overrun and <b>33 min</b> waiting for material. Output is <b>78%</b> of plan.','Downtime log · production entries'],
+      ['Which machines break down most?','Top three by downtime this month: <b>P-07 press</b> (14 h), <b>CNC-12</b> (9 h) and <b>Moulder M-3</b> (7 h). P-07 has had <b>4 hydraulic faults</b> in 30 days.','Maintenance history · downtime by asset'],
+      ['What is causing our scrap this week?','<b>62%</b> of scrap comes from two defects: <b>porosity</b> on die-cast parts (Line 2, night shift) and <b>dimensional errors</b> on CNC-12 after tool changes.','Quality inspections · scrap by defect']],
+  kpis:[['Output vs plan','By line and shift'],['OEE','By machine'],['Downtime','By reason and asset'],['Scrap & rework','By defect and cause'],['Maintenance compliance','PM done on time'],['Labour productivity','Output per hour']],
+  concerns:[['Will operators need to type a lot?','No. Tablet screens use large buttons, barcode scans and reason codes, so recording a stop takes seconds.'],['Can it connect to our machines?','Yes. PLCs and machine counters can be connected for automatic counts and stops, usually in a later phase.'],['Does this replace our maintenance system?','DATUM includes maintenance management, or can integrate with an existing CMMS.'],['Will this become a tool to blame people?','It is designed to find causes in machines, materials and methods. Reason codes and trends focus on fixing the process.']]},
+ {k:'supply',name:'Supply Chain Head',short:'Supply chain',ch:'shortages',
+  head:'Have the right materials at the right time, with less stock',
+  intro:'You are caught between production shortages and too much inventory, with supplier dates that change and a plan built in spreadsheets.',
+  quote:'“We are short of what we need and full of what we don\'t.”',
+  tiles:[['Material availability','92%','for next 2 weeks','dn'],['Supplier OTD','78%','▼ 5 pts this month','dn'],['Inventory days','68','▲ 4 days better','up'],['Open shortages','17','6 critical','dn']],
+  alerts:[['r','6 critical shortages in 7 days','Line 3 affected from Thursday'],['w','Supplier delay predicted','PO-4471 likely 6 days late']],
+  before:['MRP run weekly in Excel','Supplier performance not measured','Reorder levels set years ago','Emergency purchases at premium prices'],
+  after:['Daily MRP with projected availability','Supplier scorecards and delay prediction','AI-recommended reorder levels and safety stock','Shortage alerts days before the line is affected'],
+  qs:[['What will we run short of next week?','<b>6 critical items</b> fall short in the next 7 days. The most urgent is <b>resin grade PP-H</b>: 4.2 t short from Thursday, affecting <b>Line 3</b>. An alternate supplier can deliver in 3 days.','MRP · open POs · supplier lead times'],
+      ['Which suppliers are the least reliable?','Lowest on-time delivery in the last 90 days: <b>Supplier A</b> 61%, <b>Supplier B</b> 68%, <b>Supplier C</b> 72%. Supplier A supplies <b>3 single-source parts</b>.','Supplier scorecards · PO history'],
+      ['Where do we hold too much stock?','<b>$2.3M</b> has not moved in 120 days. <b>48 items</b> exceed six months of cover, mostly packaging and finished goods at Plant 1.','Inventory ageing · forecast cover']],
+  kpis:[['Material availability','For planned production'],['Supplier OTD','By supplier and category'],['Inventory days','By category'],['Shortages','Count and impact'],['Forecast accuracy','By SKU'],['Purchase price variance','By supplier']],
+  concerns:[['Our demand is hard to forecast. Will AI help?','Forecasts combine order history, seasonality and customer schedules, and are measured for accuracy before they drive purchasing.'],['Can suppliers see our POs?','Yes, through a supplier portal or email confirmations, depending on how your suppliers prefer to work.'],['We have multiple warehouses. Is that supported?','Yes: multi-warehouse and multi-plant stock with transfers, bins and barcode movements.'],['Will it work with our existing ERP?','DATUM can run planning and supplier intelligence as a layer over your current ERP, or as part of a full ERP.']]},
+ {k:'quality',name:'Quality Head',short:'Quality',ch:'quality',
+  head:'Catch defects at the source and walk into every audit prepared',
+  intro:'You need complete, trustworthy quality records and fast root-cause analysis, but inspections are on paper and traceability lives in several spreadsheets.',
+  quote:'“Preparing for an audit takes my team a week of searching through files.”',
+  tiles:[['First-pass yield','96.1%','▲ 0.4 pts','up'],['Customer PPM','412','▼ target 250','dn'],['Open NCRs','23','7 older than 30 days','dn'],['CAPA on time','81%','▲ 6 pts','up']],
+  alerts:[['r','Defect spike on Line 2 night shift','Porosity rate 3.1× normal'],['w','7 NCRs overdue','Oldest 46 days']],
+  before:['Inspection results on paper','Traceability takes hours','Root cause analysis is slow and manual','Audit preparation takes days'],
+  after:['Digital inspection plans and results','Batch and serial trace in minutes','Defect trends linked to machine, shift and supplier','Audit packs generated from system records'],
+  qs:[['Where are our defects coming from?','<b>62%</b> of defects this month come from <b>Line 2 night shift</b> (porosity) and <b>CNC-12</b> after tool changes. Porosity correlates with <b>alloy lot AL-2207</b> from Supplier B.','Inspections · NCRs · batch genealogy'],
+      ['Trace batch 24-1187 for me.','Batch <b>24-1187</b> used <b>3 raw-material lots</b> from 2 suppliers, was produced on Line 2 on 14 Nov, and shipped to <b>4 customers</b> in 6 deliveries. All inspection records are complete.','Batch traceability · dispatch records'],
+      ['Which CAPAs are overdue?','<b>7 NCRs</b> are overdue. The oldest (46 days) is a customer complaint on dimensional variation. Three are waiting on supplier responses.','NCR / CAPA register']],
+  kpis:[['First-pass yield','By line and product'],['Customer PPM','By customer'],['NCR & CAPA status','Open, overdue, closed'],['Scrap & rework cost','By defect'],['Supplier quality','Incoming rejections'],['Audit readiness','Record completeness']],
+  concerns:[['Will it support our certification requirements?','DATUM provides the records, approvals and audit trails that ISO 9001, IATF 16949, FSSC 22000 or GMP require. Certification remains with your organisation.'],['Can inspectors use it on the floor?','Yes. Inspection plans run on tablets, with photos, measurements and approvals captured at the point of inspection.'],['Can we link quality to cost?','Yes. Scrap and rework are costed automatically, so the financial impact of each defect is visible.'],['What about supplier quality?','Incoming inspections, supplier NCRs and scorecards are built in.']]},
+ {k:'cio',name:'CIO / IT Head',short:'CIO / IT',ch:'visibility',
+  head:'Modernise manufacturing systems securely, without a risky big-bang',
+  intro:'You need a platform that integrates with what you already run, is secure and maintainable, and does not lock the business into a single vendor.',
+  quote:'“We have seven systems and a hundred spreadsheets, and none of them agree.”',
+  tiles:[['Integrations live','6','ERP, MES, CRM, EDI','up'],['Data sync health','99.6%','Last 30 days','up'],['Active users','214','across 3 plants','up'],['Open access reviews','2','due this week','dn']],
+  alerts:[['w','EDI connector retrying','Customer portal timeout, auto-retry on'],['w','Quarterly access review due','2 roles pending approval']],
+  before:['Disconnected systems and manual data transfers','Spreadsheets as the system of record','Custom code nobody wants to maintain','Unclear access control and audit history'],
+  after:['One platform with documented APIs','Integrations with ERP, MES, machines and accounting','Open-source ERPNext core, no proprietary lock-in','Role-based access, audit logs and SSO'],
+  qs:[['What does DATUM integrate with?','Standard <b>REST APIs</b> and connectors for existing ERPs (SAP, Oracle, Tally and others), MES and SCADA, PLCs through OPC-UA or gateways, CRM, EDI and accounting.','Integration catalogue'],
+      ['How is data access controlled?','<b>Role-based permissions</b> down to document and field level, plant-level restrictions, SSO, and a full <b>audit log</b> of changes. The AI assistant uses the same permissions as the user.','Security model'],
+      ['Can we host it ourselves?','Yes. DATUM can run in <b>your cloud account</b>, on-premise, or as a managed cloud service. Built on the open-source <b>ERPNext / Frappe</b> framework.','Deployment options']],
+  kpis:[['Integration health','Sync success and latency'],['User adoption','Active users by role'],['Access reviews','On time'],['System uptime','Monthly'],['Spreadsheets retired','Count'],['Support tickets','Volume and resolution time']],
+  concerns:[['Are we locked into one vendor?','The core is the open-source ERPNext framework, and extensions are documented. You own your data and configurations.'],['How secure is it?','Role-based access, encryption, SSO, audit logs and deployment in your own cloud if required. Details are on the Security & Trust page.'],['How do integrations get maintained?','Integrations use documented APIs and are monitored, with alerting and retry. Support and maintenance terms are agreed upfront.'],['Do we replace our existing ERP?','Not necessarily. DATUM can run as an AI intelligence layer over your current ERP, or as a full replacement in phases.']]}
+];
+
+const COMMITTEE=[
+ ['ceo','Growth, profit and risk','Live business view and proactive risk alerts','Phased plan with value in each phase'],
+ ['cfo','Margin, cash and payback','Order-level margin and working-capital release','ROI model validated on own data'],
+ ['coo','Delivery and plant performance','Delay prediction and cross-plant benchmarks','Rollout without production disruption'],
+ ['plant','Output, downtime and scrap','Live line status and maintenance planning','Simple shop-floor screens'],
+ ['supply','Shortages and inventory','Daily MRP, supplier scorecards and forecasting','Supplier and warehouse workflows'],
+ ['quality','Defects, traceability and audits','Digital inspections, trace in minutes, CAPA','Records needed for their standards'],
+ ['cio','Integration, security and maintainability','APIs, open-source core, role-based access','Architecture, security and support model']
+];
+
+const WHO={ceo:'CEOs',cfo:'CFOs',coo:'COOs',plant:'plant heads',supply:'supply chain heads',quality:'quality heads',cio:'CIOs and IT heads'};
+const ONE={ceo:'the CEO',cfo:'the CFO',coo:'the COO',plant:'the plant head',supply:'the supply chain head',quality:'the quality head',cio:'the CIO'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cur=ROLES[0].k,typingT;
+
+$('rolePills').innerHTML=ROLES.map(r=>`<button class="rp" role="tab" data-k="${r.k}" aria-selected="false">${esc(r.short)}</button>`).join('');
+document.querySelectorAll('.rp').forEach(b=>b.addEventListener('click',()=>select(b.dataset.k,true)));
+$('b-role').innerHTML=ROLES.map(r=>`<option value="${r.k}">${esc(r.name)}</option>`).join('')+'<option value="other">Other</option>';
+
+function select(k,scroll){
+  const r=ROLES.find(x=>x.k===k);if(!r)return;cur=k;
+  document.querySelectorAll('.rp').forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+  const demo=`DATUM-Manufacturing-Interactive-Demo.html?role=${r.k}&challenge=${r.ch}`;
+  $('roleView').innerHTML=`<div class="fade">
+    <div class="r-head">
+      <div><span class="eyebrow">For the ${esc(r.name)}</span><h2>${esc(r.head)}</h2><p class="lead">${esc(r.intro)}</p>
+        <p class="quote">${esc(r.quote)}<small>What we hear most often from ${esc(WHO[r.k])}</small></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px"><a href="${demo}" class="btn btn-red">Open my role's demo view →</a>${r.k==='cfo'||r.k==='ceo'?'<a href="DATUM-Manufacturing-ROI-Calculator.html" class="btn btn-ghost">Estimate ROI</a>':''}</div></div>
+      <div class="dash" aria-label="Sample dashboard for ${esc(r.name)}">
+        <div class="dash-top"><b>${esc(r.short)} view</b><span class="live">Live sample</span></div>
+        <div class="tiles">${r.tiles.map(t=>`<div class="tile"><span>${esc(t[0])}</span><b>${esc(t[1])}</b><small class="${t[3]}">${esc(t[2])}</small></div>`).join('')}</div>
+        <div class="alerts">${r.alerts.map(a=>`<div class="al"><i class="${a[0]==='w'?'w':''}"></i><div><b>${esc(a[1])}</b><span>${esc(a[2])}</span></div></div>`).join('')}</div>
+        <p class="dash-note">Illustrative sample data for a two-plant manufacturer.</p>
+      </div>
+    </div>
+    <div class="blk"><h3>Your week, before and after DATUM</h3><p class="sub">What changes in how you work.</p>
+      <div class="ba"><div class="bf"><h4>Today</h4><ul>${r.before.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+        <div class="af"><h4>With DATUM</h4><ul>${r.after.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div></div>
+    <div class="blk"><h3>Ask DATUM AI the questions you ask today</h3><p class="sub">Click a question to see the kind of answer you get, drawn from live ERP data and limited to what your role can access.</p>
+      <div class="ask"><div class="qs" id="qs">${r.qs.map((q,i)=>`<button class="q" data-i="${i}">${esc(q[0])}</button>`).join('')}</div><div class="ans" id="ans"></div></div></div>
+    <div class="blk"><h3>KPIs on your dashboard</h3><p class="sub">Live, drill-down and filtered to your scope.</p>
+      <div class="grid3">${r.kpis.map(k=>`<div class="kp"><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('')}</div></div>
+    <div class="blk"><h3>Questions ${esc(WHO[r.k])} ask us</h3><p class="sub">Straight answers to the usual concerns.</p>
+      <div class="concerns">${r.concerns.map(c=>`<div class="cn"><b>${esc(c[0])}</b><p>${esc(c[1])}</p></div>`).join('')}</div></div>
+    <div class="role-cta"><div><b>See the ${esc(r.short)} view on your own numbers</b><p>A 30-minute demo opened in your role's view, with your questions answered live.</p></div>
+      <div class="btns"><a href="${demo}" class="btn btn-ghost">Try the demo</a><a href="#book" class="btn btn-red">Book a tailored demo →</a></div></div>
+  </div>`;
+  document.querySelectorAll('#qs .q').forEach(b=>b.addEventListener('click',()=>askQ(+b.dataset.i)));
+  askQ(0,true);
+  $('b-role').value=k;$('bookRole').textContent=ONE[r.k];
+  renderCommittee();renderTeam();
+  setHash('#'+k);
+  if(scroll){const top=$('roleView').getBoundingClientRect().top+scrollY-90;window.scrollTo({top,behavior:'smooth'})}
+}
+function askQ(i,instant){
+  const r=ROLES.find(x=>x.k===cur),q=r.qs[i];
+  document.querySelectorAll('#qs .q').forEach((b,j)=>b.classList.toggle('on',j===i));
+  clearTimeout(typingT);
+  const u=`<div class="msg u">${esc(q[0])}</div>`;
+  // answers are trusted static content containing <b> markup
+  const a=`<div class="msg a">${q[1]}<span class="src">Sources: ${esc(q[2])}</span></div>`;
+  if(instant){$('ans').innerHTML=u+a;return}
+  $('ans').innerHTML=u+`<div class="msg a"><span class="typing"><i></i><i></i><i></i></span></div>`;
+  typingT=setTimeout(()=>{$('ans').innerHTML=u+a},650);
+}
+function renderCommittee(){
+  const name=k=>ROLES.find(r=>r.k===k).name;
+  $('committee').innerHTML=`<tr><th>Role</th><th>Cares most about</th><th>What DATUM gives them</th><th>Needs to see in evaluation</th></tr>`+
+    COMMITTEE.map(c=>`<tr class="${c[0]===cur?'cur':''}"><td>${esc(name(c[0]))}</td><td>${esc(c[1])}</td><td>${esc(c[2])}</td><td>${esc(c[3])}</td></tr>`).join('');
+}
+function renderTeam(){
+  const checked=[...document.querySelectorAll('#b-team input:checked')].map(i=>i.value);
+  $('b-team').innerHTML=ROLES.filter(r=>r.k!==cur).map(r=>`<label><input type="checkbox" value="${r.k}" ${checked.includes(r.k)?'checked':''}>${esc(r.short)}</label>`).join('');
+}
+function setHash(h){try{history.replaceState(null,'',h)}catch(e){}}
+function copyRoleLink(){
+  const url=location.href.split(/[?#]/)[0]+'#'+cur;
+  (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>toast('Link copied')).catch(()=>{prompt('Copy this link:',url)});
+}
+function submitBooking(){
+  const name=$('b-name').value.trim(),email=$('b-email').value.trim(),co=$('b-company').value.trim();
+  if(!name||!email||!co){toast('Please fill in the required fields');return}
+  const rl=$('b-role');
+  const team=[...document.querySelectorAll('#b-team input:checked')].map(i=>ROLES.find(r=>r.k===i.value).name).join(', ')||'-';
+  const body=`Name: ${name}\nEmail: ${email}\nCompany: ${co}\nRole: ${rl.options[rl.selectedIndex].text}\nAlso attending: ${team}\n\nNotes: ${$('b-notes').value.trim()||'-'}`;
+  window.location.href=`mailto:scaling@solulab.com?subject=${encodeURIComponent('DATUM Manufacturing demo request: '+co)}&body=${encodeURIComponent(body)}`;
+  toast('Opening your email app with the request…');
+}
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
+
+// Deep links: #cfo or ?role=cfo
+(function(){
+  const q=new URLSearchParams(location.search).get('role');
+  const h=location.hash.slice(1);
+  const k=[q,h].find(x=>ROLES.some(r=>r.k===x));
+  select(k||ROLES[0].k,false);
+})();
+</script>
+<script id="vid-js">
+(function(){
+  function embed(u){
+    var m;
+    if(/\.(mp4|webm)(\?|#|$)/i.test(u))return {t:'v',src:u,start:(typeof t==='number'?t:0)};
+    if(!/^https?:\/\//i.test(u))return null;
+    if((m=u.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/)))return {t:'if',src:'https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1&rel=0'};
+    if((m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/)))return {t:'if',src:'https://player.vimeo.com/video/'+m[1]+'?autoplay=1'};
+    if(/\.(mp4|webm)(\?|$)/i.test(u))return {t:'v',src:u};
+    return {t:'if',src:u};
+  }
+  var modal=document.createElement('div');modal.className='vid-modal';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label','Video player');
+  modal.innerHTML='<button class="vid-x" aria-label="Close video">\u00d7</button><div class="vid-box"></div>';
+  document.body.appendChild(modal);
+  var box=modal.querySelector('.vid-box');
+  function close(){modal.classList.remove('open');box.innerHTML=''}
+  modal.addEventListener('click',function(e){if(e.target===modal||e.target.classList.contains('vid-x'))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))close()});
+  document.querySelectorAll('.vid').forEach(function(sec){
+    var url=(sec.dataset.video||'').trim(),e=url&&embed(url),btn=sec.querySelector('.vid-frame'),note=sec.querySelector('.vid-note');
+    if(e){var b=sec.querySelector('.vbadge.soon');if(b){b.textContent='Watch now';b.classList.remove('soon')}}
+    btn.addEventListener('click',function(){
+      if(!e){note.classList.add('show');return}
+      box.innerHTML='';box.classList.toggle('portrait',sec.dataset.portrait==='1');
+      var el;
+      if(e.t==='v'){el=document.createElement('video');el.controls=true;el.autoplay=true;el.playsInline=true;el.preload='auto'}
+      else{el=document.createElement('iframe');el.allow='autoplay; fullscreen; picture-in-picture';el.allowFullscreen=true;el.title=btn.querySelector('b').textContent}
+      el.src=e.src;box.appendChild(el);modal.classList.add('open');
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQs: AI-Powered Manufacturing ERP | DATUM by SoluLab</title>
+<meta name="description" content="Answers to common questions about DATUM manufacturing ERP: fit, implementation timelines, integrations, AI, security, pricing, support and getting started.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#14233C; --navy-2:#1E3254; --navy-3:#2A4270;
+  --red:#C52242; --red-d:#A31B37; --red-soft:#FBE9ED;
+  --bg:#F6F7FA; --white:#FFFFFF; --line:#E2E6EE; --line-2:#EEF1F6;
+  --ink:#14233C; --muted:#5B6678; --muted-2:#8A93A3;
+  --radius:14px; --shadow:0 10px 30px rgba(20,35,60,.08); --shadow-lg:0 24px 60px rgba(20,35,60,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);background:var(--white);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;margin:10px 0 14px}
+.lead{font-size:18px;color:var(--muted);max-width:720px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:14px 22px;font-weight:700;cursor:pointer;transition:.18s;white-space:nowrap}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 8px 20px rgba(197,34,66,.25)}
+.btn-red:hover{background:var(--red-d);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--navy);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--navy)}
+.btn-sm{padding:9px 14px;font-size:14px;border-radius:8px}
+section{padding:88px 0}
+.center{text-align:center}.center .lead{margin:0 auto}
+
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.logo-mark{width:34px;height:34px;border-radius:9px;background:var(--navy);display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800;position:relative}
+.logo-mark::after{content:"";position:absolute;right:-3px;bottom:-3px;width:11px;height:11px;border-radius:3px;background:var(--red)}
+.logo small{display:block;font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:-3px}
+.nav-links{display:flex;gap:22px;font-size:15px;font-weight:500;color:var(--muted)}
+.nav-links a:hover,.nav-links a.active{color:var(--navy)}
+.nav-links a.active{font-weight:700}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer}
+
+.hero{background:var(--navy);color:#fff;padding:64px 0 110px;position:relative;overflow:hidden;text-align:center}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 400px at 85% 10%,rgba(197,34,66,.28),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(42,66,112,.9),transparent 70%)}
+.hero .wrap{position:relative}
+.hero .eyebrow{color:#FF8FA5}
+.hero h1{font-size:clamp(34px,4.6vw,52px);font-weight:800;margin:14px auto 14px;max-width:820px}
+.hero h1 em{font-style:normal;color:#FF8FA5}
+.hero p{font-size:18.5px;color:#C9D2E3;max-width:660px;margin:0 auto}
+.big-search{max-width:680px;margin:28px auto 0;position:relative}
+.big-search input{width:100%;border:0;border-radius:14px;padding:18px 20px 18px 52px;font-size:17px;outline:none;box-shadow:var(--shadow-lg);color:var(--ink)}
+.big-search input:focus{box-shadow:0 0 0 4px rgba(255,143,165,.45),var(--shadow-lg)}
+.big-search::before{content:"⌕";position:absolute;left:20px;top:50%;transform:translateY(-52%);color:var(--muted-2);font-size:22px;z-index:1}
+.popular{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px;font-size:13.5px;color:#C9D2E3}
+.popular button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer}
+.popular button:hover{border-color:#fff}
+
+.cats-bar{margin-top:-52px;position:relative;z-index:2}
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.cat{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px;text-align:left;cursor:pointer;transition:.15s;box-shadow:var(--shadow)}
+.cat:hover{border-color:var(--navy)}
+.cat.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.cat .ic{font-size:18px}
+.cat b{display:block;font-size:14px;margin-top:6px}
+.cat span{font-size:12px;color:var(--muted)}
+.cat.on span{color:#C9D2E3}
+
+.main{padding:40px 0 80px}
+.layout{display:grid;grid-template-columns:1fr 300px;gap:32px;align-items:start}
+.res-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.res-meta p{font-size:14px;color:var(--muted)}
+.res-meta button{background:none;border:0;color:var(--red);font-weight:700;font-size:14px;cursor:pointer}
+.grp{margin-bottom:28px}
+.grp h3{font-size:19px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.grp h3 small{font-size:12.5px;font-weight:600;color:var(--muted-2)}
+.qa{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:#fff;transition:.15s}
+.qa[open]{border-color:#cfd6e2;box-shadow:var(--shadow)}
+.qa.flash{box-shadow:0 0 0 3px rgba(197,34,66,.25)}
+.qa summary{padding:15px 18px;font-weight:700;font-size:15.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";font-size:20px;color:var(--red);line-height:1;flex:none}
+.qa[open] summary::after{content:"−"}
+.qa .ans{padding:0 18px 16px}
+.qa .ans p{color:var(--muted);font-size:15px}
+.qa .ans-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line-2)}
+.qa .rel{font-size:13.5px;font-weight:700;color:var(--red)}
+.qa .rel::after{content:" →"}
+.qa .cp{background:none;border:1px solid var(--line);border-radius:7px;padding:4px 9px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
+.qa .cp:hover{border-color:var(--navy);color:var(--navy)}
+mark{background:#FFE1E7;color:inherit;border-radius:3px;padding:0 2px}
+.none{text-align:center;border:1.5px dashed var(--line);border-radius:14px;padding:36px 20px;color:var(--muted)}
+.none b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}
+
+.side{position:sticky;top:92px;display:grid;gap:16px}
+.side-card{background:var(--navy);color:#fff;border-radius:16px;padding:22px}
+.side-card h3{font-size:17px;margin-bottom:6px}
+.side-card p{font-size:14px;color:#C9D2E3;margin-bottom:14px}
+.side-card .btn{width:100%;justify-content:center}
+.side-links{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.side-links h4{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted-2);margin-bottom:10px}
+.side-links a{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line-2);font-size:14px;font-weight:600}
+.side-links a:last-child{border-bottom:0}
+.side-links a::after{content:"→";color:var(--red)}
+.side-links a:hover{color:var(--red)}
+
+.book{background:var(--navy);color:#fff}
+.book-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.book .eyebrow{color:#FF8FA5}
+.book h2{color:#fff}
+.book .lead{color:#C9D2E3}
+.book-list{list-style:none;margin-top:24px;display:grid;gap:12px;color:#DCE3F0}
+.book-list li::before{content:"✓";color:#FF8FA5;font-weight:800;margin-right:10px}
+.form-card{background:#fff;color:var(--ink);border-radius:18px;padding:28px;box-shadow:var(--shadow-lg)}
+.tabs2{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px;margin-bottom:16px}
+.tabs2 button{flex:1;border:0;background:none;padding:9px;border-radius:8px;font-weight:600;font-size:14px;cursor:pointer;color:var(--muted)}
+.tabs2 button.on{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(20,35,60,.12)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-grid .full{grid-column:1/-1}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff;outline:none;transition:.15s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(20,35,60,.08)}
+.field .hint{font-weight:500;color:var(--muted-2)}
+.form-card .btn{width:100%;justify-content:center;margin-top:16px}
+.form-card small{display:block;color:var(--muted);font-size:12px;margin-top:10px;text-align:center}
+
+footer{background:#0E192C;color:#9AA6BB;padding:40px 0;font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.foot a:hover{color:#fff}
+.foot-links{display:flex;gap:20px;flex-wrap:wrap}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(30px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;z-index:100;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.sticky-cta{display:none}
+
+@media (max-width:1000px){
+  .cats{grid-template-columns:repeat(3,1fr)}
+  .layout{grid-template-columns:1fr}
+  .side{position:static;grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .nav-links,.nav .btn-red{display:none}
+  .menu-btn{display:block}
+  .nav-links.open{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:#fff;padding:18px 24px;border-bottom:1px solid var(--line);gap:14px}
+  .book-grid{grid-template-columns:1fr}
+  section{padding:64px 0}
+  .sticky-cta{display:block;position:fixed;bottom:0;left:0;right:0;padding:10px 16px;background:#fff;border-top:1px solid var(--line);z-index:60}
+  .sticky-cta .btn{width:100%;justify-content:center}
+  footer{padding-bottom:90px}
+}
+@media (max-width:600px){
+  .cats{grid-template-columns:1fr 1fr}
+  .side,.form-grid{grid-template-columns:1fr}
+  .big-search input{font-size:16px}
+}
+</style>
+<style id="vid-css">
+.vid{padding:80px 0;background:#fff}
+.vid-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:44px;align-items:center}
+.vid h2{font-size:clamp(26px,3vw,36px);font-weight:800;margin:10px 0 12px;letter-spacing:-.02em;line-height:1.15}
+.vid p.vl{color:#5B6678;font-size:16.5px}
+.vid ol{list-style:none;margin:20px 0 0;display:grid;gap:10px;counter-reset:c}
+.vid ol li{counter-increment:c;display:flex;gap:12px;align-items:center;font-weight:600;font-size:15px}
+.vid ol li::before{content:counter(c);flex:none;width:26px;height:26px;border-radius:7px;background:#FBE9ED;color:#C52242;display:grid;place-items:center;font-size:13px;font-weight:800}
+.vid-frame{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#14233C;border:0;width:100%;cursor:pointer;box-shadow:0 24px 60px rgba(20,35,60,.18);color:#fff;text-align:left;display:block;padding:0}
+.vid-frame::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 85% 10%,rgba(197,34,66,.45),transparent 60%),radial-gradient(60% 70% at 0% 100%,rgba(42,66,112,.95),transparent 70%)}
+.vid-frame .vgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:40px 40px}
+.vid-frame .vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:78px;height:78px;border-radius:50%;background:#C52242;display:grid;place-items:center;box-shadow:0 0 0 12px rgba(197,34,66,.25);transition:.2s}
+.vid-frame:hover .vplay{transform:translate(-50%,-50%) scale(1.07)}
+.vid-frame .vplay::after{content:"";border-left:24px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:6px}
+.vid-frame .vtop{position:absolute;top:16px;left:18px;right:18px;display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:700}
+.vid-frame .vbadge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 11px;letter-spacing:.04em}
+.vid-frame .vbadge.soon{background:#FF8FA5;color:#14233C;border-color:#FF8FA5}
+.vid-frame .vbot{position:absolute;left:20px;right:20px;bottom:18px}
+.vid-frame .vbot b{display:block;font-size:18px}
+.vid-frame .vbot span{font-size:13px;color:#C9D2E3}
+.vid-note{margin-top:12px;font-size:13.5px;color:#5B6678;display:none}
+.vid-note a{color:#C52242;font-weight:700}
+.vid-note.show{display:block}
+.vid-modal{position:fixed;inset:0;background:rgba(10,18,32,.82);z-index:200;display:none;align-items:center;justify-content:center;padding:24px}
+.vid-modal.open{display:flex}
+.vid-box{width:min(1000px,100%);aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;position:relative}
+.vid-box iframe,.vid-box video{width:100%;height:100%;border:0;display:block}
+.vid-x{position:absolute;top:18px;right:22px;background:#fff;color:#14233C;border:0;width:40px;height:40px;border-radius:50%;font-size:22px;font-weight:700;cursor:pointer}
+@media (max-width:860px){.vid{padding:56px 0}.vid-grid{grid-template-columns:1fr;gap:24px}.vid-frame .vplay{width:62px;height:62px}}
+</style>
+<style id="site-nav">
+.nav-links{align-items:center}
+.nav-links a.active{color:var(--navy);font-weight:700}
+.nav-links .dd{position:relative}
+.nav-links .dd>a::after{content:" \25BE";font-size:11px}
+.nav-links .dd-menu{display:none;position:absolute;top:100%;left:-14px;padding-top:14px;min-width:240px;z-index:60}
+.nav-links .dd-menu>div{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 24px 60px rgba(20,35,60,.16);padding:8px;display:flex;flex-direction:column}
+.nav-links .dd-menu a{padding:9px 12px;border-radius:8px;color:var(--ink,#14233C);font-size:14px;font-weight:500;white-space:nowrap}
+.nav-links .dd-menu a:hover,.nav-links .dd-menu a.active{background:#F6F7FA;color:var(--navy)}
+.nav-links .dd:hover .dd-menu,.nav-links .dd:focus-within .dd-menu{display:block}
+.nav-links.open{align-items:stretch;max-height:calc(100vh - 72px);overflow:auto}
+.nav-links.open .dd>a::after{content:""}
+.nav-links.open .dd-menu{display:block;position:static;padding:6px 0 0 14px;min-width:0}
+.nav-links.open .dd-menu>div{border:0;box-shadow:none;padding:0;background:none}
+.nav-links.open .dd-menu a{padding:6px 0;color:var(--muted)}
+</style>
+<style id="vid-portrait">.vid-box.portrait{aspect-ratio:9/16;width:auto;height:min(86vh,100%);max-width:100%}.vid-box.portrait video{object-fit:contain}</style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a href="index.html" class="logo">
+      <span class="logo-mark">D</span>
+      <span>DATUM<small>Manufacturing ERP</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="DATUM-Manufacturing-Capabilities.html">Platform</a>
+      <div class="dd"><a href="DATUM-Manufacturing-Solutions-by-Segment.html">Solutions</a><div class="dd-menu"><div><a href="DATUM-Manufacturing-Solutions-by-Segment.html">By manufacturing segment</a><a href="DATUM-Manufacturing-Solutions-by-Role.html">By business role</a><a href="DATUM-Manufacturing-Solutions-by-Challenge.html">By business challenge</a></div></div></div>
+      <a href="DATUM-Manufacturing-Use-Cases-v3.html">Use cases</a>
+      <a href="DATUM-Manufacturing-Interactive-Demo.html">Interactive demo</a>
+      <div class="dd"><a href="DATUM-Manufacturing-Case-Studies.html" class="active">Resources</a><div class="dd-menu"><div><a href="DATUM-Manufacturing-Case-Studies.html">Case studies</a><a href="DATUM-Manufacturing-ROI-Calculator.html">ROI calculator</a><a href="DATUM-Manufacturing-ERP-Readiness-Assessment.html">Readiness assessment</a><a href="DATUM-Manufacturing-Integrations.html">Integrations</a><a href="DATUM-Manufacturing-Security-Trust.html">Security &amp; trust</a><a href="DATUM-Manufacturing-FAQs.html" class="active">FAQs</a><a href="DATUM-Manufacturing-Brochure.html">Product brochure</a></div></div></div>
+      <a href="DATUM-Manufacturing-Pricing-Engagement.html">Pricing</a>
+    </nav>
+    <a href="#ask" class="btn btn-red btn-sm">Book a demo</a>
+    <button class="menu-btn" aria-label="Open menu" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">DATUM by SoluLab · Frequently asked questions</span>
+    <h1>Straight answers about <em>AI-powered manufacturing ERP.</em></h1>
+    <p>Everything manufacturers ask us before a first call, from fit and timelines to AI, security and cost.</p>
+    <label class="big-search"><span style="position:absolute;left:-9999px">Search FAQs</span><input id="q" type="search" placeholder="Search questions, e.g. timeline, Tally, AI, cost" maxlength="80" autocomplete="off"></label>
+    <div class="popular" id="popular">Popular:
+      <button data-q="how long">How long does it take?</button>
+      <button data-q="replace">Replace our ERP?</button>
+      <button data-q="cost">What does it cost?</button>
+      <button data-q="AI">How does the AI work?</button>
+    </div>
+  </div>
+</section>
+
+<div class="cats-bar"><div class="wrap"><div class="cats" id="cats"></div></div></div>
+
+<div class="main" id="faqs">
+  <div class="wrap layout">
+    <div>
+      <div class="res-meta"><p id="meta"></p><button id="clearBtn" onclick="resetAll()" hidden>Clear search & filters</button></div>
+      <div id="list" aria-live="polite"></div>
+    </div>
+    <aside class="side">
+      <div class="side-card"><h3>Still have a question?</h3><p>Ask a manufacturing ERP consultant. We answer within one business day.</p><a href="#ask" class="btn btn-red" onclick="setMode('ask')">Ask us directly →</a></div>
+      <div class="side-links"><h4>Try it yourself</h4>
+        <a href="DATUM-Manufacturing-Interactive-Demo.html">Interactive demo</a>
+        <a href="DATUM-Manufacturing-ROI-Calculator.html">ROI calculator</a>
+        <a href="DATUM-Manufacturing-ERP-Readiness-Assessment.html">Readiness assessment</a>
+        <a href="DATUM-Manufacturing-Solutions-by-Challenge.html#check">60-second challenge check</a>
+        <a href="DATUM-Manufacturing-Pricing-Engagement.html#estimator">Scope estimator</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- VIDEO PLACEHOLDER (overview): paste your YouTube, Vimeo or .mp4 link into data-video="" below -->
+<section class="vid" id="video" data-video="videos/DATUM_1min_Vertical.mp4" data-portrait="1" data-slot="overview">
+  <div class="wrap vid-grid">
+    <div>
+      <span class="eyebrow">Watch the overview</span>
+      <h2>Most questions answered in one minute.</h2>
+      <p class="vl">A short overview of what DATUM is, who it's for, and how getting started works.</p>
+      <ol><li>What DATUM is</li><li>Who it's for</li><li>How to get started</li></ol>
+    </div>
+    <div>
+      <button class="vid-frame" type="button" aria-label="Play video: DATUM in 1 minute">
+        <span class="vgrid"></span>
+        <span class="vtop"><span class="vbadge soon">Video coming soon</span><span class="vbadge">1:00</span></span>
+        <span class="vplay"></span>
+        <span class="vbot"><b>DATUM in 1 minute</b><span>DATUM by SoluLab</span></span>
+      </button>
+      <p class="vid-note" role="status">This video is being produced. Until then, <a href="#ask">book a live demo</a> and we'll walk you through it personally.</p>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="ask">
+  <div class="wrap book-grid">
+    <div>
+      <span class="eyebrow">Talk to us</span>
+      <h2>Ask a question, or see the answers live in a demo.</h2>
+      <p class="lead">A consultant who knows manufacturing will reply, not a generic support queue.</p>
+      <ul class="book-list">
+        <li>Reply within one business day</li>
+        <li>Answers specific to your plant and systems</li>
+        <li>30-minute tailored demo if you'd like one</li>
+        <li>No obligation and no sales sequence</li>
+      </ul>
+    </div>
+    <form class="form-card" onsubmit="event.preventDefault();submitForm()">
+      <div class="tabs2" role="tablist"><button type="button" data-m="demo" class="on" role="tab">Book a demo</button><button type="button" data-m="ask" role="tab">Ask a question</button></div>
+      <div class="form-grid">
+        <div class="field"><label for="b-name">Full name *</label><input id="b-name" required maxlength="80"></div>
+        <div class="field"><label for="b-email">Work email *</label><input id="b-email" type="email" required maxlength="120"></div>
+        <div class="field"><label for="b-company">Company *</label><input id="b-company" required maxlength="80"></div>
+        <div class="field"><label for="b-topic">Topic</label><select id="b-topic"></select></div>
+        <div class="field full"><label for="b-msg" id="msgLabel">What would you like to see? <span class="hint">(optional)</span></label><textarea id="b-msg" rows="4" maxlength="1000" placeholder="Products, plants, current systems…"></textarea></div>
+      </div>
+      <button type="submit" class="btn btn-red" id="submitBtn">Request my tailored demo →</button>
+      <small>We reply within one business day. Your details are used only to respond to you.</small>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><b style="color:#fff">DATUM</b> by SoluLab · AI-powered manufacturing ERP</div>
+    <div class="foot-links">
+      <a href="index.html">Overview</a>
+      <a href="DATUM-Manufacturing-Case-Studies.html">Case studies</a>
+      <a href="DATUM-Manufacturing-Security-Trust.html">Security</a>
+      <a href="DATUM-Manufacturing-Pricing-Engagement.html">Pricing</a>
+      <a href="#ask">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-cta"><a href="#ask" class="btn btn-red">Book a demo</a></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const CATS=[
+ ['about','💡','About DATUM'],['fit','🏭','Fit & segments'],['impl','🗓️','Implementation'],['integ','🔌','Integrations'],['ai','🤖','AI'],
+ ['sec','🔒','Security & data'],['price','💳','Pricing'],['support','🛠️','Support & training'],['start','🚀','Getting started']
+];
+const P={demo:'DATUM-Manufacturing-Interactive-Demo.html',cap:'DATUM-Manufacturing-Capabilities.html',seg:'DATUM-Manufacturing-Solutions-by-Segment.html',role:'DATUM-Manufacturing-Solutions-by-Role.html',ch:'DATUM-Manufacturing-Solutions-by-Challenge.html',cs:'DATUM-Manufacturing-Case-Studies.html',roi:'DATUM-Manufacturing-ROI-Calculator.html',ready:'DATUM-Manufacturing-ERP-Readiness-Assessment.html',int:'DATUM-Manufacturing-Integrations.html',sec:'DATUM-Manufacturing-Security-Trust.html',price:'DATUM-Manufacturing-Pricing-Engagement.html'};
+// [id, category, question, answer, [link, label]?]
+const FAQ=[
+ ['what-is-datum','about','What is DATUM?','DATUM is an AI-powered manufacturing ERP from SoluLab. It combines a proven open-source ERP core (ERPNext) with manufacturing-specific workflows, live dashboards, AI forecasts and alerts, and a conversational assistant that answers questions from your own data.',[P.cap,'Explore the platform']],
+ ['who-for','about','Who is DATUM for?','Small and mid-sized manufacturers, typically from one to several plants, who have outgrown spreadsheets or an ageing ERP, and want better control of margin, delivery, inventory and quality.',[P.seg,'See solutions by segment']],
+ ['diff','about','How is DATUM different from a traditional ERP?','Three things: manufacturing workflows configured for your segment from day one, AI built in rather than sold as an add-on, and a phased delivery model where each phase goes live and is measured before the next begins.',[P.price,'Compare commercial models']],
+ ['erpnext','about','What does "built on ERPNext" mean for us?','ERPNext is a widely used open-source ERP framework. Building on it means a mature, publicly reviewable core, no per-seat licences on the core, and no lock-in to proprietary formats. SoluLab adds manufacturing extensions, integrations and the AI layer.',[P.sec,'Read about the platform security']],
+ ['case-studies','about','Do you have client case studies?','Our case studies page currently shows implementation blueprints: composite scenarios showing how DATUM addresses common problems, with target KPIs. Named client stories are added as clients approve publication, and reference calls can be arranged during evaluation.',[P.cs,'View the blueprints']],
+
+ ['segments','fit','Which manufacturing segments do you support?','Automotive components, industrial machinery, metal fabrication, plastics and packaging, electrical and electronics, food and beverage, and chemicals and pharmaceuticals. The same platform supports discrete, batch, process and mixed-mode production.',[P.seg,'Solutions by segment']],
+ ['not-listed','fit','Our segment isn\'t listed. Can DATUM still fit?','Very likely. Most manufacturers map closely to one of the supported production models. Tell us how you make things and we\'ll show the nearest configuration.'],
+ ['size','fit','Is DATUM suitable for a single small plant?','Yes. A single-plant, focused first phase is a common starting point. The same system scales to multiple plants later using the same template.',[P.price+'#estimator','Size your scope']],
+ ['multi-plant','fit','Can it handle several plants and warehouses?','Yes. Multi-plant, multi-warehouse operations are supported, with plant-level permissions, inter-plant transfers and consolidated reporting.'],
+ ['mixed','fit','We make both discrete and process products. Is that a problem?','No. DATUM supports discrete, batch and mixed-mode manufacturing in one system, including different costing methods per product line.'],
+ ['compliance','fit','Does DATUM make us compliant with IATF 16949, FSSC 22000 or GMP?','No software makes a company compliant on its own. DATUM provides the records, approvals, traceability and audit trails these standards require. Where validation is needed, such as in pharmaceuticals, it is planned into the implementation.',[P.seg,'See compliance by segment']],
+
+ ['timeline','impl','How long does implementation take?','A typical first phase takes 10–16 weeks from kick-off to go-live, after a 2–3 week discovery sprint. Larger multi-plant programmes run in several phases. Use the scope estimator for a timeline based on your modules and integrations.',[P.price+'#estimator','Estimate your timeline']],
+ ['phases','impl','Why do you implement in phases?','Phases reduce risk. Each one delivers working modules and measurable KPIs before the next starts, so you see value early and can adjust the plan based on results rather than waiting for a single go-live.'],
+ ['disruption','impl','Will implementation disrupt production?','Rollout is planned around your production schedule, with parallel running where needed and cutover by plant or module. Shop-floor teams are trained before go-live.'],
+ ['team','impl','How much of our team\'s time is needed?','Each area needs a process owner, typically with 20–30% of their time during the phase, plus an executive sponsor for decisions. Super-users help with testing and training.',[P.ready,'Check your readiness']],
+ ['data-migration','impl','How is our existing data migrated?','Item masters, BOMs, routings, open orders and balances are cleaned, mapped and loaded in stages, with test loads before go-live. Historical transaction migration is scoped separately where needed.'],
+ ['ready','impl','How do we know if we\'re ready?','Take the 5-minute readiness assessment. It scores strategy, processes, data, systems, people and budget, and recommends an implementation path.',[P.ready,'Take the assessment']],
+
+ ['replace-erp','integ','Do we have to replace our current ERP?','No. DATUM can run as an AI and visibility layer over your existing ERP, handle manufacturing while finance stays where it is, or replace it in phases. Replacement is one option, not a requirement.',[P.int+'#patterns','See integration patterns']],
+ ['which-systems','integ','Which systems can DATUM connect to?','Existing ERPs and accounting (such as SAP, Oracle, Dynamics, Tally), PLCs and SCADA, MES, scales and scanners, CAD and PLM, LIMS, CRM, customer EDI, BI tools and identity providers. Exact connectors and versions are confirmed during scoping.',[P.int+'#catalogue','Browse the catalogue']],
+ ['machines','integ','Can DATUM read data from our machines?','Yes. Most PLCs and controllers can be connected through OPC-UA, Modbus or vendor drivers via an edge gateway. Older machines can use simple counters or sensors. Machine connectivity is often a later phase.'],
+ ['tally','integ','Can we keep Tally (or our accounting software)?','Yes. DATUM can push invoices, purchases and stock journals to your accounting system and pull balances, or replace it as part of the core ERP.'],
+ ['not-in-catalogue','integ','Our system isn\'t in the integration catalogue. Can you connect it?','Most likely. Any system with an API, database access, file export or EDI can be connected; scheduled file or database sync is a reliable fallback for older systems.'],
+
+ ['ai-what','ai','What does the AI in DATUM actually do?','It forecasts demand and delivery risk, flags margin, shortage, downtime and quality risks before they hit, and answers questions in plain English from your ERP data, showing the sources used.',[P.demo,'Try it in the demo']],
+ ['ai-data','ai','How much data does the AI need?','Dashboards and alerts work from go-live. Forecasting and prediction improve with history, typically 6–12 months of clean data. AI features are switched on and validated once enough history is available.'],
+ ['ai-permissions','ai','Can the AI assistant show people data they shouldn\'t see?','No. The assistant retrieves data with the same permissions as the user asking. If a user cannot open a report or field, the assistant cannot use it.',[P.sec,'How AI is governed']],
+ ['ai-actions','ai','Can the AI change data on its own?','No. It can suggest actions and prepare drafts, but transactions are created or changed only when a person with the right permissions approves them.'],
+ ['ai-training','ai','Is our data used to train AI models?','Model hosting and data terms are agreed during scoping. Options include providers under enterprise terms that exclude training on your data, or models hosted in your own cloud.'],
+
+ ['hosting','sec','Where can DATUM be hosted?','Managed cloud in the region you choose, your own AWS, Azure or Google Cloud account, or on-premise. Each option has a clear split of responsibilities.',[P.sec+'#deploy','Compare deployment options']],
+ ['access','sec','How is access controlled?','Role-based permissions by document and action, field-level restrictions for sensitive values like costs and prices, record-level rules by plant or customer, SSO and two-factor authentication.'],
+ ['audit','sec','Is there an audit trail?','Yes. Documents keep a version history of who changed what and when, transactions are amended or cancelled rather than silently edited, and logins and integration messages are logged.'],
+ ['own-data','sec','Who owns our data?','You do. Data can be exported at any time through reports, export tools or APIs, and a full export is provided if the contract ends.'],
+ ['questionnaire','sec','Can you complete our security questionnaire?','Yes. Send it with a security pack request and we\'ll complete it, along with architecture, hosting and access-control documentation.',[P.sec+'#pack','Request the security pack']],
+
+ ['cost','price','How much does DATUM cost?','It depends on modules, integrations, data migration and plants, so we don\'t publish a single price. Send your scope and we\'ll provide an indicative range within one business day; a fixed quote follows a short scoping call.',[P.price,'See how pricing works']],
+ ['licences','price','Are there per-user licence fees?','There are no per-seat licence fees on the open-source ERP core. Recurring costs cover the AI layer, hosting and support, and are set out clearly in your proposal.'],
+ ['scope-change','price','What if the scope changes?','Each phase has a fixed scope. Changes go through a simple change-control step where cost and timeline impact are agreed before work starts.'],
+ ['roi','price','How do we build the business case?','Use the ROI calculator to model profit impact, cash release and payback. We then validate the assumptions against your data during discovery.',[P.roi,'Open the ROI calculator']],
+ ['payback','price','How quickly does it pay back?','It depends on your starting point and adoption. The ROI calculator shows conservative, expected and ambitious cases with a realistic ramp-up, rather than counting full benefits from day one.',[P.roi,'Estimate your payback']],
+
+ ['support','support','What support is available after go-live?','Support plans with agreed response times, managed hosting, updates, monitoring and a budget for enhancements, plus quarterly KPI reviews.',[P.price,'See Run & improve']],
+ ['training','support','How are users trained?','Role-based training for each group, super-users who support colleagues, documentation and short refresher sessions. Shop-floor screens are designed to need minimal training.'],
+ ['updates','support','How are updates handled?','Framework and module updates are tested in a staging environment and applied on an agreed schedule, with critical security fixes prioritised.'],
+ ['in-house','support','Can our IT team take over later?','Yes. With an open-source core and documented extensions, your team can take on administration and development, with SoluLab support as needed.'],
+
+ ['first-step','start','What is the first step?','A 30-minute call where we understand your operation and show DATUM configured for your segment. If there\'s a fit, the next step is a 2–3 week discovery sprint that ends with a fixed-scope plan.'],
+ ['demo-prep','start','What should we prepare for a demo?','Nothing is required. If you can, share your segment, number of plants, current systems and your two biggest operational problems, so we can tailor the walkthrough.'],
+ ['try-first','start','Can we try DATUM before talking to anyone?','Yes. The interactive demo builds a sample workspace from your inputs in about two minutes, with no sign-up.',[P.demo,'Open the interactive demo']],
+ ['who-join','start','Who from our team should join the first call?','Ideally the person who owns the problem (often operations or finance) and someone from IT. Larger evaluations usually add the CEO, plant heads and quality.',[P.role,'What each role gets']]
+];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cat='all';
+
+function hl(text,q){
+  if(!q)return esc(text);
+  const words=q.split(/\s+/).filter(w=>w.length>1).map(pat);
+  if(!words.length)return esc(text);
+  // split the raw text on matches, then escape each piece, so markup can't break entities
+  return text.split(new RegExp('('+words.join('|')+')','gi')).map((part,i)=>i%2?`<mark>${esc(part)}</mark>`:esc(part)).join('');
+}
+function matches(f,q){
+  if(!q)return true;
+  const hay=(f[2]+' '+f[3]).toLowerCase();
+  return q.toLowerCase().split(/\s+/).filter(Boolean).every(w=>new RegExp(pat(w),'i').test(hay));
+}
+// short terms (e.g. "AI", "MES") match whole words only, so "ai" doesn't match "training"
+function pat(w){const e=w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return w.length<=3?'\\b'+e+'\\b':e}
+function renderCats(){
+  const counts={};FAQ.forEach(f=>counts[f[1]]=(counts[f[1]]||0)+1);
+  $('cats').innerHTML=`<button class="cat ${cat==='all'?'on':''}" data-c="all"><span class="ic">📚</span><b>All questions</b><span>${FAQ.length} answers</span></button>`+
+    CATS.map(c=>`<button class="cat ${cat===c[0]?'on':''}" data-c="${c[0]}"><span class="ic">${c[1]}</span><b>${esc(c[2])}</b><span>${counts[c[0]]} answers</span></button>`).join('');
+  document.querySelectorAll('#cats .cat').forEach(b=>b.addEventListener('click',()=>{cat=b.dataset.c;renderCats();render();
+    window.scrollTo({top:$('faqs').getBoundingClientRect().top+scrollY-90,behavior:'smooth'})}));
+}
+function render(){
+  const q=$('q').value.trim();
+  const list=FAQ.filter(f=>(cat==='all'||f[1]===cat)&&matches(f,q));
+  const filtered=q||cat!=='all';
+  $('clearBtn').hidden=!filtered;
+  $('meta').textContent=q?`${list.length} answer${list.length===1?'':'s'} for "${q}"${cat!=='all'?' in '+CATS.find(c=>c[0]===cat)[2]:''}`:`${list.length} answers${cat!=='all'?' in '+CATS.find(c=>c[0]===cat)[2]:''}`;
+  if(!list.length){
+    $('list').innerHTML=`<div class="none"><b>No answer found${q?' for "'+esc(q)+'"':''}</b>Try fewer words, or ask us directly and we'll reply within one business day.<br><br><a href="#ask" class="btn btn-red btn-sm" onclick="setMode('ask',true)">Ask this question →</a></div>`;
+    return;
+  }
+  const groups=CATS.filter(c=>list.some(f=>f[1]===c[0]));
+  $('list').innerHTML=groups.map(g=>{const items=list.filter(f=>f[1]===g[0]);return `<div class="grp"><h3><span aria-hidden="true">${g[1]}</span>${esc(g[2])} <small>${items.length}</small></h3>${items.map(f=>`
+    <details class="qa" id="faq-${f[0]}" ${q&&list.length<=4?'open':''}><summary><span>${hl(f[2],q)}</span></summary><div class="ans"><p>${hl(f[3],q)}</p>
+      <div class="ans-foot">${f[4]?`<a class="rel" href="${f[4][0]}">${esc(f[4][1])}</a>`:'<span></span>'}<button class="cp" data-id="${f[0]}" type="button">Copy link</button></div></div></details>`).join('')}</div>`}).join('');
+  document.querySelectorAll('.qa .cp').forEach(b=>b.addEventListener('click',()=>copyLink(b.dataset.id)));
+  document.querySelectorAll('.qa').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)setHash('#'+d.id)}));
+}
+let st;$('q').addEventListener('input',()=>{clearTimeout(st);st=setTimeout(render,120)});
+document.querySelectorAll('#popular button').forEach(b=>b.addEventListener('click',()=>{$('q').value=b.dataset.q;cat='all';renderCats();render();window.scrollTo({top:$('faqs').getBoundingClientRect().top+scrollY-90,behavior:'smooth'})}));
+function resetAll(){$('q').value='';cat='all';renderCats();render()}
+function setHash(h){try{history.replaceState(null,'',h)}catch(e){}}
+function copyLink(id){
+  const url=location.href.split('#')[0]+'#faq-'+id;
+  (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>toast('Link copied')).catch(()=>{prompt('Copy this link:',url)});
+}
+
+// Form: demo or question
+$('b-topic').innerHTML=CATS.map(c=>`<option value="${c[0]}">${esc(c[2])}</option>`).join('')+'<option value="other">Something else</option>';
+$('b-topic').value='start';
+let mode='demo';
+function setMode(m,prefill){
+  mode=m;
+  document.querySelectorAll('.tabs2 button').forEach(b=>{const on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+  $('msgLabel').innerHTML=m==='ask'?'Your question *':'What would you like to see? <span class="hint">(optional)</span>';
+  $('b-msg').required=m==='ask';
+  $('b-msg').placeholder=m==='ask'?'Type your question…':'Products, plants, current systems…';
+  $('submitBtn').textContent=m==='ask'?'Send my question →':'Request my tailored demo →';
+  if(prefill&&$('q').value.trim()&&!$('b-msg').value)$('b-msg').value=$('q').value.trim();
+  if(cat!=='all')$('b-topic').value=cat;
+}
+document.querySelectorAll('.tabs2 button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
+function submitForm(){
+  const name=$('b-name').value.trim(),email=$('b-email').value.trim(),co=$('b-company').value.trim(),msg=$('b-msg').value.trim();
+  if(!name||!email||!co||(mode==='ask'&&!msg)){toast('Please fill in the required fields');return}
+  const tp=$('b-topic');
+  const subj=(mode==='ask'?'DATUM question: ':'DATUM Manufacturing demo request: ')+co;
+  const body=`Name: ${name}\nEmail: ${email}\nCompany: ${co}\nTopic: ${tp.options[tp.selectedIndex].text}\nRequest: ${mode==='ask'?'Question':'Tailored demo'}\n\n${mode==='ask'?'Question':'Notes'}: ${msg||'-'}`;
+  window.location.href=`mailto:scaling@solulab.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+  toast('Opening your email app…');
+}
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
+
+// Structured data for search engines (FAQPage)
+(function(){
+  const s=document.createElement('script');s.type='application/ld+json';
+  s.textContent=JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',mainEntity:FAQ.map(f=>({'@type':'Question',name:f[2],acceptedAnswer:{'@type':'Answer',text:f[3]}}))});
+  document.head.appendChild(s);
+})();
+
+// Init + deep links: #faq-<id>, ?q=search, ?topic=ai
+(function(){
+  const p=new URLSearchParams(location.search);
+  if(p.get('q'))$('q').value=p.get('q').slice(0,80);
+  if(CATS.some(c=>c[0]===p.get('topic')))cat=p.get('topic');
+  renderCats();render();
+  const m=location.hash.match(/^#faq-([\w-]+)/);
+  if(m){const d=document.getElementById('faq-'+m[1]);if(d){d.open=true;d.classList.add('flash');setTimeout(()=>{d.scrollIntoView({block:'center'});},50);setTimeout(()=>d.classList.remove('flash'),2200)}}
+})();
+</script>
+<script id="vid-js">
+(function(){
+  function embed(u){
+    var m;
+    if(/\.(mp4|webm)(\?|#|$)/i.test(u))return {t:'v',src:u,start:(typeof t==='number'?t:0)};
+    if(!/^https?:\/\//i.test(u))return null;
+    if((m=u.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/)))return {t:'if',src:'https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1&rel=0'};
+    if((m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/)))return {t:'if',src:'https://player.vimeo.com/video/'+m[1]+'?autoplay=1'};
+    if(/\.(mp4|webm)(\?|$)/i.test(u))return {t:'v',src:u};
+    return {t:'if',src:u};
+  }
+  var modal=document.createElement('div');modal.className='vid-modal';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label','Video player');
+  modal.innerHTML='<button class="vid-x" aria-label="Close video">\u00d7</button><div class="vid-box"></div>';
+  document.body.appendChild(modal);
+  var box=modal.querySelector('.vid-box');
+  function close(){modal.classList.remove('open');box.innerHTML=''}
+  modal.addEventListener('click',function(e){if(e.target===modal||e.target.classList.contains('vid-x'))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))close()});
+  document.querySelectorAll('.vid').forEach(function(sec){
+    var url=(sec.dataset.video||'').trim(),e=url&&embed(url),btn=sec.querySelector('.vid-frame'),note=sec.querySelector('.vid-note');
+    if(e){var b=sec.querySelector('.vbadge.soon');if(b){b.textContent='Watch now';b.classList.remove('soon')}}
+    btn.addEventListener('click',function(){
+      if(!e){note.classList.add('show');return}
+      box.innerHTML='';box.classList.toggle('portrait',sec.dataset.portrait==='1');
+      var el;
+      if(e.t==='v'){el=document.createElement('video');el.controls=true;el.autoplay=true;el.playsInline=true;el.preload='auto'}
+      else{el=document.createElement('iframe');el.allow='autoplay; fullscreen; picture-in-picture';el.allowFullscreen=true;el.title=btn.querySelector('b').textContent}
+      el.src=e.src;box.appendChild(el);modal.classList.add('open');
+    });
+  });
+})();
+</script>
+</body>
+</html>

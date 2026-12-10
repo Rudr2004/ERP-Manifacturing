@@ -1,0 +1,5 @@
+# Internal files that should not go on the public website
+.claude
+pages.html
+*.pdf
+*.py
