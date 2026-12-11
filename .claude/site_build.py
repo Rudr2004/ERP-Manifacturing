@@ -157,7 +157,7 @@ def footer(f):
 
 
 HEAD = '''<!-- SITE:HEAD -->
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml"><link rel="icon" href="/favicon-32.png?v=3" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DATUM by SoluLab">
 <meta property="og:title" content="{title}">

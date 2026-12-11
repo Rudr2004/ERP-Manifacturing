@@ -76,5 +76,49 @@
     v.addEventListener('ended', function () { track('video_complete', { video: name }); }, { once: true });
   }, true);
 
+  // Email links: many visitors have no desktop mail app, so a bare mailto: opens nothing.
+  // Offer Gmail, Outlook, the default app, or copying the address.
+  var em = null;
+  function closeEm() { if (em) { em.remove(); em = null; } }
+  function openEm(a) {
+    closeEm();
+    var u = new URL(a.href), to = decodeURIComponent(u.pathname), subj = u.searchParams.get('subject') || '', body = u.searchParams.get('body') || '';
+    var enc = encodeURIComponent;
+    var gmail = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + enc(to) + (subj ? '&su=' + enc(subj) : '') + (body ? '&body=' + enc(body) : '');
+    var outlook = 'https://outlook.office.com/mail/deeplink/compose?to=' + enc(to) + (subj ? '&subject=' + enc(subj) : '') + (body ? '&body=' + enc(body) : '');
+    em = document.createElement('div'); em.className = 'em-pop'; em.setAttribute('role', 'dialog'); em.setAttribute('aria-label', 'Email ' + to);
+    em.innerHTML = '<div class="em-h"><b>Email us</b><span></span><button type="button" class="em-x" aria-label="Close">&times;</button></div>' +
+      '<a class="em-o" target="_blank" rel="noopener" data-m="gmail">Open in Gmail</a>' +
+      '<a class="em-o" target="_blank" rel="noopener" data-m="outlook">Open in Outlook</a>' +
+      '<a class="em-o" data-m="app">Use my email app</a>' +
+      '<button type="button" class="em-o em-copy">Copy address</button>';
+    em.querySelector('.em-h span').textContent = to;
+    em.querySelector('[data-m=gmail]').href = gmail;
+    em.querySelector('[data-m=outlook]').href = outlook;
+    em.querySelector('[data-m=app]').href = a.href;
+    em.querySelectorAll('a.em-o').forEach(function (o) { o.addEventListener('click', function () { track('email_click', { method: o.dataset.m }); setTimeout(closeEm, 50); }); });
+    em.querySelector('.em-x').addEventListener('click', closeEm);
+    var cp = em.querySelector('.em-copy');
+    cp.addEventListener('click', function () {
+      var done = function () { cp.textContent = 'Copied: ' + to; track('email_click', { method: 'copy' }); };
+      if (navigator.clipboard) navigator.clipboard.writeText(to).then(done, function () { prompt('Copy this address:', to); });
+      else prompt('Copy this address:', to);
+    });
+    document.body.appendChild(em);
+    var r = a.getBoundingClientRect(), w = em.offsetWidth, h = em.offsetHeight;
+    var left = Math.min(Math.max(12, r.left), window.innerWidth - w - 12);
+    var top = r.bottom + 8 + h > window.innerHeight ? r.top - h - 8 : r.bottom + 8;
+    em.style.left = left + 'px'; em.style.top = Math.max(12, top) + 'px';
+    em.querySelector('.em-o').focus();
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="mailto:"]');
+    if (a && !a.classList.contains('em-o')) { e.preventDefault(); openEm(a); return; }
+    if (em && !em.contains(e.target)) closeEm();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeEm(); });
+  window.addEventListener('scroll', closeEm, { passive: true });
+  window.addEventListener('resize', closeEm);
+
   track('page_view_context', { segment: saved.segment || '', role: saved.role || '', utm_campaign: saved.utm_campaign || '' });
 })();
