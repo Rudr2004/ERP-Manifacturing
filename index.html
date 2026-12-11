@@ -137,26 +137,18 @@ h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;margin:10px 0 14px}
 .phone .cover .pl::after{content:"";border-left:24px solid #fff;border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
 .phone .cover .len{position:absolute;right:14px;top:14px;background:rgba(20,35,60,.88);color:#fff;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:8px}
 .w-cap{font-size:13px;color:var(--muted)}
-.vm-land .vl-box{position:relative;width:min(1100px,100%);display:grid;grid-template-columns:1fr 240px;gap:16px;align-items:start}
-.vm.vm-land video{width:100%;aspect-ratio:16/9;height:auto;max-height:80vh;border-radius:14px;background:#000}
-.vm.vm-land .x{top:-56px;right:0}
-.vl-chap{list-style:none;display:grid;gap:6px;margin:0;padding:0}
-.vl-chap button{width:100%;min-height:44px;display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:8px 12px;cursor:pointer;text-align:left;font:inherit;font-size:14px;font-weight:600}
-.vl-chap button:hover,.vl-chap button.on{background:rgba(255,255,255,.16);border-color:#fff}
-.vl-chap b{font-size:12.5px;color:var(--pink);font-variant-numeric:tabular-nums;min-width:38px}
-@media (max-width:900px){.watch2{grid-template-columns:1fr;gap:32px}.w-player{order:-1}.vm-land .vl-box{grid-template-columns:1fr}.vl-chap{grid-template-columns:1fr 1fr}.vm.vm-land .x{top:-52px}}
-@media (max-width:520px){.phone{width:min(300px,86vw)}.vl-chap{grid-template-columns:1fr}.vl-chap{max-height:30vh;overflow:auto}}
-/* Short-video modal */
-.vm{position:fixed;inset:0;background:rgba(10,18,32,.85);z-index:200;display:none;align-items:center;justify-content:center;padding:24px}
-.vm.open{display:flex}
-.vm video{height:min(86vh,900px);max-width:100%;aspect-ratio:9/16;border-radius:14px;background:#000}
-.vm .x{position:absolute;top:18px;right:22px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--navy);font-size:24px;font-weight:700;cursor:pointer}
+.walkthrough-full{margin-top:56px}
+.walkthrough-video{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:24px;align-items:start}
+.walkthrough-video video{width:100%;aspect-ratio:16/9;height:auto;border-radius:14px;background:#000;box-shadow:0 20px 50px rgba(10,18,32,.16)}
+.walkthrough-video .chap ol{max-height:420px;overflow:auto}
 
 @media (max-width:1000px){
   .trust-grid{grid-template-columns:repeat(2,1fr)}.trust-note{grid-column:1/-1}
   .probs,.why{grid-template-columns:1fr}
   .watch{grid-template-columns:1fr}
   .inds{grid-template-columns:repeat(2,1fr)}
+  .walkthrough-video{grid-template-columns:1fr}
+  .walkthrough-video .chap ol{grid-template-columns:repeat(2,1fr);max-height:none}
 }
 @media (max-width:700px){
   section{padding:64px 0}
@@ -173,6 +165,7 @@ h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;margin:10px 0 14px}
   .diff-row>div:last-child::before{content:"DATUM: ";color:var(--red)}
   .diff-row:nth-child(2)>div:first-child{border-top:0}
 }
+@media (max-width:520px){.phone{width:min(300px,86vw)}.walkthrough-video .chap ol{grid-template-columns:1fr}}
 @media (max-width:480px){.inds{grid-template-columns:1fr}.ind{min-height:0}}
 </style>
 <!-- SITE:HEAD -->
@@ -270,7 +263,8 @@ h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;margin:10px 0 14px}
 
 <!-- 04 PRODUCT IN ACTION -->
 <section class="alt" id="walkthrough">
-  <div class="wrap watch2">
+  <div class="wrap">
+    <div class="watch2">
     <div class="w-copy">
       <span class="eyebrow">See the product in action</span>
       <h2>DATUM in 60 seconds</h2>
@@ -281,10 +275,10 @@ h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;margin:10px 0 14px}
         <li><span class="n">3</span><div><b>Cash in stock and invoices</b><span>Finance sees shipped-but-not-invoiced orders and slow-moving stock, ready to act on.</span></div></li>
       </ol>
       <div class="w-more">
-        <button type="button" class="w-long" id="longBtn" aria-label="Watch the full 5-minute product walkthrough">
+        <a class="w-long" id="longBtn" href="#full-walkthrough" aria-label="Watch the full 5-minute product walkthrough">
           <img src="/assets/img/product/walkthrough-poster.webp" alt="" width="160" height="90" loading="lazy">
           <span><b>Want the full story?</b>Watch the 5-minute product walkthrough, with chapters</span>
-        </button>
+        </a>
         <a class="tlink" href="/interactive-demo">Or explore the interactive demo yourself →</a>
       </div>
     </div>
@@ -298,23 +292,33 @@ h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;margin:10px 0 14px}
       </div>
       <p class="w-cap">Real DATUM screens · subtitles on · sound recommended</p>
     </div>
+    </div>
+    <div class="walkthrough-full" id="full-walkthrough">
+      <div class="head">
+        <span class="eyebrow">Full product walkthrough</span>
+        <h2>Explore DATUM in five minutes</h2>
+        <p class="lead">Watch the complete walkthrough or jump straight to a chapter.</p>
+      </div>
+      <div class="walkthrough-video">
+        <video id="wt" preload="none" playsinline controls poster="/assets/img/product/walkthrough-poster.webp" aria-label="DATUM product walkthrough, about five minutes">
+          <source src="/videos/DATUM_Manufacturing_ERP_Walkthrough.mp4" type="video/mp4">
+          <track kind="captions" srclang="en" label="English" src="/videos/DATUM_Manufacturing_ERP_Walkthrough.en.vtt" default>
+        </video>
+        <div class="chap">
+          <h3>Chapters</h3>
+          <ol id="chapters" aria-label="Walkthrough chapters">
+            <li><button type="button" data-t="0"><b>00:00</b>Three profit leaks</button></li>
+            <li><button type="button" data-t="43"><b>00:43</b>Operations overview</button></li>
+            <li><button type="button" data-t="81"><b>01:21</b>Margin erosion</button></li>
+            <li><button type="button" data-t="130"><b>02:10</b>Late orders and shortages</button></li>
+            <li><button type="button" data-t="180"><b>03:00</b>Cash in stock and invoices</button></li>
+            <li><button type="button" data-t="231"><b>03:51</b>AI answers with approval</button></li>
+          </ol>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
-
-<div class="vm vm-land" id="vmLong" role="dialog" aria-modal="true" aria-label="DATUM 5-minute product walkthrough">
-  <div class="vl-box">
-    <button class="x" type="button" aria-label="Close video">×</button>
-    <video id="wt" preload="none" playsinline controls aria-label="DATUM product walkthrough"><source src="/videos/DATUM_Manufacturing_ERP_Walkthrough.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/videos/DATUM_Manufacturing_ERP_Walkthrough.en.vtt" default></video>
-    <ol class="vl-chap" id="chapters" aria-label="Chapters">
-      <li><button type="button" data-t="0"><b>00:00</b>Three profit leaks</button></li>
-      <li><button type="button" data-t="43"><b>00:43</b>Operations overview</button></li>
-      <li><button type="button" data-t="81"><b>01:21</b>Margin erosion</button></li>
-      <li><button type="button" data-t="130"><b>02:10</b>Late orders and shortages</button></li>
-      <li><button type="button" data-t="180"><b>03:00</b>Cash in stock and invoices</button></li>
-      <li><button type="button" data-t="231"><b>03:51</b>AI answers with approval</button></li>
-    </ol>
-  </div>
-</div>
 
 <!-- 05 INDUSTRIES -->
 <section id="industries">
@@ -401,25 +405,17 @@ h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;margin:10px 0 14px}
   // Primary: 1-minute overview plays inline (nothing downloads until Play)
   var ov=document.getElementById('ov'),oc=document.getElementById('ovCover');
   oc.addEventListener('click',function(){oc.hidden=true;ov.hidden=false;ov.preload='auto';ov.play().catch(function(){});ov.focus()});
-  // Secondary: full 5-minute walkthrough in a modal, with chapters
-  var vm=document.getElementById('vmLong'),v=document.getElementById('wt'),opener=null;
-  function open(t){
-    opener=document.activeElement;vm.classList.add('open');document.documentElement.style.overflow='hidden';
-    var go=function(){if(t!=null){try{v.currentTime=t}catch(e){}}v.play().catch(function(){})};
-    if(v.readyState>=1)go();else{v.preload='auto';v.addEventListener('loadedmetadata',go,{once:true});v.load()}
-    vm.querySelector('.x').focus();
-  }
-  function close(){if(!vm.classList.contains('open'))return;v.pause();vm.classList.remove('open');document.documentElement.style.overflow='';if(opener)try{opener.focus()}catch(e){}}
-  document.getElementById('longBtn').addEventListener('click',function(){open(0);window.datumTrack&&datumTrack('video_open',{video:'walkthrough'})});
+  // Full 5-minute walkthrough plays inline, with chapter navigation
+  var v=document.getElementById('wt');
+  document.getElementById('longBtn').addEventListener('click',function(){window.datumTrack&&datumTrack('video_open',{video:'walkthrough'})});
   document.querySelectorAll('#chapters button').forEach(function(b){
     b.addEventListener('click',function(){
+      var seek=function(){try{v.currentTime=+b.dataset.t}catch(e){}v.play().catch(function(){})};
       document.querySelectorAll('#chapters button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
-      try{v.currentTime=+b.dataset.t}catch(e){}v.play().catch(function(){});
+      if(v.readyState>=1)seek();else{v.preload='metadata';v.addEventListener('loadedmetadata',seek,{once:true});v.load()}
       window.datumTrack&&datumTrack('video_chapter',{chapter:b.textContent.trim()});
     });
   });
-  vm.addEventListener('click',function(e){if(e.target===vm||e.target.classList.contains('x'))close()});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 })();
 </script>
 </body>
