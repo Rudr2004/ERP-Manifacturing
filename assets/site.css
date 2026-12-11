@@ -118,3 +118,15 @@ select:not([multiple]){-webkit-appearance:none;-moz-appearance:none;appearance:n
   background-repeat:no-repeat!important;background-position:right 14px center!important;background-size:16px 16px!important;
   padding-right:44px!important;text-overflow:ellipsis;cursor:pointer}
 select::-ms-expand{display:none}
+
+/* Manufacturing backdrops: blueprint grid + industrial line art (decorative only) */
+body section.hero{background-image:url(/assets/img/bg/hero-industrial.svg),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:min(1440px,140%) auto,40px 40px,40px 40px;background-position:right bottom,center top,center top;background-repeat:no-repeat,repeat,repeat}
+body .cta-band{background-image:url(/assets/img/bg/factory-skyline.svg),linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:1440px auto,40px 40px,40px 40px;background-position:center bottom,center,center;background-repeat:no-repeat,repeat,repeat}
+main section:not([class]),body>section:not([class]),section.alt,section#faq,.diag,.arch-sec,.vid,.ws-section,.value{position:relative;isolation:isolate}
+main section:not([class])::after,body>section:not([class])::after,section.alt::after,section#faq::after,.diag::after,.arch-sec::after,.vid::after,.ws-section::after,.value::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:url(/assets/img/bg/gears-light.svg),linear-gradient(rgba(20,35,60,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(20,35,60,.045) 1px,transparent 1px);
+  background-size:420px 420px,32px 32px,32px 32px;background-position:right -150px top -130px,center top,center top;background-repeat:no-repeat,repeat,repeat;
+  -webkit-mask-image:radial-gradient(120% 90% at 100% 0%,#000 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,.12) 100%);mask-image:radial-gradient(120% 90% at 100% 0%,#000 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,.12) 100%)}
+section.alt::after,section#faq::after,.diag::after,.vid::after{background-position:left -150px bottom -130px,center top,center top;-webkit-mask-image:radial-gradient(120% 90% at 0% 100%,#000 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,.12) 100%);mask-image:radial-gradient(120% 90% at 0% 100%,#000 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,.12) 100%)}
+@media (max-width:700px){main section:not([class])::after,body>section:not([class])::after,section.alt::after,section#faq::after,.diag::after,.arch-sec::after,.vid::after,.ws-section::after,.value::after{background-size:260px 260px,28px 28px,28px 28px}}
+@media print{body section.hero,body .cta-band{background-image:none}section::after{display:none!important}}
