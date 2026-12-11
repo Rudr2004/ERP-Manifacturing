@@ -8,8 +8,7 @@ html{scroll-padding-top:84px}
 .dh-wrap{max-width:1200px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;gap:28px}
 .dh-logo{display:flex;align-items:center;gap:10px;color:var(--d-navy);text-decoration:none;font-weight:800;font-size:18px;letter-spacing:-.01em;flex:none}
 .dh-logo small{display:block;font-size:10.5px;font-weight:600;color:var(--d-muted);letter-spacing:.04em;margin-top:-2px}
-.dh-mark{width:34px;height:34px;border-radius:9px;background:var(--d-navy);color:#fff;display:grid;place-items:center;font-size:15px;position:relative}
-.dh-mark::after{content:"";position:absolute;right:-3px;bottom:-3px;width:11px;height:11px;border-radius:3px;background:var(--d-red);border:2px solid #fff}
+.dh-mark{width:38px;height:38px;display:block;flex:none;object-fit:contain}
 .dh-nav{display:flex;align-items:center;gap:4px;margin-left:auto}
 .dh-item{position:relative}
 .dh-top{background:none;border:0;font:inherit;font-size:15px;font-weight:600;color:#2B3A55;padding:10px 14px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:6px}
@@ -73,7 +72,7 @@ html{scroll-padding-top:84px}
 .df h4{color:#fff;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 12px}
 .df ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .df-brand p{margin:12px 0 16px;max-width:320px}
-.df-brand .dh-logo{color:#fff}.df-brand .dh-logo small{color:#9AA6BB}.df-brand .dh-mark::after{border-color:#0E192C}
+.df-brand .dh-logo{color:#fff}.df-brand .dh-logo small{color:#9AA6BB}.df-brand .dh-mark{background:#fff;border-radius:9px;padding:4px}
 .df-soc{display:flex;gap:10px}
 .df-soc a{width:38px;height:38px;border-radius:10px;border:1px solid #2A3A57;display:grid;place-items:center}
 .df-bottom{border-top:1px solid #22324D;margin-top:40px;padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px}

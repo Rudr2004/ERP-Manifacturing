@@ -121,7 +121,7 @@ def header(f):
         crumbs = f'\n<nav class="dh-crumbs" aria-label="Breadcrumb"><ol>{"".join(parts)}</ol></nav>'
     cta = '' if f == 'book-a-demo.html' else f'<a class="dh-cta" href="/book-a-demo?from={frm}" data-track="cta_header">Book a Demo</a>'
     return (f'<!-- SITE:HEADER -->\n<header class="dh" id="dh"><div class="dh-wrap">'
-            f'<a class="dh-logo" href="/" aria-label="DATUM manufacturing ERP home"><span class="dh-mark">D</span><span>DATUM<small>by SoluLab</small></span></a>'
+            f'<a class="dh-logo" href="/" aria-label="DATUM manufacturing ERP home"><img class="dh-mark" src="/assets/img/datum-logo.svg" alt="" width="34" height="34"><span>DATUM<small>by SoluLab</small></span></a>'
             f'<nav class="dh-nav" id="dhNav" aria-label="Main">{item("Product", prod)}{item("Industries", ind, True)}{item("Resources", res)}</nav>'
             f'{cta}<button class="dh-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="dhNav">{icon("menu")}</button>'
             f'</div></header>{crumbs}\n<!-- /SITE:HEADER -->')
@@ -136,7 +136,7 @@ def footer(f):
 <footer class="df"><div class="df-in">
   <div class="df-grid">
     <div class="df-brand">
-      <a class="dh-logo" href="/"><span class="dh-mark">D</span><span>DATUM<small>by SoluLab</small></span></a>
+      <a class="dh-logo" href="/"><img class="dh-mark" src="/assets/img/datum-logo.svg" alt="" width="34" height="34"><span>DATUM<small>by SoluLab</small></span></a>
       <p>AI-powered manufacturing ERP, built and delivered by SoluLab. Rated 4.9/5 on Clutch from 55 client reviews.</p>
       <div class="df-soc">
         <a href="https://www.linkedin.com/company/solulab" target="_blank" rel="noopener" aria-label="SoluLab on LinkedIn">{icon("linkedin")}</a>
