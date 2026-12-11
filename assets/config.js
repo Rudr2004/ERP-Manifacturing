@@ -5,7 +5,7 @@ window.DATUM_CONFIG = {
   bookingCalendarUrl: '',
 
   // Web3Forms access key (https://web3forms.com) so demo requests arrive by email without opening the visitor's mail app.
-  web3formsKey: '',
+  web3formsKey: 'c254ec21-73fc-48ed-83fb-75a3322a0e8c',
 
   // Google Analytics 4 measurement ID, e.g. 'G-XXXXXXXXXX'. Tracks page visits, CTA clicks, videos, tools and bookings.
   ga4Id: '',

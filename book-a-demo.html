@@ -242,9 +242,15 @@ document.addEventListener('DOMContentLoaded',function(){
     var p=payload();sent=true;$('go').disabled=true;$('go').firstChild.textContent='Sending… ';
     var after=function(){ if(!(C.bookingCalendarUrl&&showCalendar(p)))finish(false); };
     if(C.web3formsKey){
-      var body=Object.assign({access_key:C.web3formsKey,subject:'DATUM demo request: '+p.company,from_name:'DATUM website'},p);
+      // Readable field names in the email; empty fields are left out
+      var LBL={name:'Name',company:'Company',email:'Work email',phone:'Phone',industry:'Industry',role:'Role',challenge:'Main challenge',
+        notes:'Notes from visitor',attached:'Attached context',source_page:'Booked from page',landing_page:'First page visited',
+        utm_source:'UTM source',utm_medium:'UTM medium',utm_campaign:'UTM campaign',utm_content:'UTM content'};
+      var body={access_key:C.web3formsKey,subject:'DATUM demo request: '+p.company+' ('+p.name+')',from_name:'DATUM website',
+        replyto:p.email,botcheck:''};
+      Object.keys(LBL).forEach(function(k){if(p[k])body[LBL[k]]=p[k]});
       fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)})
-        .then(function(r){return r.json()}).then(function(r){if(!r.success)throw new Error(r.message||'failed');after()})
+        .then(function(r){return r.json()}).then(function(r){if(!r||!r.success)throw new Error((r&&r.message)||'failed');after()})
         .catch(function(){sent=false;$('go').disabled=false;$('go').firstChild.textContent='Book my demo ';
           $('formerr').textContent='Something went wrong sending your request. Please try again, or email '+(C.salesEmail||'sales@solulab.com')+'.';$('formerr').style.display='block'});
     } else {
