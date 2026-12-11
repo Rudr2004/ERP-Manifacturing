@@ -1,31 +1,132 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "cleanUrls": false,
+  "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/DATUM-Manufacturing-Homepage-v3.html", "destination": "/", "permanent": true },
-    { "source": "/home", "destination": "/", "permanent": true }
+    {
+      "source": "/DATUM-Manufacturing-Homepage-v3.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-Capabilities.html",
+      "destination": "/product",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-Use-Cases-v3.html",
+      "destination": "/use-cases",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-Interactive-Demo.html",
+      "destination": "/interactive-demo",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-Integrations.html",
+      "destination": "/integrations",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-Solutions-by-Segment.html",
+      "destination": "/industries",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-Solutions-by-Role.html",
+      "destination": "/roles",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-Solutions-by-Challenge.html",
+      "destination": "/challenges",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-Case-Studies.html",
+      "destination": "/implementation-blueprints",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-ROI-Calculator.html",
+      "destination": "/roi-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-ERP-Readiness-Assessment.html",
+      "destination": "/readiness-assessment",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-Pricing-Engagement.html",
+      "destination": "/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-Security-Trust.html",
+      "destination": "/security",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-FAQs.html",
+      "destination": "/faqs",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-Brochure.html",
+      "destination": "/brochure",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies",
+      "destination": "/implementation-blueprints",
+      "permanent": true
+    }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
       ]
     },
     {
       "source": "/videos/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=604800" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
       ]
     },
     {
       "source": "/favicon.svg",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=604800" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
       ]
     }
   ]

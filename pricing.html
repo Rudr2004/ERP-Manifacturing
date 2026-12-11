@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing & Engagement Models | DATUM Manufacturing ERP by SoluLab</title>
+<meta name="description" content="How DATUM manufacturing ERP is scoped and priced: engagement models, what drives cost, what's included, and a scope estimator for your plants, modules and integrations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#14233C; --navy-2:#1E3254; --navy-3:#2A4270;
+  --red:#C52242; --red-d:#A31B37; --red-soft:#FBE9ED;
+  --bg:#F6F7FA; --white:#FFFFFF; --line:#E2E6EE; --line-2:#EEF1F6;
+  --ink:#14233C; --muted:#5B6678; --muted-2:#8A93A3;
+  --radius:14px; --shadow:0 10px 30px rgba(20,35,60,.08); --shadow-lg:0 24px 60px rgba(20,35,60,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);background:var(--white);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;margin:10px 0 14px}
+.lead{font-size:18px;color:var(--muted);max-width:720px}
+section{padding:88px 0}
+.center{text-align:center}.center .lead{margin:0 auto}
+.tlink{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--red);font-weight:600;background:none;border:0;padding:0;cursor:pointer;text-decoration:none}
+.tlink:hover{text-decoration:underline}
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 400px at 85% 10%,rgba(197,34,66,.28),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(42,66,112,.9),transparent 70%)}
+.hero .wrap{position:relative}
+.hero .eyebrow{color:#FF8FA5}
+.hero h1{font-size:clamp(32px,4.6vw,52px);font-weight:800;margin:14px 0 16px;max-width:900px}
+.hero h1 em{font-style:normal;color:#FF8FA5}
+.hero p{font-size:19px;color:#C9D2E3;max-width:680px}
+.faq{max-width:860px;margin:32px auto 0}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{font-weight:700;font-size:16.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:28px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;color:var(--red);line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq details p{color:var(--muted);margin-top:10px;font-size:15px}
+@media (max-width:860px){section{padding:64px 0}}
+@media (max-width:420px){.wrap{padding:0 18px}}
+.hero{padding:64px 0 120px}
+.principles{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:22px;color:#DCE3F0;font-size:14.5px}
+.principles span::before{content:"✓";color:#FF8FA5;font-weight:800;margin-right:8px}
+
+/* Three engagement options */
+.models{margin-top:-72px;position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.md{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;position:relative}
+.md.feat{border:2px solid var(--red);box-shadow:var(--shadow-lg)}
+.md .badge{position:absolute;top:-12px;left:24px;background:var(--red);color:#fff;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:.04em}
+.md .md-ic{width:44px;height:44px;border-radius:11px;background:var(--red-soft);color:var(--red);display:grid;place-items:center;margin-bottom:12px}
+.md .md-ic .ic{width:24px;height:24px}
+.md .n{font-size:12px;font-weight:800;color:var(--red);letter-spacing:.1em}
+.md h3{font-size:20px;margin:4px 0 6px}
+.md .for{font-size:14px;color:var(--muted)}
+.md .meta{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.md .meta span{font-size:12px;font-weight:700;background:var(--bg);border-radius:8px;padding:5px 9px}
+.md ul{list-style:none;display:grid;gap:8px;flex:1;margin-bottom:16px}
+.md li{font-size:14px;padding-left:20px;position:relative}
+.md li::before{content:"✓";position:absolute;left:0;color:var(--red);font-weight:800}
+.md .price{border-top:1px solid var(--line-2);padding-top:12px;font-size:13px;color:var(--muted)}
+.md .price b{color:var(--navy)}
+.models-note{margin-top:20px;font-size:15px;color:var(--muted);text-align:center}
+.models-note b{color:var(--navy)}
+
+/* One-time vs recurring */
+.costs{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:32px}
+.cc{border:1px solid var(--line);border-radius:16px;background:#fff;padding:24px}
+.cc.rec{background:var(--navy);color:#fff;border-color:var(--navy)}
+.cc .t{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+.cc.rec .t{color:#FF8FA5}
+.cc h3{font-size:20px;margin:6px 0 14px}
+.cc ul{list-style:none;display:grid;gap:14px}
+.cc li b{display:block;font-size:15.5px}
+.cc li span{font-size:14px;color:var(--muted)}
+.cc.rec li span{color:#C9D2E3}
+.cc .foot-note{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);font-size:13.5px;color:#DCE3F0}
+.drivers{display:grid;gap:0}
+.dv{display:grid;grid-template-columns:1fr 92px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line-2);font-size:14.5px;font-weight:600}
+.dv:last-child{border-bottom:0}
+.dv small{display:block;color:var(--muted);font-size:13px;font-weight:400}
+.dots{display:flex;gap:4px;justify-content:flex-end}
+.dots i{width:16px;height:8px;border-radius:3px;background:var(--line)}
+.dots i.on{background:var(--red)}
+.cmp-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table.cmp{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+table.cmp th,table.cmp td{padding:12px 14px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:top}
+table.cmp th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted-2);font-weight:700;background:var(--bg)}
+table.cmp th.us{background:var(--navy);color:#fff}
+table.cmp td.us{background:#F6F2F4;font-weight:600}
+table.cmp tr:last-child td{border-bottom:0}
+table.cmp td:first-child{font-weight:700;width:22%}
+.incl{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--bg)}
+.box h3{font-size:16px;margin-bottom:10px}
+.box ul{list-style:none;display:grid;gap:8px}
+.box li{font-size:14px;padding-left:22px;position:relative}
+.box.yes li::before{content:"✓";position:absolute;left:0;color:var(--red);font-weight:800}
+.box.opt li::before{content:"+";position:absolute;left:2px;color:var(--navy);font-weight:800}
+
+/* Estimator */
+.est{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:start}
+.est-in{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{margin-bottom:12px}
+.field label,.field .lbl{display:block;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:6px}
+.field select{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;outline:none}
+.field select:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(20,35,60,.08)}
+.mods{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mods label{display:flex;align-items:center;gap:8px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13.5px;font-weight:600;cursor:pointer;margin:0;background:#fff}
+.mods label.on{border-color:var(--red);background:var(--red-soft)}
+.mods input{accent-color:var(--red);width:auto}
+.grp-t{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2);margin:16px 0 10px}
+.seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:none;min-height:40px;padding:8px 6px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;color:var(--muted)}
+.seg button.on{background:var(--navy);color:#fff}
+.est-out{background:var(--navy);color:#fff;border-radius:14px;padding:22px}
+.tier{display:inline-block;background:var(--red);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:4px 10px}
+.est-out h3{font-size:21px;margin:10px 0 6px}
+.est-out>p{color:#C9D2E3;font-size:14.5px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.kpis div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 14px}
+.kpis span{display:block;font-size:12px;color:#C9D2E3;font-weight:600}
+.kpis b{display:block;font-size:19px;margin-top:2px}
+.team{font-size:13.5px;color:#DCE3F0;margin-bottom:14px}
+.team b{color:#fff}
+.phase-list{display:grid;gap:6px;margin-bottom:14px}
+.phase-list div{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;background:rgba(255,255,255,.05);border-radius:8px;padding:8px 10px}
+.phase-list span{color:#C9D2E3;text-align:right}
+.est-out .note{font-size:12.5px;color:#C9D2E3}
+.est-out .tlink{color:#FF8FA5}
+
+/* After you book */
+.after{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px;counter-reset:s}
+.as{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;position:relative}
+.as::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--red-soft);color:var(--red);font-weight:800;font-size:14px;margin-bottom:10px}
+.as b{display:block;font-size:16px;margin-bottom:4px}
+.as p{font-size:14px;color:var(--muted)}
+
+@media (max-width:960px){
+  .models{grid-template-columns:1fr;row-gap:24px;max-width:560px;margin-left:auto;margin-right:auto}
+  .costs,.est,.after,.incl{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .mods,.row2{grid-template-columns:1fr}
+  .seg{flex-direction:column}
+}
+</style>
+<!-- SITE:HEAD -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DATUM by SoluLab">
+<meta property="og:title" content="Pricing & Engagement Models | DATUM Manufacturing ERP by SoluLab">
+<meta property="og:description" content="How DATUM manufacturing ERP is scoped and priced: engagement models, what drives cost, what's included, and a scope estimator for your plants, modules and integrations.">
+<meta property="og:url" content="https://erpmanifacturing.vercel.app/pricing">
+<meta property="og:image" content="https://erpmanifacturing.vercel.app/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://erpmanifacturing.vercel.app/pricing">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/config.js"></script>
+<script src="/assets/site.js" defer></script>
+<!-- /SITE:HEAD -->
+</head>
+<body>
+<!-- SITE:HEADER -->
+<header class="dh" id="dh"><div class="dh-wrap"><a class="dh-logo" href="/" aria-label="DATUM manufacturing ERP home"><span class="dh-mark">D</span><span>DATUM<small>by SoluLab</small></span></a><nav class="dh-nav" id="dhNav" aria-label="Main"><div class="dh-item"><button class="dh-top" type="button" aria-expanded="false">Product</button><div class="dh-panel"><a href="/product"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><div><b>Platform overview</b><span>Every module from order to cash, with AI built in</span></div></a><a href="/use-cases"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg><div><b>Use cases</b><span>20 everyday plant and finance workflows</span></div></a><a href="/interactive-demo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><div><b>Interactive demo</b><span>Explore a working DATUM workspace</span></div></a><a href="/integrations"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v5"/></svg><div><b>Integrations</b><span>Works with your ERP, accounting and machines</span></div></a></div></div><div class="dh-item"><button class="dh-top" type="button" aria-expanded="false">Industries</button><div class="dh-panel wide"><div class="dh-sub">Manufacturing segments</div><a href="/industries#auto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3 17v-4l2-5h14l2 5v4"/><path d="M3 13h18"/></svg><div><b>Automotive components</b></div></a><a href="/industries#machinery"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><div><b>Industrial machinery</b></div></a><a href="/industries#metal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><div><b>Metal fabrication</b></div></a><a href="/industries#plastics"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg><div><b>Plastics & packaging</b></div></a><a href="/industries#electronics"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><div><b>Electrical & electronics</b></div></a><a href="/industries#food"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19 13 11"/></svg><div><b>Food & beverage</b></div></a><a href="/industries#chem"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7 15h10"/></svg><div><b>Chemicals & pharma</b></div></a><div class="dh-sub">Also browse by</div><a href="/roles"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><div><b>By role</b><span>What DATUM gives each leader</span></div></a><a href="/challenges"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><div><b>By business challenge</b><span>Margin, delays, shortages, downtime</span></div></a></div></div><div class="dh-item cur"><button class="dh-top" type="button" aria-expanded="false">Resources</button><div class="dh-panel"><a href="/implementation-blueprints"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><div><b>Implementation blueprints</b><span>How DATUM is rolled out, step by step</span></div></a><a href="/roi-calculator"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6.5h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18.5h8"/></svg><div><b>ROI calculator</b><span>Estimate savings and payback</span></div></a><a href="/readiness-assessment"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><div><b>ERP readiness check</b><span>8 questions, instant score</span></div></a><a href="/pricing" class="cur" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg><div><b>Pricing & engagement</b><span>How projects are scoped and priced</span></div></a><a href="/security"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><div><b>Security & trust</b><span>Data protection, access and AI controls</span></div></a><a href="/faqs"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .5c0 2-2.5 2-2.5 4M12 17h.01"/></svg><div><b>FAQs</b><span>Answers to common questions</span></div></a><a href="/brochure"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><div><b>Product brochure</b><span>A short overview to share with your team</span></div></a></div></div></nav><a class="dh-cta" href="/book-a-demo?from=pricing" data-track="cta_header">Book a Demo</a><button class="dh-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="dhNav"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></header>
+<nav class="dh-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/implementation-blueprints">Resources</a></li><li aria-current="page">Pricing & engagement</li></ol></nav>
+<!-- /SITE:HEADER -->
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">DATUM by SoluLab · Pricing & engagement</span>
+    <h1>Pay for outcomes in phases, <em>not for a big-bang gamble.</em></h1>
+    <p>Compare the three ways to start, see what you pay once versus every year, and know what happens after you book.</p>
+    <div class="principles"><span>Fixed scope per phase</span><span>Pay by milestone</span><span>No per-seat licences on the ERP core</span><span>Your data, your system</span></div>
+  </div>
+</section>
+
+<div class="wrap" id="models">
+  <div class="models">
+    <div class="md">
+      <span class="md-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span>
+      <div class="n">KEEP YOUR EXISTING ERP</div><h3>AI intelligence layer</h3>
+      <p class="for">Dashboards, predictive alerts and the AI assistant on top of the ERP you already run.</p>
+      <div class="meta"><span>8–16 weeks</span><span>Setup + annual subscription</span></div>
+      <ul><li>Connectors to your ERP and machines</li><li>Command center and role dashboards</li><li>Predictive risk alerts</li><li>Permission-aware AI assistant</li></ul>
+      <p class="price"><b>Scoped per project</b>, scaled to plants and data sources</p>
+    </div>
+    <div class="md feat"><span class="badge">COMMON STARTING POINT</span>
+      <span class="md-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V10l6 4v-4l6 4V6l6 3v12z"/><path d="M3 21h18M8 17h2M14 17h2"/></svg></span>
+      <div class="n">START WITH ONE PLANT</div><h3>Single-plant ERP</h3>
+      <p class="for">Core manufacturing modules, implemented in phases, each live and measured before the next.</p>
+      <div class="meta"><span>10–16 weeks per phase</span><span>Milestone billing</span></div>
+      <ul><li>Production, inventory, purchasing & MRP, accounting & costing</li><li>Data migration and integrations in scope</li><li>Training, go-live and hypercare</li><li>KPI dashboard to track results</li></ul>
+      <p class="price"><b>Fixed price per phase</b>, scoped per project</p>
+    </div>
+    <div class="md">
+      <span class="md-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="8.5" y="14" width="7" height="7" rx="1.5"/><path d="M6.5 10v2h11v-2M12 12v2"/></svg></span>
+      <div class="n">CONNECT MULTIPLE PLANTS</div><h3>Enterprise ERP</h3>
+      <p class="for">A multi-plant programme with advanced workflows, integrations and one view across sites.</p>
+      <div class="meta"><span>Phased releases</span><span>Milestone billing</span></div>
+      <ul><li>Advanced planning, quality and maintenance workflows</li><li>Integrations with your ERP, accounting, machines and partners</li><li>Multi-plant visibility and consolidated reporting</li><li>Rolled out site by site from one template</li></ul>
+      <p class="price"><b>Fixed price per phase</b>, scoped per project</p>
+    </div>
+  </div>
+  <p class="models-note">Every manufacturer's scope is different, so pricing is scoped per project. <b>Not sure where to start?</b> A 2–3 week fixed-fee discovery sprint ends with a fixed-scope plan.</p>
+</div>
+
+<section id="costs">
+  <div class="wrap">
+    <span class="eyebrow">What you pay for</span>
+    <h2>One-time costs and recurring costs, kept separate</h2>
+    <p class="lead">Cost is driven by scope and complexity, not by the number of people who log in.</p>
+    <div class="costs">
+      <div class="cc">
+        <span class="t">One-time</span><h3>Implementation</h3>
+        <ul>
+          <li><b>Discovery sprint</b><span>Fixed fee, 2–3 weeks: processes, data, KPIs and a phase plan.</span></li>
+          <li><b>Implementation, per phase</b><span>Configuration, data migration, integrations, testing, training and go-live.</span></li>
+          <li><b>Extensions, if needed</b><span>Custom workflows or reports, scoped and fixed before build.</span></li>
+        </ul>
+      </div>
+      <div class="cc rec">
+        <span class="t">Recurring</span><h3>Running and improving</h3>
+        <ul>
+          <li><b>Hosting</b><span>Scaled to plants, data volume and your deployment choice.</span></li>
+          <li><b>AI usage</b><span>AI features and model usage for forecasts, alerts and the assistant.</span></li>
+          <li><b>Support & improvement</b><span>Agreed response times, updates, monitoring and quarterly KPI reviews.</span></li>
+        </ul>
+        <p class="foot-note">No per-seat licence fees on the open-source ERP core. Recurring costs are set out in your proposal.</p>
+      </div>
+    </div>
+
+    <details class="more" id="drivers"><summary>What makes the cost bigger or smaller</summary><div class="more-in">
+      <div class="drivers">
+        <div class="dv"><div>Number of modules<small>Each live module adds configuration, testing and training</small></div><div class="dots" aria-label="High impact"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+        <div class="dv"><div>Integrations<small>Systems connected and how complex they are</small></div><div class="dots" aria-label="High impact"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+        <div class="dv"><div>Data migration<small>Volume and quality of BOMs, items and history</small></div><div class="dots" aria-label="Medium-high impact"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+        <div class="dv"><div>Plants & sites<small>Process differences between sites</small></div><div class="dots" aria-label="Medium-high impact"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+        <div class="dv"><div>Custom extensions<small>Unique workflows beyond standard configuration</small></div><div class="dots" aria-label="Medium-high impact"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+        <div class="dv"><div>Regulatory validation<small>e.g. GMP or 21 CFR Part 11 validation</small></div><div class="dots" aria-label="Medium impact"><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+        <div class="dv"><div>Number of users<small>Training effort; not per-seat licences on the core</small></div><div class="dots" aria-label="Low impact"><i class="on"></i><i></i><i></i><i></i></div></div>
+      </div>
+    </div></details>
+
+    <details class="more"><summary>What's included in every phase, and what's scoped separately</summary><div class="more-in">
+      <div class="incl">
+        <div class="box yes"><h3>Included in every implementation phase</h3><ul>
+          <li>Project manager and solution consultant</li><li>Configuration of in-scope modules</li><li>Data migration for in-scope masters and balances</li><li>Role-based dashboards and standard reports</li><li>User training and documentation</li><li>Go-live support and hypercare period</li></ul></div>
+        <div class="box opt"><h3>Scoped separately when needed</h3><ul>
+          <li>Custom extensions and bespoke reports</li><li>Integrations beyond those agreed in scope</li><li>Machine and IIoT connectivity hardware</li><li>Regulatory validation documentation</li><li>On-site support beyond agreed days</li><li>Historical data migration beyond agreed period</li></ul></div>
+      </div>
+    </div></details>
+
+    <details class="more"><summary>How this compares with a licence-led ERP project</summary><div class="more-in">
+      <div class="cmp-wrap"><table class="cmp">
+        <tr><th></th><th class="us">DATUM by SoluLab</th><th>Typical licence-led ERP project</th></tr>
+        <tr><td>Core software</td><td class="us">Open-source ERPNext core; no per-seat licences on the core</td><td>Per-user licences, often rising each year</td></tr>
+        <tr><td>Project structure</td><td class="us">Fixed-scope phases, each live and measured</td><td>Large single go-live after a long project</td></tr>
+        <tr><td>Payment</td><td class="us">By milestone, as phases are delivered</td><td>Large upfront licence and implementation fees</td></tr>
+        <tr><td>AI</td><td class="us">Built in: forecasts, alerts and an assistant on your data</td><td>Often an add-on product with separate fees</td></tr>
+        <tr><td>Keeping your ERP</td><td class="us">Option to run DATUM as an AI layer over it</td><td>Usually requires replacement</td></tr>
+        <tr><td>Lock-in</td><td class="us">Open core, documented extensions, full data export</td><td>Proprietary platform and data formats</td></tr>
+      </table></div>
+    </div></details>
+  </div>
+</section>
+
+<section style="background:var(--bg);padding-top:64px">
+  <div class="wrap">
+    <span class="eyebrow">Optional</span>
+    <h2>Want a rough size before we talk?</h2>
+    <p class="lead">Select plants, modules and complexity to see an indicative project size and phase-1 timeline. Your result travels with your demo request.</p>
+    <details class="more" id="estimator"><summary>Estimate your scope</summary><div class="more-in">
+      <div class="est">
+        <form class="est-in" onsubmit="event.preventDefault()">
+          <div class="row2">
+            <div class="field"><label for="e-plants">Plants / sites</label><select id="e-plants"><option value="1">1</option><option value="2" selected>2–3</option><option value="4">4–6</option><option value="7">7 or more</option></select></div>
+            <div class="field"><label for="e-users">Users</label><select id="e-users"><option value="25">Up to 25</option><option value="75" selected>25–100</option><option value="200">100–300</option><option value="400">300+</option></select></div>
+          </div>
+          <div class="field"><span class="lbl" id="e-approach-l">Approach</span><div class="seg" id="e-approach" role="group" aria-labelledby="e-approach-l"><button type="button" data-v="full" class="on" aria-pressed="true">Full ERP</button><button type="button" data-v="layer" aria-pressed="false">AI layer over my ERP</button><button type="button" data-v="unsure" aria-pressed="false">Not sure</button></div></div>
+          <div class="grp-t">Modules</div>
+          <div class="mods" id="e-mods"></div>
+          <div class="grp-t">Complexity</div>
+          <div class="row2">
+            <div class="field"><label for="e-int">Integrations</label><select id="e-int"><option value="0">None</option><option value="2" selected>1–2 (e.g. accounting)</option><option value="4">3–5</option><option value="7">6 or more</option></select></div>
+            <div class="field"><label for="e-mig">Data migration</label><select id="e-mig"><option value="0">Light (clean masters)</option><option value="1" selected>Moderate</option><option value="2">Heavy (messy, multi-source)</option></select></div>
+            <div class="field"><label for="e-cust">Custom workflows</label><select id="e-cust"><option value="0">Standard is fine</option><option value="1" selected>A few</option><option value="2">Significant</option></select></div>
+            <div class="field"><label for="e-reg">Regulated (GMP / validation)</label><select id="e-reg"><option value="0" selected>No</option><option value="1">Yes</option></select></div>
+          </div>
+          <div class="field"><label for="e-dep">Deployment</label><select id="e-dep"><option value="Managed cloud">Managed cloud</option><option value="Your cloud account">Your cloud account</option><option value="On-premise">On-premise</option></select></div>
+        </form>
+        <div class="est-out" aria-live="polite">
+          <span class="tier" id="o-tier"></span>
+          <h3 id="o-head"></h3>
+          <p id="o-desc"></p>
+          <div class="kpis">
+            <div><span>Phase 1 timeline</span><b id="o-p1"></b></div>
+            <div><span>Full rollout</span><b id="o-full"></b></div>
+            <div><span>Modules in scope</span><b id="o-mods"></b></div>
+            <div><span>Recommended start</span><b id="o-model" style="font-size:15px;line-height:1.3"></b></div>
+          </div>
+          <p class="team" id="o-team"></p>
+          <div class="phase-list" id="o-phases"></div>
+          <p class="note">Indicative sizing from your selections. A fixed quote follows a scoping call or discovery sprint.</p>
+          <a class="tlink" href="#book">This scope is attached when you book below ↓</a>
+        </div>
+      </div>
+    </div></details>
+  </div>
+</section>
+
+<section id="after">
+  <div class="wrap">
+    <span class="eyebrow">What happens after you book</span>
+    <h2>From first call to a fixed-scope plan</h2>
+    <div class="after">
+      <div class="as"><b>30-minute call</b><p>We learn how your plants run and show DATUM configured for your segment.</p></div>
+      <div class="as"><b>Indicative budget range</b><p>You receive an indicative range and a suggested first phase, typically within one business day.</p></div>
+      <div class="as"><b>Fixed-scope, phased plan</b><p>A scoping call or discovery sprint turns it into a fixed quote for phase 1 and a phased rollout plan.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band" id="book"><div class="cb-in">
+  <div><span class="cb-eyebrow">Next step</span><h2>Get a budget range for your scope.</h2>
+  <p>A 30-minute session with a manufacturing specialist, focused on your industry, plants and challenges.</p></div>
+  <div class="cb-act"><a class="cb-btn" href="/book-a-demo?from=pricing" data-track="cta_band">Book a Demo <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <ul><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>No obligation</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>30 minutes</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>Manufacturing specialist</li></ul></div>
+</div></section>
+
+<section id="faq" style="background:var(--bg)">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">Questions</span><h2>About pricing</h2></div>
+    <div class="faq">
+      <details><summary>Why don't you publish prices?</summary><p>Implementation cost depends on modules, integrations, data and plants, so a single price would be wrong for most manufacturers. After a 30-minute call we provide an indicative range, typically within one business day.</p></details>
+      <details><summary>Are there per-user licence fees?</summary><p>The ERP core is built on open-source ERPNext, so there are no per-seat licence fees on the core. Recurring costs cover hosting, AI usage and support, and are set out in your proposal.</p></details>
+      <details><summary>What if the scope changes during the project?</summary><p>Each phase has a fixed scope. Changes go through a simple change-control step, with cost and timeline impact agreed before work starts.</p></details>
+      <details><summary>Can we start small?</summary><p>Yes. Many manufacturers start with a discovery sprint or a single-plant first phase, prove the results and then expand.</p></details>
+      <details><summary>How do we justify the investment internally?</summary><p>Use the <a class="tlink" style="min-height:0" href="/roi-calculator">ROI calculator</a> to model profit impact, cash release and payback. We then validate the numbers with your data during discovery.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- SITE:FOOTER -->
+<footer class="df"><div class="df-in">
+  <div class="df-grid">
+    <div class="df-brand">
+      <a class="dh-logo" href="/"><span class="dh-mark">D</span><span>DATUM<small>by SoluLab</small></span></a>
+      <p>AI-powered manufacturing ERP, built and delivered by SoluLab. Rated 4.9/5 on Clutch from 55 client reviews.</p>
+      <div class="df-soc">
+        <a href="https://www.linkedin.com/company/solulab" target="_blank" rel="noopener" aria-label="SoluLab on LinkedIn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7h.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a>
+        <a href="https://clutch.co/profile/solulab" target="_blank" rel="noopener" aria-label="SoluLab reviews on Clutch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></a>
+        <a href="mailto:sales@solulab.com" aria-label="Email SoluLab sales"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+      </div>
+    </div>
+    <div><h4>Product</h4><ul><li><a href="/product">Platform overview</a></li><li><a href="/use-cases">Use cases</a></li><li><a href="/interactive-demo">Interactive demo</a></li><li><a href="/integrations">Integrations</a></li><li><a href="/book-a-demo?from=pricing">Book a demo</a></li></ul></div>
+    <div><h4>Industries</h4><ul><li><a href="/industries#auto">Automotive components</a></li><li><a href="/industries#machinery">Industrial machinery</a></li><li><a href="/industries#metal">Metal fabrication</a></li><li><a href="/industries#plastics">Plastics & packaging</a></li><li><a href="/industries#electronics">Electrical & electronics</a></li><li><a href="/roles">By role</a></li><li><a href="/challenges">By challenge</a></li></ul></div>
+    <div><h4>Resources</h4><ul><li><a href="/implementation-blueprints">Implementation blueprints</a></li><li><a href="/roi-calculator">ROI calculator</a></li><li><a href="/readiness-assessment">ERP readiness check</a></li><li><a href="/pricing">Pricing & engagement</a></li><li><a href="/security">Security & trust</a></li><li><a href="/faqs">FAQs</a></li><li><a href="/brochure">Product brochure</a></li></ul></div>
+  </div>
+  <div class="df-bottom">
+    <span>© 2026 SoluLab. All rights reserved. DATUM is a SoluLab product built on the open-source ERPNext framework.</span>
+    <span><a href="https://www.solulab.com/" target="_blank" rel="noopener">solulab.com</a> · <a href="https://www.solulab.com/about-us/" target="_blank" rel="noopener">About SoluLab</a> · <a href="https://www.solulab.com/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a> · <a href="mailto:sales@solulab.com">sales@solulab.com</a> · <a href="tel:+14244049371">+1 424 404 9371</a></span>
+  </div>
+</div></footer>
+<div class="dm-cta"><a href="/book-a-demo?from=pricing" data-track="cta_mobile_bar">Book a Demo</a></div>
+<!-- /SITE:FOOTER -->
+<script>
+const MODS=[['mfg','Production & shop floor',3,true],['inv','Inventory & warehouse',2,true],['buy','Purchasing & MRP',2,true],['acc','Accounting & costing',3,true],['qual','Quality & traceability',2,false],['maint','Maintenance',1.5,false],['plan','Advanced planning',2,false],['sales','Sales & CRM',1.5,false],['hr','HR & payroll',2,false],['ai','AI forecasts & assistant',2,true]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let approach='full',E=null,used=false;
+
+$('e-mods').innerHTML=MODS.map(m=>`<label class="${m[3]?'on':''}"><input type="checkbox" value="${m[0]}" ${m[3]?'checked':''}>${esc(m[1])}</label>`).join('');
+function touched(){used=true;estimate()}
+document.querySelectorAll('#e-mods input').forEach(i=>i.addEventListener('change',()=>{i.parentElement.classList.toggle('on',i.checked);touched()}));
+['e-plants','e-users','e-int','e-mig','e-cust','e-reg','e-dep'].forEach(id=>$(id).addEventListener('change',touched));
+document.querySelectorAll('#e-approach button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#e-approach button').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false')});b.classList.add('on');b.setAttribute('aria-pressed','true');approach=b.dataset.v;touched()}));
+
+function weeksLabel(a,b){return `${a}–${b} weeks`}
+function monthsLabel(a,b){return a===b?`~${a} months`:`${a}–${b} months`}
+function clamp(v,a,b){return Math.min(b,Math.max(a,v))}
+function estimate(){
+  const sel=MODS.filter(m=>document.querySelector(`#e-mods input[value="${m[0]}"]`).checked);
+  const plants=+$('e-plants').value,users=+$('e-users').value,integ=+$('e-int').value,mig=+$('e-mig').value,cust=+$('e-cust').value,reg=+$('e-reg').value;
+  const modW=sel.reduce((s,m)=>s+m[2],0);
+  let pts,p1lo,p1hi,fullLo,fullHi,model,phases;
+  if(approach==='layer'){
+    pts=6+integ*1.2+(plants>1?Math.log2(plants)*2:0)+(sel.some(m=>m[0]==='ai')?2:0)+cust*1.5;
+    p1lo=Math.round(clamp(6+integ*.8+cust,8,14));p1hi=p1lo+4;fullLo=Math.round(p1hi/4.3)+1;fullHi=fullLo+2;
+    model='AI intelligence layer';
+    phases=[['Discover & map',weeksLabel(2,4)],['Connect & visualise',weeksLabel(4,6)],['AI alerts & assistant',weeksLabel(3,6)]];
+  }else{
+    pts=modW+integ*1.3+mig*2.5+cust*3+reg*4+(plants-1)*1.4+Math.log2(users/25+1)*1.5;
+    const core=sel.filter(m=>['mfg','inv','buy','acc'].includes(m[0])).reduce((s,m)=>s+m[2],0);
+    p1lo=Math.round(clamp(4+core*.5+mig*1.5+Math.min(integ,2)*1+reg*3,8,20));p1hi=p1lo+4;
+    const rest=Math.max(0,modW-core)+Math.max(0,integ-2)*1.2+cust*2+(plants-1)*1.5;
+    fullLo=Math.max(Math.ceil(p1hi/4.3),Math.round(p1hi/4.3+rest*.35));fullHi=fullLo+Math.max(2,Math.round(fullLo*.3));
+    model=plants>1?'Enterprise ERP':'Single-plant ERP';
+    if(approach==='unsure'&&pts>22)model='Discovery sprint, then '+model;
+    phases=[['Discovery sprint',weeksLabel(2,3)],['Phase 1: core ERP',weeksLabel(p1lo,p1hi)],['Later phases',rest>0?'Remaining modules & sites':'Optimisation & AI']];
+  }
+  const tiers=[[0,'Starter','A focused first deployment','Single site or a contained scope with mostly standard configuration. A quick way to prove value.','Solution consultant, part-time developer, project manager'],
+               [16,'Growth','A multi-module, phased rollout','Several modules and integrations, usually across more than one site. Delivered in two or more phases.','Solution consultant, 1–2 developers, data specialist, project manager'],
+               [28,'Enterprise','A multi-site programme','Multiple plants, significant integrations, migration or validation. Run as a programme with phased releases.','Solution architect, consultants per area, 2–4 developers, data and QA specialists, programme manager']];
+  const t=tiers.filter(x=>pts>=x[0]).pop();
+  E={tier:t[1],p1:weeksLabel(p1lo,p1hi),full:monthsLabel(fullLo,fullHi),mods:sel.length,model,plants:$('e-plants').selectedOptions[0].text,users:$('e-users').selectedOptions[0].text,dep:$('e-dep').value,approach:document.querySelector('#e-approach .on').textContent};
+  $('o-tier').textContent=t[1]+' scope';$('o-head').textContent=t[2];$('o-desc').textContent=t[3];
+  $('o-p1').textContent=E.p1;$('o-full').textContent=E.full;$('o-mods').textContent=approach==='layer'?'AI layer':sel.length;$('o-model').textContent=model;
+  $('o-team').innerHTML=`<b>Typical team:</b> ${esc(t[4])}.`;
+  $('o-phases').innerHTML=phases.map(p=>`<div><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>`).join('');
+  if(used)setCtx();
+}
+// Attach the estimate to every booking link on the page (keeps parameters added by site.js)
+function setCtx(){
+  if(!E)return;
+  const ctx=(`Scope estimate: ${E.tier} · ${E.approach} · ${E.plants} plant(s) · ${E.users} users · ${E.mods} modules · ${E.dep} · Phase 1 ${E.p1} · Full rollout ${E.full} · Start: ${E.model}`).slice(0,300);
+  document.querySelectorAll('a[href*="book-a-demo"]').forEach(a=>{
+    try{const u=new URL(a.getAttribute('href'),location.href);u.searchParams.set('ctx',ctx);a.setAttribute('href',u.pathname+u.search+u.hash)}catch(e){}
+  });
+}
+$('estimator').addEventListener('toggle',()=>{if($('estimator').open){used=true;setCtx()}});
+function openFromHash(){
+  const h=location.hash.slice(1);
+  if(h==='estimator'||h==='drivers'){const d=$(h);d.open=true;setTimeout(()=>d.scrollIntoView({block:'start'}),60)}
+}
+window.addEventListener('hashchange',openFromHash);
+estimate();openFromHash();
+</script>
+</body>
+</html>

@@ -54,24 +54,42 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);ba
 .hero h1{font-size:clamp(34px,4.6vw,54px);font-weight:800;margin:14px 0 18px;max-width:900px}
 .hero h1 em{font-style:normal;color:#FF8FA5}
 .hero p{font-size:19px;color:#C9D2E3;max-width:700px}
-.role-pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-.rp{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:10px 16px;font-weight:600;font-size:14.5px;cursor:pointer;transition:.15s}
-.rp:hover{border-color:#fff}
-.rp.on{background:#fff;color:var(--navy);border-color:#fff}
+.hero{padding-bottom:130px}
+/* Role picker */
+.picker{margin-top:-92px;position:relative;z-index:2;scroll-margin-top:84px}
+.role-tabs{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.rt{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:16px 12px;text-align:left;cursor:pointer;transition:.18s;box-shadow:var(--shadow);min-height:44px}
+.rt:hover{border-color:var(--navy);transform:translateY(-2px)}
+.rt:focus-visible{outline:3px solid #FF8FA5;outline-offset:2px}
+.rt .sti{width:40px;height:40px;border-radius:10px;background:var(--red-soft);color:var(--red);display:grid;place-items:center;margin-bottom:10px}
+.rt .sti .ic{width:22px;height:22px}
+.rt b{display:block;font-size:15px;line-height:1.25}
+.rt span.sh{display:block;font-size:12px;color:var(--muted);margin-top:4px;line-height:1.35}
+.rt.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.rt.on .sti{background:var(--red);color:#fff}
+.rt.on span.sh{color:#C9D2E3}
 
 /* Role view */
-.role{padding:64px 0 80px}
-.r-head{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
-.r-head h2{margin-top:8px}
-.quote{margin-top:20px;border-left:3px solid var(--red);padding:4px 0 4px 16px;font-size:16.5px;color:var(--navy);font-weight:600}
-.quote small{display:block;font-weight:500;color:var(--muted);font-size:13px;margin-top:4px}
+.role{padding:44px 0 72px}
+.r-head h2{margin-top:8px;max-width:900px}
+.r-main{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:28px;align-items:start}
+.r-main h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted-2);font-weight:700;margin-bottom:12px}
+.outs{list-style:none;display:grid;gap:12px}
+.outs li{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;font-size:15.5px;font-weight:600;line-height:1.4}
+.outs .n{flex:none;width:30px;height:30px;border-radius:8px;background:var(--red-soft);color:var(--red);display:grid;place-items:center;font-size:14px;font-weight:800}
+.kpis{margin-top:26px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:#fff}
+.links{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:18px}
+.tlink{display:inline-flex;align-items:center;min-height:44px;color:var(--red);font-weight:600}
+.tlink:hover{color:var(--red-d);text-decoration:underline}
+.cap{font-size:12.5px;color:var(--muted);margin-top:10px}
 
-/* Mock dashboard */
+/* Role dashboard (demonstration data) */
 .dash{background:var(--navy);border-radius:18px;padding:18px;box-shadow:var(--shadow-lg);color:#fff}
-.dash-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:13px;color:#C9D2E3}
+.dash-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:13px;color:#C9D2E3;gap:10px}
 .dash-top b{color:#fff;font-size:14px}
-.dash-top .live{display:inline-flex;align-items:center;gap:6px}
-.dash-top .live::before{content:"";width:8px;height:8px;border-radius:50%;background:#FF8FA5}
+.dash-top .live{font-size:11.5px;font-weight:700;letter-spacing:.04em;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:3px 10px}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tile{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 14px}
 .tile span{display:block;font-size:12px;color:#C9D2E3}
@@ -85,29 +103,15 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);ba
 .al i.w{background:var(--warn)}
 .al b{display:block;font-size:13.5px}
 .al span{color:var(--muted)}
-.dash-note{font-size:11.5px;color:#9AA6BB;margin-top:10px}
 
-.blk{margin-top:48px}
-.blk>h3{font-size:22px;margin-bottom:6px}
-.blk>.sub{color:var(--muted);font-size:15px;margin-bottom:18px}
-.ba{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.ba>div{padding:22px}
-.ba .bf{background:var(--bg)}
-.ba h4{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
-.ba .bf h4{color:var(--muted)}
-.ba .af h4{color:var(--red)}
-.ba ul{list-style:none;display:grid;gap:10px}
-.ba li{font-size:14.5px;padding-left:24px;position:relative}
-.ba .bf li{color:var(--muted)}
-.ba .bf li::before{content:"✕";position:absolute;left:0;color:var(--muted-2);font-weight:700}
-.ba .af li::before{content:"✓";position:absolute;left:0;color:var(--red);font-weight:800}
-
+/* Details on demand */
+.more-in h4{font-size:15px;margin:6px 0 10px}
 .ask{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px}
 .qs{display:grid;gap:8px;align-content:start}
-.q{background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:12px 14px;text-align:left;font-size:14.5px;font-weight:600;cursor:pointer;transition:.15s}
+.q{background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:12px 14px;text-align:left;font-size:14.5px;font-weight:600;cursor:pointer;transition:.15s;min-height:44px}
 .q:hover{border-color:var(--navy)}
 .q.on{border-color:var(--red);background:var(--red-soft)}
-.ans{background:var(--bg);border-radius:16px;padding:20px;min-height:220px}
+.ans{background:var(--bg);border-radius:16px;padding:20px;min-height:200px}
 .msg{border-radius:12px;padding:12px 14px;font-size:14.5px;max-width:92%;margin-bottom:10px}
 .msg.u{background:var(--navy);color:#fff;margin-left:auto}
 .msg.a{background:#fff;border:1px solid var(--line)}
@@ -117,25 +121,16 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);ba
 .typing i{width:6px;height:6px;border-radius:50%;background:var(--muted-2);animation:bl 1s infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes bl{0%,100%{opacity:.3}50%{opacity:1}}
-
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.kp{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff}
-.kp b{display:block;font-size:15px}
-.kp span{font-size:13px;color:var(--muted)}
 .concerns{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.cn{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff}
-.cn b{display:block;font-size:15.5px;margin-bottom:6px}
-.cn b::before{content:"“";color:var(--red);font-size:20px;margin-right:2px}
+.cn{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff}
+.cn b{display:block;font-size:15px;margin-bottom:6px}
 .cn p{font-size:14px;color:var(--muted)}
-
-.role-cta{margin-top:48px;background:var(--red-soft);border:1px solid #F4C9D3;border-radius:16px;padding:22px 24px;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
-.role-cta b{font-size:17px}
-.role-cta p{font-size:14px;color:var(--muted)}
-.role-cta .btns{display:flex;gap:8px;flex-wrap:wrap}
+.small-note{font-size:12.5px;color:var(--muted);margin:0 0 12px}
 
 /* Committee */
-.committee-wrap{overflow-x:auto;margin-top:32px;background:#fff;border:1px solid var(--line);border-radius:16px}
-table.cm{width:100%;border-collapse:collapse;font-size:14px;min-width:860px}
+.committee{padding:0 0 72px}
+.committee-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:16px}
+table.cm{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}
 table.cm th,table.cm td{padding:13px 14px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:top}
 table.cm th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted-2);font-weight:700;background:var(--bg)}
 table.cm tr:last-child td{border-bottom:0}
@@ -143,207 +138,83 @@ table.cm td:first-child{font-weight:700;white-space:nowrap}
 table.cm tr.cur td{background:#F1F3F8}
 table.cm tr.cur td:first-child{box-shadow:inset 3px 0 0 var(--red)}
 
-.book{background:var(--navy);color:#fff}
-.book-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
-.book .eyebrow{color:#FF8FA5}
-.book h2{color:#fff}
-.book .lead{color:#C9D2E3}
-.book-list{list-style:none;margin-top:24px;display:grid;gap:12px;color:#DCE3F0}
-.book-list li::before{content:"✓";color:#FF8FA5;font-weight:800;margin-right:10px}
-.form-card{background:#fff;color:var(--ink);border-radius:18px;padding:28px;box-shadow:var(--shadow-lg)}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.form-grid .full{grid-column:1/-1}
-.field label{display:block;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:6px}
-.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff;outline:none;transition:.15s}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(20,35,60,.08)}
-.field .hint{font-weight:500;color:var(--muted-2)}
-.form-card .btn{width:100%;justify-content:center;margin-top:16px}
-.form-card small{display:block;color:var(--muted);font-size:12px;margin-top:10px;text-align:center}
-.checks{display:flex;flex-wrap:wrap;gap:8px}
-.checks label{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;margin:0}
-.checks input{width:auto;accent-color:var(--red)}
-
 .faq{max-width:860px;margin:36px auto 0}
 .faq details{border-bottom:1px solid var(--line);padding:18px 0}
 .faq summary{font-weight:700;font-size:16.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
 .faq summary::after{content:"+";font-size:22px;color:var(--red);line-height:1}
 .faq details[open] summary::after{content:"−"}
 .faq details p{color:var(--muted);margin-top:10px;font-size:15px}
-
-footer{background:#0E192C;color:#9AA6BB;padding:40px 0;font-size:14px}
-.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
-.foot a:hover{color:#fff}
-.foot-links{display:flex;gap:20px;flex-wrap:wrap}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(30px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;z-index:100;pointer-events:none}
-.toast.show{opacity:1;transform:translateX(-50%)}
-.sticky-cta{display:none}
 .fade{animation:fade .3s ease}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
-@media (max-width:960px){
-  .r-head,.ask{grid-template-columns:1fr}
-}
-@media (max-width:860px){
-  .nav-links,.nav .btn-red{display:none}
-  .menu-btn{display:block}
-  .nav-links.open{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:#fff;padding:18px 24px;border-bottom:1px solid var(--line);gap:14px}
-  .book-grid{grid-template-columns:1fr}
-  section{padding:64px 0}
-  .grid3{grid-template-columns:1fr 1fr}
-  .sticky-cta{display:block;position:fixed;bottom:0;left:0;right:0;padding:10px 16px;background:#fff;border-top:1px solid var(--line);z-index:60}
-  .sticky-cta .btn{width:100%;justify-content:center}
-  footer{padding-bottom:90px}
-}
+@media (max-width:1100px){.role-tabs{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:960px){.r-main,.ask{grid-template-columns:1fr}}
+@media (max-width:860px){section{padding:64px 0}.role-tabs{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){
-  .ba,.concerns,.grid3,.form-grid{grid-template-columns:1fr}
-  .role-cta .btns,.role-cta .btn{width:100%;justify-content:center}
+  .rt{display:flex;align-items:center;gap:10px;padding:10px 12px}
+  .rt .sti{margin:0;width:34px;height:34px;flex:none}
+  .rt span.sh{display:none}
+  .rt b{font-size:13.5px}
+  .concerns{grid-template-columns:1fr}
   .tile b{font-size:19px}
 }
 </style>
-<style id="vid-css">
-.vid{padding:80px 0;background:#fff}
-.vid-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:44px;align-items:center}
-.vid h2{font-size:clamp(26px,3vw,36px);font-weight:800;margin:10px 0 12px;letter-spacing:-.02em;line-height:1.15}
-.vid p.vl{color:#5B6678;font-size:16.5px}
-.vid ol{list-style:none;margin:20px 0 0;display:grid;gap:10px;counter-reset:c}
-.vid ol li{counter-increment:c;display:flex;gap:12px;align-items:center;font-weight:600;font-size:15px}
-.vid ol li::before{content:counter(c);flex:none;width:26px;height:26px;border-radius:7px;background:#FBE9ED;color:#C52242;display:grid;place-items:center;font-size:13px;font-weight:800}
-.vid-frame{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#14233C;border:0;width:100%;cursor:pointer;box-shadow:0 24px 60px rgba(20,35,60,.18);color:#fff;text-align:left;display:block;padding:0}
-.vid-frame::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 85% 10%,rgba(197,34,66,.45),transparent 60%),radial-gradient(60% 70% at 0% 100%,rgba(42,66,112,.95),transparent 70%)}
-.vid-frame .vgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:40px 40px}
-.vid-frame .vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:78px;height:78px;border-radius:50%;background:#C52242;display:grid;place-items:center;box-shadow:0 0 0 12px rgba(197,34,66,.25);transition:.2s}
-.vid-frame:hover .vplay{transform:translate(-50%,-50%) scale(1.07)}
-.vid-frame .vplay::after{content:"";border-left:24px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:6px}
-.vid-frame .vtop{position:absolute;top:16px;left:18px;right:18px;display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:700}
-.vid-frame .vbadge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 11px;letter-spacing:.04em}
-.vid-frame .vbadge.soon{background:#FF8FA5;color:#14233C;border-color:#FF8FA5}
-.vid-frame .vbot{position:absolute;left:20px;right:20px;bottom:18px}
-.vid-frame .vbot b{display:block;font-size:18px}
-.vid-frame .vbot span{font-size:13px;color:#C9D2E3}
-.vid-note{margin-top:12px;font-size:13.5px;color:#5B6678;display:none}
-.vid-note a{color:#C52242;font-weight:700}
-.vid-note.show{display:block}
-.vid-modal{position:fixed;inset:0;background:rgba(10,18,32,.82);z-index:200;display:none;align-items:center;justify-content:center;padding:24px}
-.vid-modal.open{display:flex}
-.vid-box{width:min(1000px,100%);aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;position:relative}
-.vid-box iframe,.vid-box video{width:100%;height:100%;border:0;display:block}
-.vid-x{position:absolute;top:18px;right:22px;background:#fff;color:#14233C;border:0;width:40px;height:40px;border-radius:50%;font-size:22px;font-weight:700;cursor:pointer}
-@media (max-width:860px){.vid{padding:56px 0}.vid-grid{grid-template-columns:1fr;gap:24px}.vid-frame .vplay{width:62px;height:62px}}
-</style>
-<style id="site-nav">
-.nav-links{align-items:center}
-.nav-links a.active{color:var(--navy);font-weight:700}
-.nav-links .dd{position:relative}
-.nav-links .dd>a::after{content:" \25BE";font-size:11px}
-.nav-links .dd-menu{display:none;position:absolute;top:100%;left:-14px;padding-top:14px;min-width:240px;z-index:60}
-.nav-links .dd-menu>div{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 24px 60px rgba(20,35,60,.16);padding:8px;display:flex;flex-direction:column}
-.nav-links .dd-menu a{padding:9px 12px;border-radius:8px;color:var(--ink,#14233C);font-size:14px;font-weight:500;white-space:nowrap}
-.nav-links .dd-menu a:hover,.nav-links .dd-menu a.active{background:#F6F7FA;color:var(--navy)}
-.nav-links .dd:hover .dd-menu,.nav-links .dd:focus-within .dd-menu{display:block}
-.nav-links.open{align-items:stretch;max-height:calc(100vh - 72px);overflow:auto}
-.nav-links.open .dd>a::after{content:""}
-.nav-links.open .dd-menu{display:block;position:static;padding:6px 0 0 14px;min-width:0}
-.nav-links.open .dd-menu>div{border:0;box-shadow:none;padding:0;background:none}
-.nav-links.open .dd-menu a{padding:6px 0;color:var(--muted)}
-</style>
-<style id="vid-portrait">.vid-box.portrait{aspect-ratio:9/16;width:auto;height:min(86vh,100%);max-width:100%}.vid-box.portrait video{object-fit:contain}</style>
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<!-- SITE:HEAD -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DATUM by SoluLab">
+<meta property="og:title" content="Manufacturing ERP for CEOs, CFOs, Operations, Plant, Supply Chain, Quality & IT | DATUM by SoluLab">
+<meta property="og:description" content="What DATUM manufacturing ERP does for each leader: the CEO, CFO, COO, plant head, supply chain head, quality head and CIO. Daily view, alerts, AI questions and KPIs by role.">
+<meta property="og:url" content="https://erpmanifacturing.vercel.app/roles">
+<meta property="og:image" content="https://erpmanifacturing.vercel.app/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://erpmanifacturing.vercel.app/roles">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/config.js"></script>
+<script src="/assets/site.js" defer></script>
+<!-- /SITE:HEAD -->
 </head>
 <body>
-
-<header class="site">
-  <div class="wrap nav">
-    <a href="index.html" class="logo">
-      <span class="logo-mark">D</span>
-      <span>DATUM<small>Manufacturing ERP</small></span>
-    </a>
-    <nav class="nav-links" id="navLinks">
-      <a href="DATUM-Manufacturing-Capabilities.html">Platform</a>
-      <div class="dd"><a href="DATUM-Manufacturing-Solutions-by-Segment.html" class="active">Solutions</a><div class="dd-menu"><div><a href="DATUM-Manufacturing-Solutions-by-Segment.html">By manufacturing segment</a><a href="DATUM-Manufacturing-Solutions-by-Role.html" class="active">By business role</a><a href="DATUM-Manufacturing-Solutions-by-Challenge.html">By business challenge</a></div></div></div>
-      <a href="DATUM-Manufacturing-Use-Cases-v3.html">Use cases</a>
-      <a href="DATUM-Manufacturing-Interactive-Demo.html">Interactive demo</a>
-      <div class="dd"><a href="DATUM-Manufacturing-Case-Studies.html">Resources</a><div class="dd-menu"><div><a href="DATUM-Manufacturing-Case-Studies.html">Case studies</a><a href="DATUM-Manufacturing-ROI-Calculator.html">ROI calculator</a><a href="DATUM-Manufacturing-ERP-Readiness-Assessment.html">Readiness assessment</a><a href="DATUM-Manufacturing-Integrations.html">Integrations</a><a href="DATUM-Manufacturing-Security-Trust.html">Security &amp; trust</a><a href="DATUM-Manufacturing-FAQs.html">FAQs</a><a href="DATUM-Manufacturing-Brochure.html">Product brochure</a></div></div></div>
-      <a href="DATUM-Manufacturing-Pricing-Engagement.html">Pricing</a>
-    </nav>
-    <a href="#book" class="btn btn-red btn-sm">Book a tailored demo</a>
-    <button class="menu-btn" aria-label="Open menu" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
-  </div>
-</header>
+<!-- SITE:HEADER -->
+<header class="dh" id="dh"><div class="dh-wrap"><a class="dh-logo" href="/" aria-label="DATUM manufacturing ERP home"><span class="dh-mark">D</span><span>DATUM<small>by SoluLab</small></span></a><nav class="dh-nav" id="dhNav" aria-label="Main"><div class="dh-item"><button class="dh-top" type="button" aria-expanded="false">Product</button><div class="dh-panel"><a href="/product"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><div><b>Platform overview</b><span>Every module from order to cash, with AI built in</span></div></a><a href="/use-cases"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg><div><b>Use cases</b><span>20 everyday plant and finance workflows</span></div></a><a href="/interactive-demo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><div><b>Interactive demo</b><span>Explore a working DATUM workspace</span></div></a><a href="/integrations"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v5"/></svg><div><b>Integrations</b><span>Works with your ERP, accounting and machines</span></div></a></div></div><div class="dh-item cur"><button class="dh-top" type="button" aria-expanded="false">Industries</button><div class="dh-panel wide"><div class="dh-sub">Manufacturing segments</div><a href="/industries#auto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3 17v-4l2-5h14l2 5v4"/><path d="M3 13h18"/></svg><div><b>Automotive components</b></div></a><a href="/industries#machinery"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><div><b>Industrial machinery</b></div></a><a href="/industries#metal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><div><b>Metal fabrication</b></div></a><a href="/industries#plastics"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg><div><b>Plastics & packaging</b></div></a><a href="/industries#electronics"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><div><b>Electrical & electronics</b></div></a><a href="/industries#food"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19 13 11"/></svg><div><b>Food & beverage</b></div></a><a href="/industries#chem"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7 15h10"/></svg><div><b>Chemicals & pharma</b></div></a><div class="dh-sub">Also browse by</div><a href="/roles" class="cur" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><div><b>By role</b><span>What DATUM gives each leader</span></div></a><a href="/challenges"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><div><b>By business challenge</b><span>Margin, delays, shortages, downtime</span></div></a></div></div><div class="dh-item"><button class="dh-top" type="button" aria-expanded="false">Resources</button><div class="dh-panel"><a href="/implementation-blueprints"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><div><b>Implementation blueprints</b><span>How DATUM is rolled out, step by step</span></div></a><a href="/roi-calculator"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6.5h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18.5h8"/></svg><div><b>ROI calculator</b><span>Estimate savings and payback</span></div></a><a href="/readiness-assessment"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><div><b>ERP readiness check</b><span>8 questions, instant score</span></div></a><a href="/pricing"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg><div><b>Pricing & engagement</b><span>How projects are scoped and priced</span></div></a><a href="/security"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><div><b>Security & trust</b><span>Data protection, access and AI controls</span></div></a><a href="/faqs"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .5c0 2-2.5 2-2.5 4M12 17h.01"/></svg><div><b>FAQs</b><span>Answers to common questions</span></div></a><a href="/brochure"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><div><b>Product brochure</b><span>A short overview to share with your team</span></div></a></div></div></nav><a class="dh-cta" href="/book-a-demo?from=roles" data-track="cta_header">Book a Demo</a><button class="dh-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="dhNav"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></header>
+<nav class="dh-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/industries">Industries</a></li><li aria-current="page">By role</li></ol></nav>
+<!-- /SITE:HEADER -->
 
 <section class="hero" id="roles">
   <div class="wrap">
     <span class="eyebrow">DATUM by SoluLab · Solutions by role</span>
     <h1>One system. <em>The answers each leader actually needs.</em></h1>
-    <p>Your CFO wants margin by order, your plant head wants the bottleneck, your CIO wants it secure. DATUM gives each role its own view, alerts and AI assistant, all working from the same numbers.</p>
-    <div class="role-pills" id="rolePills" role="tablist" aria-label="Choose your role"></div>
+    <p>Choose your role to see the outcomes DATUM delivers, the KPIs you'll track and your dashboard.</p>
   </div>
 </section>
 
-<div class="role">
-  <div class="wrap" id="roleView" aria-live="polite"></div>
+<div class="picker" id="pick">
+  <div class="wrap">
+    <div class="role-tabs" id="roleTabs" role="tablist" aria-label="Choose your role"></div>
+  </div>
 </div>
 
-<section style="background:var(--bg)">
+<div class="role">
+  <div class="wrap" id="roleView" role="tabpanel" aria-live="polite"></div>
+</div>
+
+<div class="committee">
   <div class="wrap">
-    <span class="eyebrow">For the buying committee</span>
-    <h2>An ERP decision involves everyone. Here's what each person gets.</h2>
-    <p class="lead">Share this table with your evaluation team. Each row is what that leader typically needs to see before saying yes.</p>
-    <div class="committee-wrap"><table class="cm" id="committee"></table></div>
-    <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
-      <button class="btn btn-ghost btn-sm" onclick="copyRoleLink()">Copy a link to this role's page</button>
-      <a href="#book" class="btn btn-red btn-sm">Book a demo for the whole team</a>
-    </div>
+    <details class="more"><summary>For the buying committee: what each leader needs to see</summary><div class="more-in">
+      <p class="small-note">An ERP decision involves several leaders. Share this with your evaluation team.</p>
+      <div class="committee-wrap"><table class="cm" id="committee"></table></div>
+    </div></details>
   </div>
-</section>
+</div>
 
-<!-- VIDEO PLACEHOLDER (overview): paste your YouTube, Vimeo or .mp4 link into data-video="" below -->
-<section class="vid" id="video" data-video="videos/DATUM_1min_Vertical.mp4" data-portrait="1" data-slot="overview">
-  <div class="wrap vid-grid">
-    <div>
-      <span class="eyebrow">Watch the overview</span>
-      <h2>One version of the truth, for every leader.</h2>
-      <p class="vl">See how DATUM gives each role the view they need, from boardroom to shop floor.</p>
-      <ol><li>Live dashboards for every role</li><li>AI alerts before costs land</li><li>Answers from your own data</li></ol>
-    </div>
-    <div>
-      <button class="vid-frame" type="button" aria-label="Play video: DATUM in 1 minute">
-        <span class="vgrid"></span>
-        <span class="vtop"><span class="vbadge soon">Video coming soon</span><span class="vbadge">1:00</span></span>
-        <span class="vplay"></span>
-        <span class="vbot"><b>DATUM in 1 minute</b><span>DATUM by SoluLab</span></span>
-      </button>
-      <p class="vid-note" role="status">This video is being produced. Until then, <a href="#book">book a live demo</a> and we'll walk you through it personally.</p>
-    </div>
-  </div>
-</section>
-
-<section class="book" id="book">
-  <div class="wrap book-grid">
-    <div>
-      <span class="eyebrow">Book your tailored demo</span>
-      <h2>A demo built around <span id="bookRole">your role</span>.</h2>
-      <p class="lead">We'll open the view you'd use every day, answer the questions you'd ask, and cover what the rest of your team needs to see.</p>
-      <ul class="book-list">
-        <li>Your role's dashboard and alerts on realistic data</li>
-        <li>The AI assistant answering your real questions</li>
-        <li>Concerns from your role addressed directly</li>
-        <li>Colleagues welcome: we'll cover each role on one call</li>
-      </ul>
-    </div>
-    <form class="form-card" onsubmit="event.preventDefault();submitBooking()">
-      <div class="form-grid">
-        <div class="field"><label for="b-name">Full name *</label><input id="b-name" required maxlength="80"></div>
-        <div class="field"><label for="b-email">Work email *</label><input id="b-email" type="email" required maxlength="120"></div>
-        <div class="field"><label for="b-company">Company *</label><input id="b-company" required maxlength="80"></div>
-        <div class="field"><label for="b-role">Your role</label><select id="b-role"></select></div>
-        <div class="field full"><label>Who else will join? <span class="hint">(optional)</span></label><div class="checks" id="b-team"></div></div>
-        <div class="field full"><label for="b-notes">What would you like to see?</label><textarea id="b-notes" rows="3" maxlength="800" placeholder="Questions you'd like answered, current systems, timelines…"></textarea></div>
-      </div>
-      <button type="submit" class="btn btn-red">Request my tailored demo →</button>
-      <small>We reply within one business day. Your details are used only to arrange this call.</small>
-    </form>
-  </div>
-</section>
+<section class="cta-band" id="book"><div class="cb-in">
+  <div><span class="cb-eyebrow">Tailored demo</span><h2>A demo built around <span id="bookRole">your role</span>.</h2>
+  <p>A 30-minute session with a manufacturing specialist, focused on your industry, plants and challenges.</p></div>
+  <div class="cb-act"><a class="cb-btn" id="cbBtn" href="/book-a-demo?from=roles" data-track="cta_band">Book a Demo <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <ul><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>No obligation</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>30 minutes</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>Manufacturing specialist</li></ul></div>
+</div></section>
 
 <section id="faq" style="background:var(--bg)">
   <div class="wrap">
@@ -358,23 +229,29 @@ footer{background:#0E192C;color:#9AA6BB;padding:40px 0;font-size:14px}
   </div>
 </section>
 
-<footer>
-  <div class="wrap foot">
-    <div><b style="color:#fff">DATUM</b> by SoluLab · AI-powered manufacturing ERP</div>
-    <div class="foot-links">
-      <a href="index.html">Overview</a>
-      <a href="DATUM-Manufacturing-Capabilities.html">Platform</a>
-      <a href="DATUM-Manufacturing-Solutions-by-Segment.html">Industries</a>
-      <a href="DATUM-Manufacturing-Interactive-Demo.html">Interactive demo</a>
-      <a href="DATUM-Manufacturing-ROI-Calculator.html">ROI calculator</a>
-      <a href="#book">Contact</a>
+<!-- SITE:FOOTER -->
+<footer class="df"><div class="df-in">
+  <div class="df-grid">
+    <div class="df-brand">
+      <a class="dh-logo" href="/"><span class="dh-mark">D</span><span>DATUM<small>by SoluLab</small></span></a>
+      <p>AI-powered manufacturing ERP, built and delivered by SoluLab. Rated 4.9/5 on Clutch from 55 client reviews.</p>
+      <div class="df-soc">
+        <a href="https://www.linkedin.com/company/solulab" target="_blank" rel="noopener" aria-label="SoluLab on LinkedIn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7h.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a>
+        <a href="https://clutch.co/profile/solulab" target="_blank" rel="noopener" aria-label="SoluLab reviews on Clutch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></a>
+        <a href="mailto:sales@solulab.com" aria-label="Email SoluLab sales"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+      </div>
     </div>
+    <div><h4>Product</h4><ul><li><a href="/product">Platform overview</a></li><li><a href="/use-cases">Use cases</a></li><li><a href="/interactive-demo">Interactive demo</a></li><li><a href="/integrations">Integrations</a></li><li><a href="/book-a-demo?from=roles">Book a demo</a></li></ul></div>
+    <div><h4>Industries</h4><ul><li><a href="/industries#auto">Automotive components</a></li><li><a href="/industries#machinery">Industrial machinery</a></li><li><a href="/industries#metal">Metal fabrication</a></li><li><a href="/industries#plastics">Plastics & packaging</a></li><li><a href="/industries#electronics">Electrical & electronics</a></li><li><a href="/roles">By role</a></li><li><a href="/challenges">By challenge</a></li></ul></div>
+    <div><h4>Resources</h4><ul><li><a href="/implementation-blueprints">Implementation blueprints</a></li><li><a href="/roi-calculator">ROI calculator</a></li><li><a href="/readiness-assessment">ERP readiness check</a></li><li><a href="/pricing">Pricing & engagement</a></li><li><a href="/security">Security & trust</a></li><li><a href="/faqs">FAQs</a></li><li><a href="/brochure">Product brochure</a></li></ul></div>
   </div>
-</footer>
-
-<div class="sticky-cta"><a href="#book" class="btn btn-red">Book a tailored demo</a></div>
-<div class="toast" id="toast"></div>
-
+  <div class="df-bottom">
+    <span>© 2026 SoluLab. All rights reserved. DATUM is a SoluLab product built on the open-source ERPNext framework.</span>
+    <span><a href="https://www.solulab.com/" target="_blank" rel="noopener">solulab.com</a> · <a href="https://www.solulab.com/about-us/" target="_blank" rel="noopener">About SoluLab</a> · <a href="https://www.solulab.com/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a> · <a href="mailto:sales@solulab.com">sales@solulab.com</a> · <a href="tel:+14244049371">+1 424 404 9371</a></span>
+  </div>
+</div></footer>
+<div class="dm-cta"><a href="/book-a-demo?from=roles" data-track="cta_mobile_bar">Book a Demo</a></div>
+<!-- /SITE:FOOTER -->
 <script>
 const ROLES=[
  {k:'ceo',name:'CEO / Managing Director',short:'CEO',ch:'margin',
@@ -480,50 +357,80 @@ const COMMITTEE=[
  ['cio','Integration, security and maintainability','APIs, open-source core, role-based access','Architecture, security and support model']
 ];
 
+// Three business outcomes per role (indexes into each role's "after" list)
+const OUT={ceo:[0,2,3],cfo:[0,1,3],coo:[0,2,1],plant:[0,1,3],supply:[0,1,3],quality:[1,2,3],cio:[0,2,3]};
+// Roles with a matching product screen; the others show their role dashboard
+const SHOTS={ceo:['operations-overview','Operations overview','DATUM operations overview with margin at risk, orders at risk and an AI executive briefing'],
+ cfo:['margin-forecast','Margin forecast','DATUM margin forecast showing planned versus forecast profit and why margin dropped'],
+ coo:['orders-at-risk','Orders at risk','DATUM orders at risk view with promised versus predicted ship dates and readiness checks'],
+ supply:['cash-working-capital','Cash and working capital','DATUM cash and working capital view with slow-moving stock and reorder-point suggestions']};
+const ICONS={grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+ calc:'<rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6.5h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18.5h8"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ cog:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
+ package:'<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/>',
+ check:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+ plug:'<path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v5"/>'};
+const RIC={ceo:'grid',cfo:'calc',coo:'clock',plant:'cog',supply:'package',quality:'check',cio:'plug'};
 const WHO={ceo:'CEOs',cfo:'CFOs',coo:'COOs',plant:'plant heads',supply:'supply chain heads',quality:'quality heads',cio:'CIOs and IT heads'};
 const ONE={ceo:'the CEO',cfo:'the CFO',coo:'the COO',plant:'the plant head',supply:'the supply chain head',quality:'the quality head',cio:'the CIO'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let cur=ROLES[0].k,typingT;
+const svg=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
+const care=k=>COMMITTEE.find(c=>c[0]===k)[1];
+let cur=null,typingT;
 
-$('rolePills').innerHTML=ROLES.map(r=>`<button class="rp" role="tab" data-k="${r.k}" aria-selected="false">${esc(r.short)}</button>`).join('');
-document.querySelectorAll('.rp').forEach(b=>b.addEventListener('click',()=>select(b.dataset.k,true)));
-$('b-role').innerHTML=ROLES.map(r=>`<option value="${r.k}">${esc(r.name)}</option>`).join('')+'<option value="other">Other</option>';
+$('roleTabs').innerHTML=ROLES.map(r=>`<button class="rt" type="button" role="tab" id="tab-${r.k}" data-k="${r.k}" aria-selected="false" aria-controls="roleView" tabindex="-1"><span class="sti">${svg(RIC[r.k])}</span><span><b>${esc(r.short)}</b><span class="sh">${esc(care(r.k))}</span></span></button>`).join('');
+document.querySelectorAll('.rt').forEach(b=>b.addEventListener('click',()=>{select(b.dataset.k);updateUrl(b.dataset.k)}));
+$('roleTabs').addEventListener('keydown',e=>{
+  if(!['ArrowRight','ArrowLeft','ArrowDown','ArrowUp'].includes(e.key))return;
+  e.preventDefault();const i=ROLES.findIndex(r=>r.k===cur),d=(e.key==='ArrowRight'||e.key==='ArrowDown')?1:-1;
+  const n=ROLES[(i+d+ROLES.length)%ROLES.length].k;select(n);updateUrl(n);$('tab-'+n).focus();
+});
 
-function select(k,scroll){
-  const r=ROLES.find(x=>x.k===k);if(!r)return;cur=k;
-  document.querySelectorAll('.rp').forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
-  const demo=`DATUM-Manufacturing-Interactive-Demo.html?role=${r.k}&challenge=${r.ch}`;
+function visual(r){
+  const s=SHOTS[r.k];
+  if(s)return `<div class="shot"><div class="shot-bar"><i></i><i></i><i></i><span>DATUM · ${esc(s[1])}</span></div>
+    <img src="/assets/img/product/${s[0]}.webp" alt="${esc(s[2])}" width="1600" height="900" loading="lazy"></div>
+    <p class="cap">Product tour using demonstration data.</p>`;
+  return `<div class="dash" role="img" aria-label="${esc(r.short)} dashboard in DATUM, demonstration data">
+    <div class="dash-top"><b>${esc(r.short)} view</b><span class="live">Demonstration data</span></div>
+    <div class="tiles">${r.tiles.map(t=>`<div class="tile"><span>${esc(t[0])}</span><b>${esc(t[1])}</b><small class="${t[3]}">${esc(t[2])}</small></div>`).join('')}</div>
+    <div class="alerts">${r.alerts.map(a=>`<div class="al"><i class="${a[0]==='w'?'w':''}"></i><div><b>${esc(a[1])}</b><span>${esc(a[2])}</span></div></div>`).join('')}</div>
+  </div>`;
+}
+
+function select(k){
+  const r=ROLES.find(x=>x.k===k);if(!r)return false;
+  if(cur===k)return true;cur=k;
+  document.querySelectorAll('.rt').forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
+  $('roleView').setAttribute('aria-labelledby','tab-'+k);
+  const demo=`/interactive-demo?role=${r.k}&challenge=${r.ch}`;
   $('roleView').innerHTML=`<div class="fade">
-    <div class="r-head">
-      <div><span class="eyebrow">For the ${esc(r.name)}</span><h2>${esc(r.head)}</h2><p class="lead">${esc(r.intro)}</p>
-        <p class="quote">${esc(r.quote)}<small>What we hear most often from ${esc(WHO[r.k])}</small></p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px"><a href="${demo}" class="btn btn-red">Open my role's demo view →</a>${r.k==='cfo'||r.k==='ceo'?'<a href="DATUM-Manufacturing-ROI-Calculator.html" class="btn btn-ghost">Estimate ROI</a>':''}</div></div>
-      <div class="dash" aria-label="Sample dashboard for ${esc(r.name)}">
-        <div class="dash-top"><b>${esc(r.short)} view</b><span class="live">Live sample</span></div>
-        <div class="tiles">${r.tiles.map(t=>`<div class="tile"><span>${esc(t[0])}</span><b>${esc(t[1])}</b><small class="${t[3]}">${esc(t[2])}</small></div>`).join('')}</div>
-        <div class="alerts">${r.alerts.map(a=>`<div class="al"><i class="${a[0]==='w'?'w':''}"></i><div><b>${esc(a[1])}</b><span>${esc(a[2])}</span></div></div>`).join('')}</div>
-        <p class="dash-note">Illustrative sample data for a two-plant manufacturer.</p>
+    <div class="r-head"><span class="eyebrow">For the ${esc(r.name)}</span><h2>${esc(r.head)}</h2></div>
+    <div class="r-main">
+      <div>
+        <h3>Three outcomes you can expect</h3>
+        <ol class="outs">${OUT[k].map((i,n)=>`<li><span class="n">${n+1}</span><span>${esc(r.after[i])}</span></li>`).join('')}</ol>
+        <div class="kpis"><h3>KPIs you track</h3><div class="chips">${r.kpis.map(x=>`<span title="${esc(x[1])}">${esc(x[0])}</span>`).join('')}</div></div>
+        <div class="links"><a class="tlink" href="${demo}">Open the ${esc(r.short)} view in the interactive demo →</a>${r.k==='cfo'||r.k==='ceo'?'<a class="tlink" href="/roi-calculator">Estimate your ROI →</a>':''}</div>
       </div>
+      <div><h3>Your dashboard</h3>${visual(r)}</div>
     </div>
-    <div class="blk"><h3>Your week, before and after DATUM</h3><p class="sub">What changes in how you work.</p>
-      <div class="ba"><div class="bf"><h4>Today</h4><ul>${r.before.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
-        <div class="af"><h4>With DATUM</h4><ul>${r.after.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div></div>
-    <div class="blk"><h3>Ask DATUM AI the questions you ask today</h3><p class="sub">Click a question to see the kind of answer you get, drawn from live ERP data and limited to what your role can access.</p>
-      <div class="ask"><div class="qs" id="qs">${r.qs.map((q,i)=>`<button class="q" data-i="${i}">${esc(q[0])}</button>`).join('')}</div><div class="ans" id="ans"></div></div></div>
-    <div class="blk"><h3>KPIs on your dashboard</h3><p class="sub">Live, drill-down and filtered to your scope.</p>
-      <div class="grid3">${r.kpis.map(k=>`<div class="kp"><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('')}</div></div>
-    <div class="blk"><h3>Questions ${esc(WHO[r.k])} ask us</h3><p class="sub">Straight answers to the usual concerns.</p>
-      <div class="concerns">${r.concerns.map(c=>`<div class="cn"><b>${esc(c[0])}</b><p>${esc(c[1])}</p></div>`).join('')}</div></div>
-    <div class="role-cta"><div><b>See the ${esc(r.short)} view on your own numbers</b><p>A 30-minute demo opened in your role's view, with your questions answered live.</p></div>
-      <div class="btns"><a href="${demo}" class="btn btn-ghost">Try the demo</a><a href="#book" class="btn btn-red">Book a tailored demo →</a></div></div>
+    <details class="more"><summary>Ask DATUM AI the questions ${esc(WHO[r.k])} ask</summary><div class="more-in">
+      <p class="small-note">Answers draw on ERP data and are limited to what your role can access. Shown here with demonstration data.</p>
+      <div class="ask"><div class="qs" id="qs">${r.qs.map((q,i)=>`<button class="q" type="button" data-i="${i}">${esc(q[0])}</button>`).join('')}</div><div class="ans" id="ans" aria-live="polite"></div></div>
+    </div></details>
+    <details class="more"><summary>Common concerns from ${esc(WHO[r.k])}, answered</summary><div class="more-in">
+      <div class="concerns">${r.concerns.map(c=>`<div class="cn"><b>${esc(c[0])}</b><p>${esc(c[1])}</p></div>`).join('')}</div>
+    </div></details>
   </div>`;
   document.querySelectorAll('#qs .q').forEach(b=>b.addEventListener('click',()=>askQ(+b.dataset.i)));
   askQ(0,true);
-  $('b-role').value=k;$('bookRole').textContent=ONE[r.k];
-  renderCommittee();renderTeam();
-  setHash('#'+k);
-  if(scroll){const top=$('roleView').getBoundingClientRect().top+scrollY-90;window.scrollTo({top,behavior:'smooth'})}
+  $('bookRole').textContent=ONE[r.k];
+  setBookLinks(k);
+  renderCommittee();
+  return true;
 }
 function askQ(i,instant){
   const r=ROLES.find(x=>x.k===cur),q=r.qs[i];
@@ -541,64 +448,29 @@ function renderCommittee(){
   $('committee').innerHTML=`<tr><th>Role</th><th>Cares most about</th><th>What DATUM gives them</th><th>Needs to see in evaluation</th></tr>`+
     COMMITTEE.map(c=>`<tr class="${c[0]===cur?'cur':''}"><td>${esc(name(c[0]))}</td><td>${esc(c[1])}</td><td>${esc(c[2])}</td><td>${esc(c[3])}</td></tr>`).join('');
 }
-function renderTeam(){
-  const checked=[...document.querySelectorAll('#b-team input:checked')].map(i=>i.value);
-  $('b-team').innerHTML=ROLES.filter(r=>r.k!==cur).map(r=>`<label><input type="checkbox" value="${r.k}" ${checked.includes(r.k)?'checked':''}>${esc(r.short)}</label>`).join('');
-}
-function setHash(h){try{history.replaceState(null,'',h)}catch(e){}}
-function copyRoleLink(){
-  const url=location.href.split(/[?#]/)[0]+'#'+cur;
-  (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>toast('Link copied')).catch(()=>{prompt('Copy this link:',url)});
-}
-function submitBooking(){
-  const name=$('b-name').value.trim(),email=$('b-email').value.trim(),co=$('b-company').value.trim();
-  if(!name||!email||!co){toast('Please fill in the required fields');return}
-  const rl=$('b-role');
-  const team=[...document.querySelectorAll('#b-team input:checked')].map(i=>ROLES.find(r=>r.k===i.value).name).join(', ')||'-';
-  const body=`Name: ${name}\nEmail: ${email}\nCompany: ${co}\nRole: ${rl.options[rl.selectedIndex].text}\nAlso attending: ${team}\n\nNotes: ${$('b-notes').value.trim()||'-'}`;
-  window.location.href=`mailto:scaling@solulab.com?subject=${encodeURIComponent('DATUM Manufacturing demo request: '+co)}&body=${encodeURIComponent(body)}`;
-  toast('Opening your email app with the request…');
-}
-let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
-
-// Deep links: #cfo or ?role=cfo
-(function(){
-  const q=new URLSearchParams(location.search).get('role');
-  const h=location.hash.slice(1);
-  const k=[q,h].find(x=>ROLES.some(r=>r.k===x));
-  select(k||ROLES[0].k,false);
-})();
-</script>
-<script id="vid-js">
-(function(){
-  function embed(u){
-    var m;
-    if(/\.(mp4|webm)(\?|#|$)/i.test(u))return {t:'v',src:u,start:(typeof t==='number'?t:0)};
-    if(!/^https?:\/\//i.test(u))return null;
-    if((m=u.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/)))return {t:'if',src:'https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1&rel=0'};
-    if((m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/)))return {t:'if',src:'https://player.vimeo.com/video/'+m[1]+'?autoplay=1'};
-    if(/\.(mp4|webm)(\?|$)/i.test(u))return {t:'v',src:u};
-    return {t:'if',src:u};
-  }
-  var modal=document.createElement('div');modal.className='vid-modal';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label','Video player');
-  modal.innerHTML='<button class="vid-x" aria-label="Close video">\u00d7</button><div class="vid-box"></div>';
-  document.body.appendChild(modal);
-  var box=modal.querySelector('.vid-box');
-  function close(){modal.classList.remove('open');box.innerHTML=''}
-  modal.addEventListener('click',function(e){if(e.target===modal||e.target.classList.contains('vid-x'))close()});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))close()});
-  document.querySelectorAll('.vid').forEach(function(sec){
-    var url=(sec.dataset.video||'').trim(),e=url&&embed(url),btn=sec.querySelector('.vid-frame'),note=sec.querySelector('.vid-note');
-    if(e){var b=sec.querySelector('.vbadge.soon');if(b){b.textContent='Watch now';b.classList.remove('soon')}}
-    btn.addEventListener('click',function(){
-      if(!e){note.classList.add('show');return}
-      box.innerHTML='';box.classList.toggle('portrait',sec.dataset.portrait==='1');
-      var el;
-      if(e.t==='v'){el=document.createElement('video');el.controls=true;el.autoplay=true;el.playsInline=true;el.preload='auto'}
-      else{el=document.createElement('iframe');el.allow='autoplay; fullscreen; picture-in-picture';el.allowFullscreen=true;el.title=btn.querySelector('b').textContent}
-      el.src=e.src;box.appendChild(el);modal.classList.add('open');
-    });
+// Point every booking link on the page at the selected role, keeping any other parameters already on it.
+function setBookLinks(k){
+  document.querySelectorAll('a[href*="/book-a-demo"]').forEach(a=>{
+    try{const u=new URL(a.getAttribute('href'),location.href);if(!/\/book-a-demo$/.test(u.pathname))return;
+      if(!u.searchParams.get('from'))u.searchParams.set('from','roles');
+      u.searchParams.set('role',k);a.setAttribute('href',u.pathname+u.search)}catch(e){}
   });
+}
+// Shareable URL: /roles#<key>, dropping a stale ?role= but keeping other parameters (utm etc.)
+function updateUrl(k){
+  try{const p=new URLSearchParams(location.search);p.delete('role');const q=p.toString();
+    history.replaceState(null,'',location.pathname+(q?'?'+q:'')+'#'+k)}catch(e){}
+}
+function reveal(){$('pick').scrollIntoView({behavior:'smooth',block:'start'})}
+
+// Deep links: /roles#cfo or /roles?role=cfo, on load and whenever the hash changes
+(function(){
+  const h=decodeURIComponent(location.hash.slice(1)).toLowerCase();
+  const q=(new URLSearchParams(location.search).get('role')||'').toLowerCase();
+  const k=[h,q].find(x=>ROLES.some(r=>r.k===x));
+  select(k||ROLES[0].k);
+  if(k)reveal();
+  window.addEventListener('hashchange',()=>{const n=decodeURIComponent(location.hash.slice(1)).toLowerCase();if(ROLES.some(r=>r.k===n)){select(n);reveal()}});
 })();
 </script>
 </body>

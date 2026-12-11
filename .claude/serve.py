@@ -10,6 +10,17 @@ class Handler(SimpleHTTPRequestHandler):
         super().__init__(*a, directory=ROOT, **k)
 
     def send_head(self):
+        # Clean URLs like Vercel: /product -> product.html, unknown paths -> 404.html
+        path0 = self.path.split('?', 1)[0].split('#', 1)[0]
+        if path0 != '/' and not os.path.splitext(path0)[1]:
+            if os.path.isfile(self.translate_path(path0.rstrip('/') + '.html')):
+                q = self.path[len(path0):]
+                self.path = path0.rstrip('/') + '.html' + q
+        if not os.path.exists(self.translate_path(self.path)) and os.path.isfile(os.path.join(ROOT, '404.html')):
+            body = open(os.path.join(ROOT, '404.html'), 'rb').read()
+            self.send_response(404); self.send_header('Content-Type', 'text/html; charset=utf-8')
+            self.send_header('Content-Length', str(len(body))); self.end_headers()
+            import io; return io.BytesIO(body)
         rng = self.headers.get('Range')
         path = self.translate_path(self.path)
         if not rng or not os.path.isfile(path):

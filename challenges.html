@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manufacturing Problems We Solve: Margin, Delays, Shortages, Inventory, Downtime, Quality | DATUM by SoluLab</title>
+<meta name="description" content="Start from the problem. Diagnose margin erosion, missed deliveries, material shortages, excess inventory, machine downtime, quality issues or poor visibility, and see how DATUM manufacturing ERP fixes each one.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#14233C; --navy-2:#1E3254; --navy-3:#2A4270;
+  --red:#C52242; --red-d:#A31B37; --red-soft:#FBE9ED;
+  --bg:#F6F7FA; --white:#FFFFFF; --line:#E2E6EE; --line-2:#EEF1F6;
+  --ink:#14233C; --muted:#5B6678; --muted-2:#8A93A3;
+  --radius:14px; --shadow:0 10px 30px rgba(20,35,60,.08); --shadow-lg:0 24px 60px rgba(20,35,60,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);background:var(--white);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;margin:10px 0 14px}
+.lead{font-size:18px;color:var(--muted);max-width:720px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:14px 22px;font-weight:700;cursor:pointer;transition:.18s;white-space:nowrap}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 8px 20px rgba(197,34,66,.25)}
+.btn-red:hover{background:var(--red-d);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--navy);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--navy)}
+.btn-sm{padding:9px 14px;font-size:14px;border-radius:8px}
+section{padding:88px 0}
+.center{text-align:center}.center .lead{margin:0 auto}
+
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.logo-mark{width:34px;height:34px;border-radius:9px;background:var(--navy);display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800;position:relative}
+.logo-mark::after{content:"";position:absolute;right:-3px;bottom:-3px;width:11px;height:11px;border-radius:3px;background:var(--red)}
+.logo small{display:block;font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:-3px}
+.nav-links{display:flex;gap:22px;font-size:15px;font-weight:500;color:var(--muted)}
+.nav-links a:hover,.nav-links a.active{color:var(--navy)}
+.nav-links a.active{font-weight:700}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer}
+
+.hero{background:var(--navy);color:#fff;padding:72px 0 80px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 400px at 85% 10%,rgba(197,34,66,.28),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(42,66,112,.9),transparent 70%)}
+.hero{padding-bottom:130px}
+.hero .wrap{position:relative}
+.hero .eyebrow{color:#FF8FA5}
+.hero h1{font-size:clamp(34px,4.6vw,54px);font-weight:800;margin:14px 0 18px;max-width:900px}
+.hero h1 em{font-style:normal;color:#FF8FA5}
+.hero p{font-size:19px;color:#C9D2E3;max-width:700px}
+
+/* Challenge picker */
+.picker{margin-top:-92px;position:relative;z-index:2;scroll-margin-top:84px}
+.ch-tabs{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.ct{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:16px 12px;text-align:left;cursor:pointer;transition:.18s;box-shadow:var(--shadow);min-height:44px}
+.ct:hover{border-color:var(--navy);transform:translateY(-2px)}
+.ct:focus-visible{outline:3px solid #FF8FA5;outline-offset:2px}
+.ct .sti{width:40px;height:40px;border-radius:10px;background:var(--red-soft);color:var(--red);display:grid;place-items:center;margin-bottom:10px}
+.ct .sti .ic{width:22px;height:22px}
+.ct b{display:block;font-size:14px;line-height:1.25}
+.ct span.sh{display:block;font-size:12px;color:var(--muted);margin-top:4px;line-height:1.35}
+.ct.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.ct.on .sti{background:var(--red);color:#fff}
+.ct.on span.sh{color:#C9D2E3}
+
+/* Challenge detail: Problem -> How DATUM solves it -> Business impact */
+.chs{padding:44px 0 72px;scroll-margin-top:84px}
+.stage{margin-top:36px}
+.stage-h{display:flex;align-items:center;gap:10px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted-2);font-weight:700;margin-bottom:14px}
+.stage-h .n{width:26px;height:26px;border-radius:7px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:12.5px;letter-spacing:0}
+.prob h2{margin-top:8px;max-width:900px}
+.prob .lead{font-size:17px}
+.solve{display:grid;grid-template-columns:1fr;gap:28px;align-items:start}
+.solve.has-shot{grid-template-columns:1fr 1fr}
+.steps{list-style:none;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:auto 1fr;gap:14px;border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff}
+.steps .lbl{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.1em;color:#fff;background:var(--navy);border-radius:6px;padding:3px 8px;height:max-content}
+.steps li:nth-child(2) .lbl{background:var(--navy-3)}
+.steps li:nth-child(3) .lbl{background:var(--red)}
+.steps b{display:block;font-size:15.5px;margin-bottom:3px}
+.steps p{font-size:14px;color:var(--muted)}
+.cap{font-size:12.5px;color:var(--muted);margin-top:10px}
+.impact{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.im{border:1px solid var(--line);border-top:3px solid var(--red);border-radius:14px;padding:16px;background:#fff}
+.im span{display:block;font-size:13px;color:var(--muted)}
+.im b{display:block;font-size:24px;font-weight:800;letter-spacing:-.01em;margin:4px 0 2px}
+.im small{font-size:12.5px;color:var(--muted-2)}
+.note{font-size:12.5px;color:var(--muted);margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:#fff}
+.links{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:20px}
+.tlink{display:inline-flex;align-items:center;min-height:44px;color:var(--red);font-weight:600;background:none;border:0;cursor:pointer;padding:0}
+.tlink:hover{color:var(--red-d);text-decoration:underline}
+.more-in h4{font-size:15px;margin:14px 0 8px}
+.chain{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ln{background:var(--bg);border-radius:12px;padding:14px}
+.ln .n{font-size:11px;font-weight:800;color:var(--muted-2);letter-spacing:.08em}
+.ln b{display:block;font-size:14px;margin:3px 0}
+.ln p{font-size:13px;color:var(--muted)}
+.ln.end{background:var(--red-soft)}
+.ln.end .n{color:var(--red)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px}
+.facts div{display:flex;justify-content:space-between;gap:12px;font-size:14px;border-bottom:1px solid var(--line-2);padding:6px 0}
+.facts span{color:var(--muted)}
+.facts b{text-align:right}
+.mods{display:grid;gap:6px}
+.mods div{display:flex;gap:10px;align-items:baseline;font-size:14px}
+.mods b{min-width:170px}
+.mods span{color:var(--muted)}
+
+/* Optional 60-second check */
+.diag{background:var(--bg)}
+.diag h2{font-size:clamp(24px,2.8vw,32px)}
+.diag-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;margin-top:28px;align-items:start}
+.sym-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.sym-card h3{font-size:17px;margin-bottom:4px}
+.sym-card .sub{font-size:13.5px;color:var(--muted);margin-bottom:14px}
+.syms{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sym{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:11px;padding:11px 12px;font-size:14px;cursor:pointer;transition:.15s;user-select:none;min-height:44px}
+.sym:hover{border-color:var(--navy)}
+.sym input{margin-top:3px;accent-color:var(--red);flex:none}
+.sym.on{border-color:var(--red);background:var(--red-soft)}
+.res-card{background:var(--navy);color:#fff;border-radius:18px;padding:22px;position:sticky;top:92px;box-shadow:var(--shadow-lg)}
+.res-card h3{font-size:17px;margin-bottom:4px}
+.res-card .sub{font-size:13.5px;color:#C9D2E3;margin-bottom:16px}
+.rank{display:grid;gap:10px}
+.rk{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 14px;cursor:pointer;transition:.15s}
+.rk:hover{border-color:rgba(255,255,255,.35)}
+.rk .t{display:flex;justify-content:space-between;font-weight:700;font-size:14.5px;margin-bottom:8px}
+.rk .t span{color:#FF8FA5}
+.rk .bar{height:8px;background:rgba(255,255,255,.12);border-radius:4px;overflow:hidden}
+.rk .bar i{display:block;height:100%;background:#FF8FA5;border-radius:4px;transition:width .3s}
+.rk.top{background:#fff;color:var(--ink);border-color:#fff}
+.rk.top .t span{color:var(--red)}
+.rk.top .bar{background:var(--line-2)}
+.rk.top .bar i{background:var(--red)}
+.res-empty{font-size:14px;color:#C9D2E3;border:1.5px dashed rgba(255,255,255,.2);border-radius:12px;padding:18px;text-align:center}
+.res-card .btn{width:100%;justify-content:center;margin-top:16px;background:#fff;color:var(--navy);white-space:normal;text-align:center}
+.res-card .btn:disabled{opacity:.5;cursor:default}
+.res-card .rb{display:none;margin-top:8px;color:#FF8FA5;font-weight:600;min-height:44px;align-items:center;justify-content:center}
+.res-card .rb.show{display:flex}
+.res-card .rb:hover{text-decoration:underline}
+
+.faq{max-width:860px;margin:36px auto 0}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{font-weight:700;font-size:16.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";font-size:22px;color:var(--red);line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq details p{color:var(--muted);margin-top:10px;font-size:15px}
+.fade{animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+@media (max-width:1100px){.ch-tabs{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:1000px){.chain{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){
+  section{padding:64px 0}
+  .ch-tabs{grid-template-columns:1fr 1fr}
+  .solve.has-shot,.diag-grid,.facts{grid-template-columns:1fr}
+  .res-card{position:static}
+}
+@media (max-width:600px){
+  .ct{display:flex;align-items:center;gap:10px;padding:10px 12px}
+  .ct .sti{margin:0;width:34px;height:34px;flex:none}
+  .ct span.sh{display:none}
+  .ct b{font-size:13.5px}
+  .impact,.syms,.chain{grid-template-columns:1fr}
+  .mods div{flex-direction:column;gap:0}
+  .mods b{min-width:0}
+}
+</style>
+<!-- SITE:HEAD -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DATUM by SoluLab">
+<meta property="og:title" content="Manufacturing Problems We Solve: Margin, Delays, Shortages, Inventory, Downtime, Quality | DATUM by SoluLab">
+<meta property="og:description" content="Start from the problem. Diagnose margin erosion, missed deliveries, material shortages, excess inventory, machine downtime, quality issues or poor visibility, and see how DATUM manufacturing ERP fixes each one.">
+<meta property="og:url" content="https://erpmanifacturing.vercel.app/challenges">
+<meta property="og:image" content="https://erpmanifacturing.vercel.app/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://erpmanifacturing.vercel.app/challenges">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/config.js"></script>
+<script src="/assets/site.js" defer></script>
+<!-- /SITE:HEAD -->
+</head>
+<body>
+<!-- SITE:HEADER -->
+<header class="dh" id="dh"><div class="dh-wrap"><a class="dh-logo" href="/" aria-label="DATUM manufacturing ERP home"><span class="dh-mark">D</span><span>DATUM<small>by SoluLab</small></span></a><nav class="dh-nav" id="dhNav" aria-label="Main"><div class="dh-item"><button class="dh-top" type="button" aria-expanded="false">Product</button><div class="dh-panel"><a href="/product"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><div><b>Platform overview</b><span>Every module from order to cash, with AI built in</span></div></a><a href="/use-cases"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg><div><b>Use cases</b><span>20 everyday plant and finance workflows</span></div></a><a href="/interactive-demo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><div><b>Interactive demo</b><span>Explore a working DATUM workspace</span></div></a><a href="/integrations"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v5"/></svg><div><b>Integrations</b><span>Works with your ERP, accounting and machines</span></div></a></div></div><div class="dh-item cur"><button class="dh-top" type="button" aria-expanded="false">Industries</button><div class="dh-panel wide"><div class="dh-sub">Manufacturing segments</div><a href="/industries#auto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3 17v-4l2-5h14l2 5v4"/><path d="M3 13h18"/></svg><div><b>Automotive components</b></div></a><a href="/industries#machinery"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><div><b>Industrial machinery</b></div></a><a href="/industries#metal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><div><b>Metal fabrication</b></div></a><a href="/industries#plastics"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg><div><b>Plastics & packaging</b></div></a><a href="/industries#electronics"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><div><b>Electrical & electronics</b></div></a><a href="/industries#food"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19 13 11"/></svg><div><b>Food & beverage</b></div></a><a href="/industries#chem"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7 15h10"/></svg><div><b>Chemicals & pharma</b></div></a><div class="dh-sub">Also browse by</div><a href="/roles"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><div><b>By role</b><span>What DATUM gives each leader</span></div></a><a href="/challenges" class="cur" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><div><b>By business challenge</b><span>Margin, delays, shortages, downtime</span></div></a></div></div><div class="dh-item"><button class="dh-top" type="button" aria-expanded="false">Resources</button><div class="dh-panel"><a href="/implementation-blueprints"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><div><b>Implementation blueprints</b><span>How DATUM is rolled out, step by step</span></div></a><a href="/roi-calculator"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6.5h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18.5h8"/></svg><div><b>ROI calculator</b><span>Estimate savings and payback</span></div></a><a href="/readiness-assessment"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><div><b>ERP readiness check</b><span>8 questions, instant score</span></div></a><a href="/pricing"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg><div><b>Pricing & engagement</b><span>How projects are scoped and priced</span></div></a><a href="/security"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><div><b>Security & trust</b><span>Data protection, access and AI controls</span></div></a><a href="/faqs"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .5c0 2-2.5 2-2.5 4M12 17h.01"/></svg><div><b>FAQs</b><span>Answers to common questions</span></div></a><a href="/brochure"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><div><b>Product brochure</b><span>A short overview to share with your team</span></div></a></div></div></nav><a class="dh-cta" href="/book-a-demo?from=challenges" data-track="cta_header">Book a Demo</a><button class="dh-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="dhNav"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></header>
+<nav class="dh-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/industries">Industries</a></li><li aria-current="page">By business challenge</li></ol></nav>
+<!-- /SITE:HEADER -->
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">DATUM by SoluLab · Solutions by challenge</span>
+    <h1>Start from the problem, <em>not the software.</em></h1>
+    <p>Pick the problem that costs you most to see how DATUM fixes it and what impact to target.</p>
+  </div>
+</section>
+
+<div class="picker" id="pick">
+  <div class="wrap">
+    <div class="ch-tabs" id="tabs" role="tablist" aria-label="Business challenge"></div>
+  </div>
+</div>
+
+<div class="chs" id="challenges">
+  <div class="wrap" id="detail" role="tabpanel" aria-live="polite"></div>
+</div>
+
+<section class="diag" id="check">
+  <div class="wrap">
+    <span class="eyebrow">Optional · 60-second check</span>
+    <h2>Not sure which problem costs you most?</h2>
+    <p class="lead">Tick the symptoms that sound familiar and we'll rank the likely challenges.</p>
+    <div class="diag-grid">
+      <div class="sym-card">
+        <h3>Symptoms</h3><p class="sub"><span id="symCount">0</span> selected</p>
+        <div class="syms" id="syms"></div>
+      </div>
+      <div class="res-card" aria-live="polite">
+        <h3>Your likely priorities</h3>
+        <p class="sub">Ranked by how many related symptoms you selected.</p>
+        <div id="rank"><div class="res-empty">Select a few symptoms to see your ranking.</div></div>
+        <button class="btn" type="button" id="rankCta" onclick="openTop()" disabled>See how DATUM fixes my top challenge</button>
+        <a class="rb" id="rankBook" href="/book-a-demo?from=challenges" data-track="check_result">Book a Demo about these priorities →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band" id="book"><div class="cb-in">
+  <div><span class="cb-eyebrow">Tailored demo</span><h2>See how DATUM fixes <span id="bookCh">your biggest problem</span>.</h2>
+  <p>A 30-minute session with a manufacturing specialist, focused on your industry, plants and challenges.</p></div>
+  <div class="cb-act"><a class="cb-btn" id="cbBtn" href="/book-a-demo?from=challenges" data-track="cta_band">Book a Demo <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <ul><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>No obligation</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>30 minutes</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>Manufacturing specialist</li></ul></div>
+</div></section>
+
+<section id="faq" style="background:var(--bg)">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">Questions</span><h2>About fixing these challenges</h2></div>
+    <div class="faq">
+      <details><summary>We have several of these problems. Where should we start?</summary><p>Usually with the one closest to cash or margin, because it funds the rest. On the call we rank your challenges by impact and effort, and the first phase targets the top one or two.</p></details>
+      <details><summary>Can we fix one challenge without implementing a full ERP?</summary><p>Often, yes. Visibility, margin and alerting can run as an AI layer over your current systems. Shortages, downtime and quality usually need the related core modules, which can be implemented on their own first.</p></details>
+      <details><summary>How soon will we see a difference?</summary><p>Visibility improves as soon as dashboards go live in the first phase. Measurable KPI improvement typically follows within one to two quarters of go-live, depending on adoption and process change.</p></details>
+      <details><summary>Is the 60-second check a formal assessment?</summary><p>No. It is a quick way to point you to the challenges most worth exploring. The ERP Readiness Assessment and the discovery call give a fuller picture.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- SITE:FOOTER -->
+<footer class="df"><div class="df-in">
+  <div class="df-grid">
+    <div class="df-brand">
+      <a class="dh-logo" href="/"><span class="dh-mark">D</span><span>DATUM<small>by SoluLab</small></span></a>
+      <p>AI-powered manufacturing ERP, built and delivered by SoluLab. Rated 4.9/5 on Clutch from 55 client reviews.</p>
+      <div class="df-soc">
+        <a href="https://www.linkedin.com/company/solulab" target="_blank" rel="noopener" aria-label="SoluLab on LinkedIn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7h.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a>
+        <a href="https://clutch.co/profile/solulab" target="_blank" rel="noopener" aria-label="SoluLab reviews on Clutch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></a>
+        <a href="mailto:sales@solulab.com" aria-label="Email SoluLab sales"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+      </div>
+    </div>
+    <div><h4>Product</h4><ul><li><a href="/product">Platform overview</a></li><li><a href="/use-cases">Use cases</a></li><li><a href="/interactive-demo">Interactive demo</a></li><li><a href="/integrations">Integrations</a></li><li><a href="/book-a-demo?from=challenges">Book a demo</a></li></ul></div>
+    <div><h4>Industries</h4><ul><li><a href="/industries#auto">Automotive components</a></li><li><a href="/industries#machinery">Industrial machinery</a></li><li><a href="/industries#metal">Metal fabrication</a></li><li><a href="/industries#plastics">Plastics & packaging</a></li><li><a href="/industries#electronics">Electrical & electronics</a></li><li><a href="/roles">By role</a></li><li><a href="/challenges">By challenge</a></li></ul></div>
+    <div><h4>Resources</h4><ul><li><a href="/implementation-blueprints">Implementation blueprints</a></li><li><a href="/roi-calculator">ROI calculator</a></li><li><a href="/readiness-assessment">ERP readiness check</a></li><li><a href="/pricing">Pricing & engagement</a></li><li><a href="/security">Security & trust</a></li><li><a href="/faqs">FAQs</a></li><li><a href="/brochure">Product brochure</a></li></ul></div>
+  </div>
+  <div class="df-bottom">
+    <span>© 2026 SoluLab. All rights reserved. DATUM is a SoluLab product built on the open-source ERPNext framework.</span>
+    <span><a href="https://www.solulab.com/" target="_blank" rel="noopener">solulab.com</a> · <a href="https://www.solulab.com/about-us/" target="_blank" rel="noopener">About SoluLab</a> · <a href="https://www.solulab.com/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a> · <a href="mailto:sales@solulab.com">sales@solulab.com</a> · <a href="tel:+14244049371">+1 424 404 9371</a></span>
+  </div>
+</div></footer>
+<div class="dm-cta"><a href="/book-a-demo?from=challenges" data-track="cta_mobile_bar">Book a Demo</a></div>
+<!-- /SITE:FOOTER -->
+<script>
+const CH=[
+ {k:'margin',name:'Margin erosion',tag:'Profit slips between quote and dispatch',role:'cfo',roleName:'CFO',cs:'auto-margin',seg:'auto',
+  head:'Know which orders make money before they ship',
+  intro:'Margins rarely collapse in one go. They leak through outdated standard costs, supplier price increases, scrap, overtime and discounts that nobody sees until month-end close.',
+  facts:[['Usually owned by','CFO, CEO'],['Time to first visibility','Phase 1 (≈ 8–12 weeks)'],['Works over existing ERP','Yes, as an AI layer'],['Main modules','Costing, procurement, quality']],
+  syms:['We only know real margin after month-end close','Quotes use cost sheets that are months old','Supplier price increases aren\'t passed on in time'],
+  chain:[['Outdated standard costs','Cost sheets updated once or twice a year'],['Untracked variances','Material, scrap and overtime not tied to orders'],['Late visibility','Margin known only at month-end'],['Margin leak','Loss-making orders ship unnoticed']],
+  see:['Actual cost on every work order','Quoted vs actual margin by order, product and customer','Purchase price variance by supplier'],
+  predict:['Margin forecast on open orders','Alerts when an order is heading below target','Impact of supplier price changes on product margins'],
+  act:['Reprice the next releases with live BOM cost','Route margin alerts to the commercial owner','Fix the top scrap and overtime drivers'],
+  mods:[['Cost & margin','Work-order costing and margin dashboards'],['Procurement','Supplier price tracking'],['Quality','Scrap and rework costing'],['AI alerts','Margin-at-risk forecasting']],
+  kpis:[['Gross margin','By order, product, customer'],['Orders below target','Count and exposure'],['Purchase price variance','By supplier'],['Quote turnaround','With live costs']],
+  rel:['quality','visibility']},
+ {k:'delays',name:'Missed delivery dates',tag:'Customers wait and expedite costs rise',role:'coo',roleName:'COO',cs:'mach-delays',seg:'machinery',
+  head:'Promise dates you can keep, and see slips before they happen',
+  intro:'Late deliveries usually start at the moment of promise: dates committed without checking capacity or materials, then a plan that cannot adapt when reality changes.',
+  facts:[['Usually owned by','COO, plant heads'],['Time to first visibility','Phase 1 (≈ 8–12 weeks)'],['Works over existing ERP','Partly'],['Main modules','Planning, MRP, capable-to-promise']],
+  syms:['Delivery dates are promised without checking capacity','We find out an order is late when the customer calls','Overtime and premium freight are routine'],
+  chain:[['Unchecked promises','Dates set without capacity or material checks'],['Static plan','Schedule not updated when things change'],['Hidden bottlenecks','Queues build up unseen'],['Late orders','Firefighting, expediting, unhappy customers']],
+  see:['Live status of every order','Capacity load by work centre','Material availability per order'],
+  predict:['Delivery-risk score for each order','Bottleneck forecast by machine or line','Supplier delays that will hit orders'],
+  act:['Capable-to-promise before committing dates','Re-sequence or move jobs to free capacity','Escalate at-risk orders automatically'],
+  mods:[['Production planning','Capacity-based scheduling'],['MRP','Material availability per order'],['Order fulfilment','Capable-to-promise checks'],['AI delay prediction','Order-level risk scoring']],
+  kpis:[['On-time in full','By customer'],['Lead time','Order to dispatch'],['Orders at risk','Next 10 days'],['Expedite cost','Freight and overtime']],
+  rel:['shortages','downtime']},
+ {k:'shortages',name:'Material shortages',tag:'Lines stop for missing parts',role:'supply',roleName:'Supply chain head',cs:'elec-shortages',seg:'electronics',
+  head:'Stop line stoppages caused by missing materials',
+  intro:'Shortages happen when planning runs on stale data: weekly spreadsheet MRP, unmeasured supplier lead times and no early warning when a purchase order slips.',
+  facts:[['Usually owned by','Supply chain, purchasing'],['Time to first visibility','Phase 1 (≈ 8–12 weeks)'],['Works over existing ERP','Partly'],['Main modules','MRP, procurement, supplier management']],
+  syms:['Lines stop because a material or component is missing','We plan material requirements in Excel','Supplier delivery dates keep slipping'],
+  chain:[['Stale planning','MRP run weekly in spreadsheets'],['Unknown lead times','Supplier performance not measured'],['No early warning','Late POs found on the due date'],['Line stoppage','Lost output and emergency buys']],
+  see:['Projected availability for every material','Supplier on-time and lead-time history','Open POs against production needs'],
+  predict:['Shortage alerts days before the line is hit','Supplier delay prediction on critical POs','Single-source risk on key parts'],
+  act:['Daily MRP with purchase recommendations','Escalate or switch to alternate suppliers','Schedule only orders with material ready'],
+  mods:[['MRP','Projected availability and shortages'],['Procurement','RFQ, PO and follow-up'],['Supplier management','Scorecards and alternates'],['AI supplier risk','Late-delivery prediction']],
+  kpis:[['Shortage stoppages','Hours per month'],['Supplier OTD','By supplier'],['Material availability','Next 2 weeks'],['Emergency purchases','Value']],
+  rel:['inventory','delays']},
+ {k:'inventory',name:'Cash tied up in stock',tag:'Too much of the wrong inventory',role:'cfo',roleName:'CFO',cs:'plastics-inventory',seg:'plastics',
+  head:'Release cash from inventory without risking service',
+  intro:'Excess stock and stock-outs usually exist together. Reorder levels set years ago, weak forecasts and no shared view across plants mean you buy and make the wrong things.',
+  facts:[['Usually owned by','CFO, supply chain'],['Time to first visibility','Phase 1 (≈ 6–10 weeks)'],['Works over existing ERP','Yes, for analytics'],['Main modules','Inventory, forecasting, MRP']],
+  syms:['We have excess stock and stock-outs at the same time','Reorder levels haven\'t been reviewed in years','Inventory is growing faster than sales'],
+  chain:[['Static reorder levels','Policies not linked to demand'],['Weak forecasts','Sales forecasts rarely updated'],['No shared view','Each plant buys for itself'],['Locked cash','Slow stock grows, service still suffers']],
+  see:['Stock and ageing across all plants','Days of cover by item','Slow-moving and obsolete stock'],
+  predict:['SKU-level demand forecasts','Recommended reorder levels and safety stock','Items heading into excess'],
+  act:['Rebalance stock between plants','Adjust purchasing to forecasts','Clear slow movers with a plan'],
+  mods:[['Inventory','Multi-plant stock and transfers'],['Demand forecasting','SKU and customer forecasts'],['MRP','Purchase recommendations'],['Finance','Working-capital dashboard']],
+  kpis:[['Inventory value','By plant and category'],['Days inventory outstanding','Trend'],['Stock-outs','A-class items'],['Slow-moving stock','Value > 120 days']],
+  rel:['shortages','margin']},
+ {k:'downtime',name:'Machine downtime',tag:'Capacity lost to stops and changeovers',role:'plant',roleName:'Plant head',cs:'',seg:'plastics',
+  head:'Recover hidden capacity from the machines you already own',
+  intro:'Downtime is rarely measured accurately. Stops go unrecorded, reasons are guessed, and maintenance happens when machines break, so the same losses repeat every week.',
+  facts:[['Usually owned by','Plant head, maintenance'],['Time to first visibility','Phase 1–2 (≈ 8–14 weeks)'],['Works over existing ERP','Yes, with machine data'],['Main modules','Maintenance, OEE, shop floor']],
+  syms:['Downtime reasons aren\'t recorded consistently','Maintenance happens mostly after breakdowns','We don\'t measure OEE, or don\'t trust the number'],
+  chain:[['Unrecorded stops','Short stops and reasons go missing'],['Reactive maintenance','Repairs after failure'],['No loss analysis','Same causes repeat'],['Lost capacity','Overtime and missed output']],
+  see:['Live machine status and OEE','Downtime by reason and asset','Maintenance compliance'],
+  predict:['Machines most likely to fail','Bottleneck build-up from stops','Changeover losses by product sequence'],
+  act:['Preventive and condition-based maintenance','Reason-code capture on tablets','Changeover-aware scheduling'],
+  mods:[['Maintenance','Preventive plans and work orders'],['Shop floor','Downtime and output capture'],['OEE analytics','Losses by asset'],['Machine integration','PLC and counter data']],
+  kpis:[['OEE','By machine and line'],['Unplanned downtime','Hours by reason'],['MTBF / MTTR','By asset'],['PM compliance','On-time %']],
+  rel:['delays','quality']},
+ {k:'quality',name:'Rejections & rework',tag:'Scrap, complaints and audit pain',role:'quality',roleName:'Quality head',cs:'food-quality',seg:'food',
+  head:'Catch defects at the source and trace any batch in minutes',
+  intro:'Quality problems repeat when inspection data sits on paper, defects aren\'t linked to cause and traceability takes hours. The result is scrap, rework, complaints and stressful audits.',
+  facts:[['Usually owned by','Quality head'],['Time to first visibility','Phase 1–2 (≈ 8–14 weeks)'],['Works over existing ERP','Partly'],['Main modules','Quality, traceability, CAPA']],
+  syms:['Inspection results are recorded on paper','Tracing a batch to suppliers and customers takes hours','The same defects keep coming back'],
+  chain:[['Paper records','Results not searchable or trended'],['No link to cause','Defects not tied to machine, shift, lot'],['Slow trace','Hours to trace a batch'],['Repeat defects','Scrap, rework and complaints']],
+  see:['Digital inspection results','Defects by machine, shift, supplier and lot','Batch and serial genealogy'],
+  predict:['Defect spikes before they become complaints','Likely root causes for new NCRs','Supplier lots with elevated risk'],
+  act:['NCR and CAPA workflows with owners','Hold and release controls','Audit packs from system records'],
+  mods:[['Quality management','Inspections, NCR and CAPA'],['Traceability','Batch and serial genealogy'],['Supplier quality','Incoming inspection'],['AI defect analysis','Pattern and cause detection']],
+  kpis:[['First-pass yield','By line'],['Scrap & rework cost','By defect'],['Customer PPM','By customer'],['Batch trace time','Minutes']],
+  rel:['margin','downtime']},
+ {k:'visibility',name:'No real-time visibility',tag:'Decisions made on old spreadsheets',role:'ceo',roleName:'CEO',cs:'chem-visibility',seg:'chem',
+  head:'One live view of the business, with answers in seconds',
+  intro:'When data lives in several systems and spreadsheets, every answer needs someone to build a report. By the time leaders see a problem, it is weeks old.',
+  facts:[['Usually owned by','CEO, CIO'],['Time to first visibility','Phase 1 (≈ 8–12 weeks)'],['Works over existing ERP','Yes, as an AI layer'],['Main modules','Command center, integrations, AI assistant']],
+  syms:['Management reports are built by hand every week or month','Finance and operations report different numbers','Simple questions need an analyst to answer'],
+  chain:[['Scattered data','Several systems and spreadsheets'],['Manual reporting','Packs built by hand'],['Old information','Problems seen weeks late'],['Slow decisions','Reacting instead of preventing']],
+  see:['Live KPIs for margin, production, stock and cash','Plant-by-plant benchmarks','One version of the numbers'],
+  predict:['Proactive alerts across the business','What changed week on week, and why','Risks ranked by financial impact'],
+  act:['Ask questions in plain English','Route alerts to owners with actions','Retire manual reports'],
+  mods:[['Command center','Executive and plant dashboards'],['Integrations','Existing ERP, MES, accounting'],['AI assistant','Permission-controlled Q&A'],['Alerts','Proactive risk detection']],
+  kpis:[['Reporting cycle','Days to report'],['Report preparation','Hours per week'],['Time to resolve risks','Days'],['Self-serve questions','Answered']],
+  rel:['margin','delays']}
+];
+
+// Typical target ranges, taken from the matching implementation blueprint (none published yet for downtime)
+const IMPACT={
+ margin:[['Gross margin','+2–4 pts','within 2 quarters'],['Scrap & rework cost','−25–35%','vs baseline'],['Quote turnaround','−40–60%','with live BOM cost']],
+ delays:[['On-time delivery','75% → 90%+','within 3 quarters'],['Manufacturing lead time','−20–30%','vs baseline'],['Expedite costs','−30–40%','freight and overtime']],
+ shortages:[['Stoppages from shortages','−50–70%','vs baseline'],['Supplier on-time delivery','+15–20 pts','within a year'],['Emergency purchases','−40–60%','by value']],
+ inventory:[['Inventory value','−15–25%','within 2–3 quarters'],['Days inventory outstanding','−20–30 days','vs baseline'],['Stock-outs on A-class SKUs','−40–60%','vs baseline']],
+ quality:[['Batch trace time','Hours → minutes','forward and backward'],['Audit preparation time','−50–70%','vs baseline'],['First-pass yield','+2–5 pts','vs baseline']],
+ visibility:[['Reporting cycle','Weekly → daily','for leadership KPIs'],['Report preparation','−60–80%','analyst time'],['Risk resolution time','−30–50%','vs baseline']]};
+const SHOTS={margin:['margin-forecast','Margin forecast','DATUM margin forecast explaining why margin dropped, with scrap and cost variance trends'],
+ delays:['orders-at-risk','Orders at risk','DATUM orders at risk view with promised versus predicted ship dates'],
+ shortages:['orders-at-risk','Orders at risk','DATUM orders at risk view with material and purchase order readiness checks'],
+ inventory:['cash-working-capital','Cash and working capital','DATUM cash and working capital view with slow-moving stock and reorder-point suggestions'],
+ visibility:['operations-overview','Operations overview','DATUM operations overview with priority alerts, AI executive briefing and plant status']};
+const ICONS={margin:'<path d="m3 7 6 6 4-4 8 8"/><path d="M21 11v6h-6"/>',
+ delays:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ shortages:'<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/>',
+ inventory:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
+ downtime:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
+ quality:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>',
+ visibility:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const svg=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>`;
+const byK=k=>CH.find(c=>c.k===k);
+let cur=null,topCh=null,ctx='';
+
+$('tabs').innerHTML=CH.map(c=>`<button class="ct" type="button" role="tab" id="tab-${c.k}" data-k="${c.k}" aria-selected="false" aria-controls="detail" tabindex="-1"><span class="sti">${svg(c.k)}</span><span><b>${esc(c.name)}</b><span class="sh">${esc(c.tag)}</span></span></button>`).join('');
+document.querySelectorAll('.ct').forEach(b=>b.addEventListener('click',()=>{select(b.dataset.k);updateUrl(b.dataset.k)}));
+$('tabs').addEventListener('keydown',e=>{
+  if(!['ArrowRight','ArrowLeft','ArrowDown','ArrowUp'].includes(e.key))return;
+  e.preventDefault();const i=CH.findIndex(c=>c.k===cur),d=(e.key==='ArrowRight'||e.key==='ArrowDown')?1:-1;
+  const n=CH[(i+d+CH.length)%CH.length].k;select(n);updateUrl(n);$('tab-'+n).focus();
+});
+
+function select(k){
+  const c=byK(k);if(!c)return false;
+  if(cur===k)return true;cur=k;
+  document.querySelectorAll('.ct').forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
+  $('detail').setAttribute('aria-labelledby','tab-'+k);
+  const demo=`/interactive-demo?challenge=${c.k}&role=${c.role}`;
+  const cs=c.cs?`/implementation-blueprints#case-${c.cs}`:`/implementation-blueprints`;
+  const sh=SHOTS[k],im=IMPACT[k];
+  const steps=[['SEE','Real-time visibility',c.see],['PREDICT','AI early warning',c.predict],['ACT','Built-in workflows',c.act]];
+  $('detail').innerHTML=`<div class="fade">
+    <div class="stage prob" style="margin-top:0"><div class="stage-h"><span class="n">1</span>The problem</div>
+      <span class="eyebrow">${esc(c.name)}</span><h2>${esc(c.head)}</h2><p class="lead">${esc(c.intro)}</p></div>
+    <div class="stage"><div class="stage-h"><span class="n">2</span>How DATUM solves it</div>
+      <div class="solve${sh?' has-shot':''}">
+        <ol class="steps">${steps.map(s=>`<li><span class="lbl">${s[0]}</span><div><b>${esc(s[1])}</b><p>${esc(s[2][0])}. ${esc(s[2][1])}.</p></div></li>`).join('')}</ol>
+        ${sh?`<div><div class="shot"><div class="shot-bar"><i></i><i></i><i></i><span>DATUM · ${esc(sh[1])}</span></div>
+          <img src="/assets/img/product/${sh[0]}.webp" alt="${esc(sh[2])}" width="1600" height="900" loading="lazy"></div>
+          <p class="cap">Product tour using demonstration data.</p></div>`:''}
+      </div></div>
+    <div class="stage"><div class="stage-h"><span class="n">3</span>Business impact</div>
+      ${im?`<div class="impact">${im.map(m=>`<div class="im"><span>${esc(m[0])}</span><b>${esc(m[1])}</b><small>${esc(m[2])}</small></div>`).join('')}</div>
+      <p class="note">Typical target ranges for this problem, not achieved client results. Your targets are set from your own baseline during discovery.</p>`
+      :`<p class="note" style="margin-top:0;font-size:14.5px">Targets are set from your own baseline during discovery and agreed before go-live.</p>`}
+      <div class="chips">${c.kpis.map(x=>`<span title="${esc(x[1])}">${esc(x[0])}</span>`).join('')}</div></div>
+    <details class="more"><summary>Why it happens, modules involved and rollout facts</summary><div class="more-in">
+      <h4>Why it happens</h4>
+      <div class="chain">${c.chain.map((l,i)=>`<div class="ln ${i===c.chain.length-1?'end':''}"><div class="n">${i===c.chain.length-1?'RESULT':'CAUSE '+(i+1)}</div><b>${esc(l[0])}</b><p>${esc(l[1])}</p></div>`).join('')}</div>
+      <h4>Modules involved</h4><div class="mods">${c.mods.map(m=>`<div><b>${esc(m[0])}</b><span>${esc(m[1])}</span></div>`).join('')}</div>
+      <h4>At a glance</h4><div class="facts">${c.facts.map(f=>`<div><span>${esc(f[0])}</span><b>${esc(f[1])}</b></div>`).join('')}</div>
+      <h4>Often comes with</h4><div class="links" style="margin-top:0">${c.rel.map(r=>`<a class="tlink" href="#${r}">${esc(byK(r).name)} →</a>`).join('')}</div>
+    </div></details>
+    <div class="links"><a class="tlink" href="${demo}">See it in the interactive demo →</a><a class="tlink" href="${cs}">${c.cs?'Read the matching blueprint':'Browse implementation blueprints'} →</a><a class="tlink" href="/roles#${c.role}">The ${esc(c.roleName)} view →</a></div>
+  </div>`;
+  $('bookCh').textContent=c.name.toLowerCase();
+  setBookLinks();
+  return true;
+}
+
+// Point every booking link on the page at the selected challenge (and the check result, if any), keeping other parameters.
+function setBookLinks(){
+  document.querySelectorAll('a[href*="/book-a-demo"]').forEach(a=>{
+    try{const u=new URL(a.getAttribute('href'),location.href);if(!/\/book-a-demo$/.test(u.pathname))return;
+      if(!u.searchParams.get('from'))u.searchParams.set('from','challenges');
+      const k=a.id==='rankBook'&&topCh?topCh:cur;
+      if(k)u.searchParams.set('challenge',k);
+      if(ctx)u.searchParams.set('ctx',ctx);else u.searchParams.delete('ctx');
+      a.setAttribute('href',u.pathname+u.search)}catch(e){}
+  });
+}
+// Shareable URL: /challenges#<key>, dropping a stale ?challenge= but keeping other parameters (utm etc.)
+function updateUrl(k){
+  try{const p=new URLSearchParams(location.search);p.delete('challenge');const q=p.toString();
+    history.replaceState(null,'',location.pathname+(q?'?'+q:'')+'#'+k)}catch(e){}
+}
+function reveal(){$('pick').scrollIntoView({behavior:'smooth',block:'start'})}
+
+// Optional 60-second check. Symptoms interleaved so related ones aren't grouped.
+const SYMS=[];[0,1,2].forEach(i=>CH.forEach(c=>SYMS.push({k:c.k,t:c.syms[i],id:c.k+i})));
+$('syms').innerHTML=SYMS.map(s=>`<label class="sym"><input type="checkbox" value="${s.id}" data-k="${s.k}"><span>${esc(s.t)}</span></label>`).join('');
+document.querySelectorAll('#syms input').forEach(i=>i.addEventListener('change',()=>{i.parentElement.classList.toggle('on',i.checked);rank()}));
+
+function rank(){
+  const sel=[...document.querySelectorAll('#syms input:checked')];
+  $('symCount').textContent=sel.length;
+  const cnt={};sel.forEach(i=>cnt[i.dataset.k]=(cnt[i.dataset.k]||0)+1);
+  const list=CH.map(c=>({c,n:cnt[c.k]||0})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n||CH.indexOf(a.c)-CH.indexOf(b.c));
+  if(!list.length){$('rank').innerHTML='<div class="res-empty">Select a few symptoms to see your ranking.</div>';topCh=null;ctx='';$('rankCta').disabled=true;$('rankBook').classList.remove('show');setBookLinks();return}
+  topCh=list[0].c.k;
+  $('rank').innerHTML='<div class="rank">'+list.map((x,i)=>`<div class="rk ${i===0?'top':''}" data-k="${x.c.k}" role="button" tabindex="0"><div class="t">${esc(x.c.name)}<span>${x.n} of 3</span></div><div class="bar"><i style="width:${x.n/3*100}%"></i></div></div>`).join('')+'</div>';
+  document.querySelectorAll('.rk').forEach(el=>{const go=()=>{select(el.dataset.k);updateUrl(el.dataset.k);reveal()};el.addEventListener('click',go);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+  $('rankCta').disabled=false;$('rankBook').classList.add('show');
+  ctx=(`60-second check: ${sel.length} symptoms selected. Top priorities: `+list.slice(0,3).map(x=>`${x.c.name} (${x.n}/3)`).join(', ')).slice(0,300);
+  setBookLinks();
+}
+function openTop(){if(topCh){select(topCh);updateUrl(topCh);reveal()}}
+
+// Deep links: /challenges#margin or /challenges?challenge=margin, on load and whenever the hash changes
+(function(){
+  const h=decodeURIComponent(location.hash.slice(1)).toLowerCase();
+  const q=(new URLSearchParams(location.search).get('challenge')||'').toLowerCase();
+  const k=[h,q].find(x=>CH.some(c=>c.k===x));
+  select(k||CH[0].k);
+  if(k)reveal();
+  window.addEventListener('hashchange',()=>{const n=decodeURIComponent(location.hash.slice(1)).toLowerCase();if(CH.some(c=>c.k===n)){select(n);reveal()}});
+})();
+</script>
+</body>
+</html>

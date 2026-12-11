@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manufacturing ERP Platform & Modules | DATUM by SoluLab</title>
+<meta name="description" content="DATUM manufacturing ERP modules: sales, planning & MRP, production, inventory, purchasing, quality, maintenance, costing and AI, each with features, reports and AI insights.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#14233C; --navy-2:#1E3254; --navy-3:#2A4270;
+  --red:#C52242; --red-d:#A31B37; --red-soft:#FBE9ED; --pink:#FF8FA5;
+  --bg:#F6F7FA; --line:#E2E6EE; --line-2:#EEF1F6;
+  --ink:#14233C; --muted:#5B6678; --muted-2:#8A93A3;
+  --shadow:0 10px 30px rgba(20,35,60,.08); --shadow-lg:0 24px 60px rgba(20,35,60,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;margin:10px 0 14px}
+.lead{font-size:18px;color:var(--muted);max-width:720px}
+section{padding:80px 0}
+.alt{background:var(--bg)}
+.center{text-align:center}.center .lead{margin:0 auto}
+.tlink{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--red);font-weight:600}
+.tlink:hover{text-decoration:underline}
+
+/* Hero */
+.hero{background:var(--navy);color:#fff;padding:64px 0 72px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 400px at 85% 10%,rgba(197,34,66,.28),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(42,66,112,.9),transparent 70%)}
+.hero .wrap{position:relative}
+.hero-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+.hero .eyebrow{color:var(--pink)}
+.hero h1{font-size:clamp(32px,4.2vw,50px);font-weight:800;margin:14px 0 16px}
+.hero h1 em{font-style:normal;color:var(--pink)}
+.hero p{font-size:19px;color:#C9D2E3;max-width:520px}
+.hero .tlink{color:var(--pink);margin-top:18px}
+.shot-cap{font-size:12.5px;color:var(--muted-2);margin-top:10px}
+.hero .shot-cap{color:#9AA6BB}
+
+/* Workflow strip */
+.wf{list-style:none;display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.wf li{flex:1 1 150px;position:relative;min-width:0}
+.wf a{display:block;height:100%;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;transition:.15s}
+.wf a:hover,.wf a:focus-visible{border-color:var(--red);box-shadow:var(--shadow)}
+.wf .ic{width:26px;height:26px;color:var(--red)}
+.wf .n{display:block;font-size:11.5px;font-weight:800;color:var(--muted-2);letter-spacing:.08em;margin-top:10px}
+.wf b{display:block;font-size:15.5px;margin:2px 0 4px}
+.wf span.d{display:block;font-size:13.5px;color:var(--muted)}
+.wf li:not(:last-child)::after{content:"→";position:absolute;right:-11px;top:50%;transform:translateY(-50%);font-weight:800;color:var(--red);font-size:14px;z-index:1}
+
+/* Module tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.tab{min-height:44px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700;color:var(--muted);cursor:pointer;transition:.15s}
+.tab:hover{border-color:var(--navy);color:var(--navy)}
+.tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab:focus-visible,.tp:focus-visible{outline:3px solid rgba(197,34,66,.35);outline-offset:2px}
+.tp{display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:start;padding-top:32px}
+.tp[hidden]{display:none}
+.tp h3{font-size:clamp(22px,2.4vw,28px);margin:6px 0 10px}
+.tp .does{font-size:16.5px;color:var(--muted);max-width:560px}
+.sub{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);margin:22px 0 10px}
+.feat{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:9px 18px}
+.feat li{font-size:14.5px;padding-left:22px;position:relative}
+.feat li::before{content:"✓";position:absolute;left:0;color:var(--red);font-weight:800}
+.ai-line{display:flex;gap:10px;align-items:flex-start;background:var(--navy);color:#fff;border-radius:12px;padding:14px 16px;margin-top:22px;font-size:14.5px}
+.ai-line .ic{color:var(--pink);margin-top:1px}
+.ai-line b{color:var(--pink)}
+.used{display:flex;flex-wrap:wrap;gap:7px}
+.used a{display:inline-flex;align-items:center;min-height:44px;font-size:13px;font-weight:700;color:var(--navy-3);background:#E8EDF6;border-radius:999px;padding:5px 14px}
+.used a:hover{background:var(--navy);color:#fff}
+.rep-card{border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--bg)}
+.rep-card h4{font-size:16px;margin-bottom:12px}
+.rep-card ul{list-style:none;display:grid;gap:10px}
+.rep-card li{display:flex;gap:10px;align-items:center;font-size:14.5px;font-weight:600}
+.rep-card li .ic{color:var(--red);width:18px;height:18px}
+
+/* Platform details */
+.details-wrap{max-width:960px;margin:0 auto}
+.found{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.fd{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px}
+.fd .ic{color:var(--red)}
+.fd h4{font-size:15px;margin:8px 0 4px}
+.fd p{font-size:13.5px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.stp{border-top:3px solid var(--line);padding-top:12px}
+.stp:nth-child(-n+2){border-color:var(--red)}
+.stp .n{font-size:12px;font-weight:800;color:var(--red)}
+.stp h4{font-size:15px;margin:4px 0 6px}
+.stp p{font-size:13.5px;color:var(--muted)}
+.more-in>p{font-size:15px;color:var(--muted);margin-bottom:16px}
+.more-links{display:flex;gap:4px 22px;flex-wrap:wrap;margin-top:10px}
+
+@media (max-width:1050px){
+  .hero-grid,.tp{grid-template-columns:1fr;gap:28px}
+  .found{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:repeat(3,1fr);row-gap:22px}
+  .wf li{flex-basis:30%}
+  .wf li:not(:last-child)::after{display:none}
+}
+@media (max-width:860px){
+  section{padding:60px 0}
+}
+@media (max-width:600px){
+  .feat,.found{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .wf li{flex-basis:40%}
+  .tab{padding:8px 13px;font-size:13.5px}
+}
+</style>
+<!-- SITE:HEAD -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DATUM by SoluLab">
+<meta property="og:title" content="Manufacturing ERP Platform & Modules | DATUM by SoluLab">
+<meta property="og:description" content="DATUM manufacturing ERP modules: sales, planning & MRP, production, inventory, purchasing, quality, maintenance, costing and AI, each with features, reports and AI insights.">
+<meta property="og:url" content="https://erpmanifacturing.vercel.app/product">
+<meta property="og:image" content="https://erpmanifacturing.vercel.app/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://erpmanifacturing.vercel.app/product">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/config.js"></script>
+<script src="/assets/site.js" defer></script>
+<!-- /SITE:HEAD -->
+</head>
+<body>
+<!-- SITE:HEADER -->
+<header class="dh" id="dh"><div class="dh-wrap"><a class="dh-logo" href="/" aria-label="DATUM manufacturing ERP home"><span class="dh-mark">D</span><span>DATUM<small>by SoluLab</small></span></a><nav class="dh-nav" id="dhNav" aria-label="Main"><div class="dh-item cur"><button class="dh-top" type="button" aria-expanded="false">Product</button><div class="dh-panel"><a href="/product" class="cur" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><div><b>Platform overview</b><span>Every module from order to cash, with AI built in</span></div></a><a href="/use-cases"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg><div><b>Use cases</b><span>20 everyday plant and finance workflows</span></div></a><a href="/interactive-demo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><div><b>Interactive demo</b><span>Explore a working DATUM workspace</span></div></a><a href="/integrations"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v5"/></svg><div><b>Integrations</b><span>Works with your ERP, accounting and machines</span></div></a></div></div><div class="dh-item"><button class="dh-top" type="button" aria-expanded="false">Industries</button><div class="dh-panel wide"><div class="dh-sub">Manufacturing segments</div><a href="/industries#auto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3 17v-4l2-5h14l2 5v4"/><path d="M3 13h18"/></svg><div><b>Automotive components</b></div></a><a href="/industries#machinery"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><div><b>Industrial machinery</b></div></a><a href="/industries#metal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><div><b>Metal fabrication</b></div></a><a href="/industries#plastics"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg><div><b>Plastics & packaging</b></div></a><a href="/industries#electronics"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><div><b>Electrical & electronics</b></div></a><a href="/industries#food"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19 13 11"/></svg><div><b>Food & beverage</b></div></a><a href="/industries#chem"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7 15h10"/></svg><div><b>Chemicals & pharma</b></div></a><div class="dh-sub">Also browse by</div><a href="/roles"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><div><b>By role</b><span>What DATUM gives each leader</span></div></a><a href="/challenges"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><div><b>By business challenge</b><span>Margin, delays, shortages, downtime</span></div></a></div></div><div class="dh-item"><button class="dh-top" type="button" aria-expanded="false">Resources</button><div class="dh-panel"><a href="/implementation-blueprints"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><div><b>Implementation blueprints</b><span>How DATUM is rolled out, step by step</span></div></a><a href="/roi-calculator"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6.5h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18.5h8"/></svg><div><b>ROI calculator</b><span>Estimate savings and payback</span></div></a><a href="/readiness-assessment"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><div><b>ERP readiness check</b><span>8 questions, instant score</span></div></a><a href="/pricing"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg><div><b>Pricing & engagement</b><span>How projects are scoped and priced</span></div></a><a href="/security"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><div><b>Security & trust</b><span>Data protection, access and AI controls</span></div></a><a href="/faqs"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .5c0 2-2.5 2-2.5 4M12 17h.01"/></svg><div><b>FAQs</b><span>Answers to common questions</span></div></a><a href="/brochure"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><div><b>Product brochure</b><span>A short overview to share with your team</span></div></a></div></div></nav><a class="dh-cta" href="/book-a-demo?from=product" data-track="cta_header">Book a Demo</a><button class="dh-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="dhNav"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></header>
+<nav class="dh-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/product">Product</a></li><li aria-current="page">Platform overview</li></ol></nav>
+<!-- /SITE:HEADER -->
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Platform overview</span>
+      <h1>One platform from <em>customer order to cash</em>, with AI in every module.</h1>
+      <p>See what each DATUM module does, how they connect, and where AI helps your teams act sooner.</p>
+      <a class="tlink" href="#modules">Explore the modules <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+    </div>
+    <div>
+      <div class="shot"><div class="shot-bar"><i></i><i></i><i></i><span>DATUM · Operations overview</span></div>
+      <img src="/assets/img/product/operations-overview.webp" alt="DATUM operations overview dashboard showing margin at risk, orders at risk, priority alerts and an AI executive briefing" width="1600" height="900"></div>
+      <p class="shot-cap">Product tour using demonstration data</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">How it fits together</span><h2>One record of every order, from sale to finance</h2>
+    <p class="lead">Data entered once flows through every stage, so every team works from the same numbers.</p></div>
+    <ol class="wf" aria-label="Order-to-cash workflow">
+      <li><a href="#sales"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span class="n">01</span><b>Sales order</b><span class="d">Costed quotes become orders with realistic promise dates.</span></a></li>
+      <li><a href="#planning"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="n">02</span><b>Planning</b><span class="d">MRP and capacity turn demand into material and machine plans.</span></a></li>
+      <li><a href="#production"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span class="n">03</span><b>Production</b><span class="d">Work orders run with live output, scrap and downtime.</span></a></li>
+      <li><a href="#quality"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span class="n">04</span><b>Quality</b><span class="d">Inspections and lot traceability from receipt to dispatch.</span></a></li>
+      <li><a href="#inventory"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><span class="n">05</span><b>Dispatch</b><span class="d">Barcode picking and shipping with batch and serial records.</span></a></li>
+      <li><a href="#costing"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6.5h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18.5h8"/></svg><span class="n">06</span><b>Finance</b><span class="d">Invoice on dispatch and see actual cost and margin per order.</span></a></li>
+    </ol>
+  </div>
+</section>
+
+<section class="alt" id="modules">
+  <div class="wrap">
+    <span class="eyebrow">Modules</span><h2>Nine connected modules</h2>
+    <p class="lead">Pick a module to see what it does, its key capabilities and where AI helps.</p>
+    <div class="tabs" role="tablist" aria-label="DATUM modules" id="tabs"></div>
+    <div id="panels"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap details-wrap">
+    <div class="center"><span class="eyebrow">Platform details</span><h2>Proven foundations, phased rollout</h2>
+    <p class="lead">For IT and project teams: what sits under every module, and how DATUM goes live.</p></div>
+    <details class="more"><summary>Platform foundations: ERPNext core, access, deployment and APIs</summary><div class="more-in">
+      <p>DATUM is built on ERPNext, a mature open-source ERP framework, extended by SoluLab for manufacturing.</p>
+      <div class="found">
+        <div class="fd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><h4>ERPNext foundation</h4><p>A proven, publicly reviewable core with no per-seat licences on the core.</p></div>
+        <div class="fd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><h4>Role-based access</h4><p>Permissions by role, field and record, down to plant or customer.</p></div>
+        <div class="fd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><h4>Multi-plant & multi-company</h4><p>Plants, warehouses, companies and currencies in one system.</p></div>
+        <div class="fd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M10 18.5h4"/></svg><h4>Shop-floor friendly</h4><p>Tablet screens, barcode scanning and simple job-card entry.</p></div>
+        <div class="fd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v5"/></svg><h4>Open APIs</h4><p>REST APIs and webhooks for machines, ERPs and business tools.</p></div>
+        <div class="fd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><h4>Audit trail</h4><p>Version history on documents, with amendments instead of silent edits.</p></div>
+        <div class="fd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 11 3.5 3.5 0 0 1 18 18z"/></svg><h4>Cloud or on-premise</h4><p>Managed cloud, your own cloud account, or your own servers.</p></div>
+        <div class="fd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><h4>Configurable</h4><p>Custom fields, workflows, print formats and reports without forking the core.</p></div>
+      </div>
+      <div class="more-links"><a class="tlink" href="/security">Security & trust →</a><a class="tlink" href="/integrations">Integrations →</a></div>
+    </div></details>
+    <details class="more"><summary>Implementation: six steps to go-live without disrupting production</summary><div class="more-in">
+      <p>A phased rollout planned around your production schedule. A typical first phase goes live in 10–16 weeks.</p>
+      <div class="steps">
+        <div class="stp"><span class="n">01</span><h4>Assess</h4><p>Map processes, data and systems; agree KPIs.</p></div>
+        <div class="stp"><span class="n">02</span><h4>Design</h4><p>Configure workflows, approvals and reports for your plant.</p></div>
+        <div class="stp"><span class="n">03</span><h4>Build & migrate</h4><p>Load BOMs, routings, items and open orders; connect systems.</p></div>
+        <div class="stp"><span class="n">04</span><h4>Parallel run</h4><p>Test real orders side by side before switching over.</p></div>
+        <div class="stp"><span class="n">05</span><h4>Go-live & cutover</h4><p>Switch by plant or module, timed around production.</p></div>
+        <div class="stp"><span class="n">06</span><h4>Hypercare</h4><p>On-hand support, then KPIs measured against baseline.</p></div>
+      </div>
+      <div class="more-links"><a class="tlink" href="/implementation-blueprints">See implementation blueprints →</a></div>
+    </div></details>
+  </div>
+</section>
+
+<section class="cta-band" id="book"><div class="cb-in">
+  <div><span class="cb-eyebrow">Book a demo</span><h2>See the modules you need, running on your products.</h2>
+  <p>A 30-minute session with a manufacturing specialist, focused on your industry, plants and challenges.</p></div>
+  <div class="cb-act"><a class="cb-btn" id="cbBtn" href="/book-a-demo?from=product" data-track="cta_band">Book a Demo <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <ul><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>No obligation</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>30 minutes</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>Manufacturing specialist</li></ul></div>
+</div></section>
+
+<!-- SITE:FOOTER -->
+<footer class="df"><div class="df-in">
+  <div class="df-grid">
+    <div class="df-brand">
+      <a class="dh-logo" href="/"><span class="dh-mark">D</span><span>DATUM<small>by SoluLab</small></span></a>
+      <p>AI-powered manufacturing ERP, built and delivered by SoluLab. Rated 4.9/5 on Clutch from 55 client reviews.</p>
+      <div class="df-soc">
+        <a href="https://www.linkedin.com/company/solulab" target="_blank" rel="noopener" aria-label="SoluLab on LinkedIn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7h.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a>
+        <a href="https://clutch.co/profile/solulab" target="_blank" rel="noopener" aria-label="SoluLab reviews on Clutch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></a>
+        <a href="mailto:sales@solulab.com" aria-label="Email SoluLab sales"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+      </div>
+    </div>
+    <div><h4>Product</h4><ul><li><a href="/product">Platform overview</a></li><li><a href="/use-cases">Use cases</a></li><li><a href="/interactive-demo">Interactive demo</a></li><li><a href="/integrations">Integrations</a></li><li><a href="/book-a-demo?from=product">Book a demo</a></li></ul></div>
+    <div><h4>Industries</h4><ul><li><a href="/industries#auto">Automotive components</a></li><li><a href="/industries#machinery">Industrial machinery</a></li><li><a href="/industries#metal">Metal fabrication</a></li><li><a href="/industries#plastics">Plastics & packaging</a></li><li><a href="/industries#electronics">Electrical & electronics</a></li><li><a href="/roles">By role</a></li><li><a href="/challenges">By challenge</a></li></ul></div>
+    <div><h4>Resources</h4><ul><li><a href="/implementation-blueprints">Implementation blueprints</a></li><li><a href="/roi-calculator">ROI calculator</a></li><li><a href="/readiness-assessment">ERP readiness check</a></li><li><a href="/pricing">Pricing & engagement</a></li><li><a href="/security">Security & trust</a></li><li><a href="/faqs">FAQs</a></li><li><a href="/brochure">Product brochure</a></li></ul></div>
+  </div>
+  <div class="df-bottom">
+    <span>© 2026 SoluLab. All rights reserved. DATUM is a SoluLab product built on the open-source ERPNext framework.</span>
+    <span><a href="https://www.solulab.com/" target="_blank" rel="noopener">solulab.com</a> · <a href="https://www.solulab.com/about-us/" target="_blank" rel="noopener">About SoluLab</a> · <a href="https://www.solulab.com/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a> · <a href="mailto:sales@solulab.com">sales@solulab.com</a> · <a href="tel:+14244049371">+1 424 404 9371</a></span>
+  </div>
+</div></footer>
+<div class="dm-cta"><a href="/book-a-demo?from=product" data-track="cta_mobile_bar">Book a Demo</a></div>
+<!-- /SITE:FOOTER -->
+<script>
+const ROLE={ceo:'CEO',cfo:'CFO',coo:'COO',plant:'Plant head',supply:'Supply chain',quality:'Quality',cio:'CIO / IT'};
+const SHOTS={
+ orders:['orders-at-risk','Orders at risk','DATUM orders at risk screen comparing promised and predicted ship dates with a readiness check'],
+ cash:['cash-working-capital','Cash and working capital','DATUM cash and working capital screen with slow-moving stock and reorder-point suggestions'],
+ margin:['margin-forecast','Finance · Margin forecast','DATUM margin forecast screen showing planned versus forecast profit and what drove the gap'],
+ ai:['ai-insights','AI insights','DATUM AI insights screen with the daily briefing and actions approved and still open']
+};
+const MODS=[
+ {id:'sales',nav:'Sales & orders',name:'Sales, quoting & order management',
+  does:'Quote from current costs and promise delivery dates you can keep. Order changes are tracked from quote to dispatch.',
+  feat:['Costed quotes from BOMs and routings','Customer price lists and contracts','Available-to-promise delivery dates','Blanket orders and schedules','Customer EDI and portal'],
+  reports:['Order book','Quote win rate','On-time delivery by customer','Backlog by line'],
+  ai:'Flags quotes priced below current cost and suggests a realistic delivery date from live capacity.',
+  roles:['ceo','cfo','coo'],shot:'orders'},
+ {id:'planning',nav:'Planning & MRP',name:'Production planning & MRP',
+  does:'Turn demand into material and machine plans that update when reality changes, so buyers and supervisors share one plan.',
+  feat:['Material requirements planning (MRP)','Finite capacity scheduling by machine','Drag-and-drop schedule board','What-if scenarios for rush orders','Multi-level BOMs and sub-assemblies'],
+  reports:['Capacity load by work centre','Material shortage list','Schedule adherence','Planned vs actual'],
+  ai:'Forecasts demand from history and seasonality, and warns when the plan will overload a line.',
+  roles:['coo','plant','supply'],shot:'orders'},
+ {id:'production',nav:'Production',name:'Production & shop floor',
+  does:'Run work orders on the shop floor and see output, scrap and stoppages as they happen, not a day later from paper.',
+  feat:['Work orders and routings','Tablet job cards and barcode scanning','Live output, scrap and downtime','Subcontracting and outside operations','Machine data via edge connectors'],
+  reports:['OEE by line and shift','Scrap and rework','Downtime reasons','Work-in-progress'],
+  ai:'Detects unusual scrap or slowdowns on a line and links them to likely causes such as a tooling change.',
+  roles:['plant','coo','quality'],shot:'orders'},
+ {id:'inventory',nav:'Inventory',name:'Inventory & warehouse',
+  does:'Keep the right stock in the right place, with records that match the shelf and less cash tied up.',
+  feat:['Multi-plant and multi-warehouse stock','Batches, serials and expiry dates','Barcode receiving, picking and transfers','Cycle counting','Reorder levels and safety stock'],
+  reports:['Stock ageing','Inventory days by category','Slow and dead stock','Stock accuracy'],
+  ai:'Recommends reorder points from real demand and flags slow-moving stock you could reduce.',
+  roles:['supply','cfo','plant'],shot:'cash'},
+ {id:'purchasing',nav:'Purchasing',name:'Purchasing & supplier management',
+  does:'Buy what the plan needs, and get early warning of the supplier delays that would stop a line.',
+  feat:['Purchase requests, RFQs and POs','Approval workflows by value','Supplier scorecards','Landed cost and import duties','Three-way matching'],
+  reports:['Open POs and late deliveries','Supplier on-time rate','Price variance','Spend by category'],
+  ai:'Predicts which supplier deliveries are likely to be late and which orders they will affect.',
+  roles:['supply','cfo']},
+ {id:'quality',nav:'Quality',name:'Quality & traceability',
+  does:'Catch defects early with digital inspections, and trace any lot to its materials, machines and customers.',
+  feat:['Incoming, in-process and final inspection','Non-conformance and CAPA','Lot and serial genealogy','Certificates of analysis','Calibration records'],
+  reports:['First-pass yield','Defects by cause','Supplier quality','CAPA status'],
+  ai:'Spots quality drift across lots and suppliers before it becomes a customer complaint.',
+  roles:['quality','plant']},
+ {id:'maintenance',nav:'Maintenance',name:'Maintenance & asset management',
+  does:'Plan maintenance around production and fix machines before breakdowns ripple through the schedule.',
+  feat:['Preventive maintenance schedules','Breakdown and work requests','Spare parts linked to inventory','Meter- and condition-based triggers','Mobile technician screens'],
+  reports:['MTBF and MTTR','Planned vs breakdown work','Maintenance cost by asset','Downtime by machine'],
+  ai:'Uses machine and breakdown history to warn which assets are likely to fail soon.',
+  roles:['plant','coo']},
+ {id:'costing',nav:'Costing & finance',name:'Costing & finance',
+  does:'Know the real cost and margin of every order while it is running, not weeks after month-end.',
+  feat:['Standard and actual job costing','Material, labour and overhead variance','General ledger, AP and AR','Multi-company and multi-currency','Tax and e-invoicing support'],
+  reports:['Margin by product and customer','Cost variance','Cash flow and receivables','Profit and loss by plant'],
+  ai:'Explains what drove a margin change and alerts finance as soon as a job drifts over cost.',
+  roles:['cfo','ceo'],shot:'margin'},
+ {id:'ai',nav:'AI & reporting',name:'AI, dashboards & executive reporting',
+  does:'A command center and role dashboards for every plant, with daily AI briefings and plain-English questions answered with sources.',
+  feat:['Command center for every plant','Role-based dashboards','Risk alerts for margin, delay, shortage and downtime','Daily AI briefings','Ask DATUM: questions in plain English'],
+  reports:['Executive KPI pack','Plant comparison','Alert history','Custom report builder'],
+  ai:'Every answer shows its source data, respects user permissions, and changes nothing without approval.',
+  roles:['ceo','cfo','coo','cio'],shot:'ai'}
+];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SPARK='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg>';
+const DOC='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>';
+
+function side(m){
+  if(m.shot){const s=SHOTS[m.shot];return `<div><div class="shot"><div class="shot-bar"><i></i><i></i><i></i><span>DATUM · ${esc(s[1])}</span></div>
+    <img src="/assets/img/product/${s[0]}.webp" alt="${esc(s[2])}" width="1600" height="900" loading="lazy"></div></div>`}
+  return `<div class="rep-card"><h4>Reports included</h4><ul>${m.reports.map(r=>`<li>${DOC}${esc(r)}</li>`).join('')}</ul></div>`;
+}
+$('tabs').innerHTML=MODS.map((m,i)=>`<button type="button" class="tab" role="tab" id="t-${m.id}" aria-controls="${m.id}" aria-selected="false" tabindex="-1">${esc(m.nav)}</button>`).join('');
+$('panels').innerHTML=MODS.map((m,i)=>`<div class="tp" role="tabpanel" id="${m.id}" aria-labelledby="t-${m.id}" tabindex="0" hidden>
+  <div>
+    <span class="eyebrow">Module ${String(i+1).padStart(2,'0')} of ${MODS.length}</span>
+    <h3>${esc(m.name)}</h3>
+    <p class="does">${esc(m.does)}</p>
+    <div class="sub">Key capabilities</div>
+    <ul class="feat">${m.feat.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+    <div class="ai-line">${SPARK}<p><b>AI insight:</b> ${esc(m.ai)}</p></div>
+    <div class="sub">Used by</div>
+    <div class="used">${m.roles.map(r=>`<a href="/roles#${r}">${esc(ROLE[r])}</a>`).join('')}</div>
+  </div>
+  ${side(m)}
+</div>`).join('');
+
+const tabs=[...document.querySelectorAll('#tabs .tab')];
+const viewed=[];
+function select(id,opts){
+  opts=opts||{};
+  const m=MODS.find(x=>x.id===id);if(!m)return false;
+  tabs.forEach(t=>{const on=t.id==='t-'+id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});
+  MODS.forEach(x=>{$(x.id).hidden=x.id!==id});
+  if(opts.focus)$('t-'+id).focus();
+  if(opts.track&&!viewed.includes(m.nav)){viewed.push(m.nav);updBook()}
+  return true;
+}
+function updBook(){
+  const ctx=('Modules of interest: '+viewed.join(', ')).slice(0,300);
+  const href='/book-a-demo?from=product&ctx='+encodeURIComponent(ctx);
+  document.querySelectorAll('a[href^="/book-a-demo?from=product"]').forEach(a=>a.href=href);
+}
+tabs.forEach((t,i)=>{
+  t.addEventListener('click',()=>{const id=t.id.slice(2);select(id,{track:true});history.replaceState(null,'','#'+id)});
+  t.addEventListener('keydown',e=>{
+    let j=null;
+    if(e.key==='ArrowRight'||e.key==='ArrowDown')j=(i+1)%tabs.length;
+    else if(e.key==='ArrowLeft'||e.key==='ArrowUp')j=(i-1+tabs.length)%tabs.length;
+    else if(e.key==='Home')j=0;else if(e.key==='End')j=tabs.length-1;
+    if(j===null)return;
+    e.preventDefault();const id=tabs[j].id.slice(2);select(id,{focus:true,track:true});history.replaceState(null,'','#'+id);
+  });
+});
+
+// Deep links: /product#inventory selects that module tab and scrolls to the modules section
+function goHash(){
+  const id=location.hash.slice(1);
+  if(!select(id,{track:true}))return;
+  const y=$('modules').getBoundingClientRect().top+scrollY-80;
+  window.scrollTo({top:y,behavior:'instant'});
+}
+select(MODS[0].id);
+goHash();
+addEventListener('load',goHash);
+addEventListener('hashchange',goHash);
+document.querySelectorAll('.wf a').forEach(a=>a.addEventListener('click',()=>{if(location.hash===a.getAttribute('href'))goHash()}));
+</script>
+</body>
+</html>

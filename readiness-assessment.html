@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manufacturing ERP Readiness Assessment | DATUM by SoluLab</title>
+<meta name="description" content="Free ERP readiness check for manufacturers: 8 questions, an instant score across six dimensions and three next steps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#14233C; --navy-2:#1E3254; --navy-3:#2A4270;
+  --red:#C52242; --red-d:#A31B37; --red-soft:#FBE9ED;
+  --bg:#F6F7FA; --white:#FFFFFF; --line:#E2E6EE; --line-2:#EEF1F6;
+  --ink:#14233C; --muted:#5B6678; --muted-2:#8A93A3;
+  --warn:#B7791F; --warn-soft:#FDF3E1;
+  --radius:14px; --shadow:0 10px 30px rgba(20,35,60,.08); --shadow-lg:0 24px 60px rgba(20,35,60,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);background:var(--white);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;margin:10px 0 14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;min-height:46px;padding:12px 22px;font-weight:700;cursor:pointer;transition:.18s;white-space:nowrap}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 8px 20px rgba(197,34,66,.25)}
+.btn-red:hover{background:var(--red-d)}
+.btn-red:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn-ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--navy)}
+.tlink{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;background:none;border:0;color:var(--red);font-weight:600;font-size:15px;cursor:pointer}
+.tlink:hover{text-decoration:underline}
+.tlink .ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+section{padding:88px 0}
+.center{text-align:center}
+:focus-visible{outline:3px solid #FF8FA5;outline-offset:2px}
+
+.hero{background:var(--navy);color:#fff;padding:56px 0 120px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 400px at 85% 10%,rgba(197,34,66,.28),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(42,66,112,.9),transparent 70%)}
+.hero .wrap{position:relative;max-width:928px}
+.hero .eyebrow{color:#FF8FA5}
+.hero h1{font-size:clamp(32px,4.4vw,50px);font-weight:800;margin:14px 0 12px}
+.hero h1 em{font-style:normal;color:#FF8FA5}
+.hero p{font-size:19px;color:#C9D2E3;max-width:640px}
+
+/* Quiz */
+.quiz-sec{margin-top:-84px;position:relative;z-index:2;padding-bottom:72px}
+.quiz-sec>.wrap{max-width:928px}
+.quiz{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-lg);overflow:hidden}
+.q-top{padding:18px 28px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.q-top .cnt{font-size:14px;font-weight:700;color:var(--navy)}
+.q-top .sec{font-size:12.5px;font-weight:700;color:var(--red);letter-spacing:.06em;text-transform:uppercase}
+.prog{height:8px;background:var(--line-2);margin:0 28px;border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--red);border-radius:4px;transition:width .3s ease}
+.q-body{padding:26px 28px 24px}
+.q-body h3{font-size:clamp(20px,2.4vw,25px);margin-bottom:6px;outline:none}
+.q-body .help{color:var(--muted);font-size:14.5px;margin-bottom:18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;border:1.5px solid var(--line);border-radius:12px;min-height:56px;padding:12px 16px;background:#fff;cursor:pointer;transition:.15s;width:100%;font-size:15.5px;font-weight:600}
+.opt:hover{border-color:var(--navy)}
+.opt .rad{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--muted-2);position:relative}
+.opt .k{margin-left:auto;flex:none;font-size:12px;font-weight:700;color:var(--muted-2);border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+.opt[aria-pressed="true"]{border-color:var(--red);background:var(--red-soft)}
+.opt[aria-pressed="true"] .rad{border-color:var(--red)}
+.opt[aria-pressed="true"] .rad::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--red)}
+.q-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 28px;border-top:1px solid var(--line-2);background:var(--bg)}
+.q-nav .note{font-size:13px;color:var(--muted);text-align:center}
+.q-alt{text-align:center;margin-top:10px;font-size:14px;color:var(--muted)}
+
+/* Results */
+.results{display:none}
+.results.show{display:block}
+.r-hero{background:var(--navy);color:#fff;border-radius:20px;padding:30px;display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.r-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(500px 260px at 100% 0%,rgba(197,34,66,.3),transparent 60%)}
+.r-hero>*{position:relative}
+.gauge{width:170px;height:170px;display:block}
+.r-hero .lvl{display:inline-block;background:var(--red);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:4px 10px}
+.r-hero h2{color:#fff;font-size:clamp(22px,2.8vw,30px);margin:10px 0 8px}
+.r-hero p{color:#C9D2E3;font-size:15.5px;max-width:560px}
+.r-acts{display:flex;gap:4px 22px;flex-wrap:wrap;margin-top:8px}
+.r-acts .tlink{color:#FF8FA5}
+.r-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+.panel h3{font-size:18px;margin-bottom:4px}
+.panel .sub{font-size:13.5px;color:var(--muted);margin-bottom:14px}
+.dim-row{display:grid;grid-template-columns:160px 1fr 40px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line-2);font-size:14px}
+.dim-row:last-child{border-bottom:0}
+.dim-row b{font-weight:600}
+.dbar{height:12px;background:var(--line-2);border-radius:6px;overflow:hidden}
+.dbar i{display:block;height:100%;border-radius:6px;background:var(--navy)}
+.dbar i.low{background:var(--red)}
+.dbar i.mid{background:var(--warn)}
+.dim-row .v{text-align:right;font-weight:800}
+.recs{display:grid;gap:12px;counter-reset:r}
+.rec{border:1px solid var(--line);border-left:4px solid var(--red);border-radius:12px;padding:14px 16px}
+.rec.mid{border-left-color:var(--warn)}
+.rec.ok{border-left-color:var(--navy)}
+.rec .h{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15px}
+.rec .h::before{counter-increment:r;content:counter(r) ".";color:var(--red);margin-right:-4px}
+.rec .h b{flex:1}
+.rec .h span{font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap}
+.rec p{font-size:14px;color:var(--muted);margin-top:4px}
+.path-tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--red);background:var(--red-soft);border-radius:6px;padding:4px 10px}
+.path-in h4{font-size:19px;margin:10px 0 6px}
+.path-in>p{color:var(--muted);font-size:15px;max-width:820px}
+.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.ph{background:var(--bg);border-radius:14px;padding:16px}
+.ph .w{font-size:12px;font-weight:800;color:var(--red);letter-spacing:.06em}
+.ph b{display:block;font-size:15px;margin:4px 0 6px}
+.ph ul{margin-left:16px;font-size:13.5px;color:var(--muted);display:grid;gap:4px}
+.disclaim{font-size:13px;color:var(--muted);margin-top:16px}
+.print-only{display:none}
+
+/* What we assess */
+.assess{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.as{background:var(--bg);border-radius:var(--radius);padding:18px}
+.as .n{font-size:12px;font-weight:800;color:var(--red);letter-spacing:.1em}
+.as h4{font-size:16px;margin:4px 0 6px}
+.as p{font-size:14px;color:var(--muted)}
+
+.faq{max-width:860px;margin:30px auto 0}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{font-weight:700;font-size:16.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:28px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;color:var(--red);line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq details p{color:var(--muted);margin-top:10px;font-size:15px}
+.fade{animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fade{animation:none}.prog i{transition:none}}
+
+@media (max-width:860px){
+  section{padding:64px 0}
+  .r-grid,.phases,.assess{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .wrap{padding:0 16px}
+  .r-hero{grid-template-columns:1fr;text-align:center;padding:24px 18px}
+  .r-hero p{margin:0 auto}
+  .r-acts{justify-content:center}
+  .gauge{margin:0 auto}
+  .q-body,.q-top,.q-nav{padding-left:18px;padding-right:18px}
+  .prog{margin:0 18px}
+  .q-nav .note{display:none}
+  .opt .k{display:none}
+  .dim-row{grid-template-columns:120px 1fr 36px}
+  .panel{padding:18px}
+}
+@media print{
+  .dh,.dh-crumbs,.df,.dm-cta,.hero,.cta-band,#faq,#what,#quizCard,.q-alt,.r-acts{display:none!important}
+  .quiz-sec{margin-top:0;padding:0}
+  .print-only{display:block;font-size:12px;color:var(--muted);margin-bottom:12px}
+  .r-hero{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:none}
+  .dbar i,.rec{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .r-grid{grid-template-columns:1fr 1fr}
+  .results details.more{display:block}
+  .results details.more>summary::after{content:""}
+}
+</style>
+<!-- SITE:HEAD -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DATUM by SoluLab">
+<meta property="og:title" content="Manufacturing ERP Readiness Assessment | DATUM by SoluLab">
+<meta property="og:description" content="Free ERP readiness check for manufacturers: 8 questions, an instant score across six dimensions and three next steps.">
+<meta property="og:url" content="https://erpmanifacturing.vercel.app/readiness-assessment">
+<meta property="og:image" content="https://erpmanifacturing.vercel.app/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://erpmanifacturing.vercel.app/readiness-assessment">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/config.js"></script>
+<script src="/assets/site.js" defer></script>
+<!-- /SITE:HEAD -->
+</head>
+<body>
+<!-- SITE:HEADER -->
+<header class="dh" id="dh"><div class="dh-wrap"><a class="dh-logo" href="/" aria-label="DATUM manufacturing ERP home"><span class="dh-mark">D</span><span>DATUM<small>by SoluLab</small></span></a><nav class="dh-nav" id="dhNav" aria-label="Main"><div class="dh-item"><button class="dh-top" type="button" aria-expanded="false">Product</button><div class="dh-panel"><a href="/product"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><div><b>Platform overview</b><span>Every module from order to cash, with AI built in</span></div></a><a href="/use-cases"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg><div><b>Use cases</b><span>20 everyday plant and finance workflows</span></div></a><a href="/interactive-demo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><div><b>Interactive demo</b><span>Explore a working DATUM workspace</span></div></a><a href="/integrations"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v5"/></svg><div><b>Integrations</b><span>Works with your ERP, accounting and machines</span></div></a></div></div><div class="dh-item"><button class="dh-top" type="button" aria-expanded="false">Industries</button><div class="dh-panel wide"><div class="dh-sub">Manufacturing segments</div><a href="/industries#auto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3 17v-4l2-5h14l2 5v4"/><path d="M3 13h18"/></svg><div><b>Automotive components</b></div></a><a href="/industries#machinery"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><div><b>Industrial machinery</b></div></a><a href="/industries#metal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><div><b>Metal fabrication</b></div></a><a href="/industries#plastics"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg><div><b>Plastics & packaging</b></div></a><a href="/industries#electronics"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><div><b>Electrical & electronics</b></div></a><a href="/industries#food"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19 13 11"/></svg><div><b>Food & beverage</b></div></a><a href="/industries#chem"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7 15h10"/></svg><div><b>Chemicals & pharma</b></div></a><div class="dh-sub">Also browse by</div><a href="/roles"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><div><b>By role</b><span>What DATUM gives each leader</span></div></a><a href="/challenges"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><div><b>By business challenge</b><span>Margin, delays, shortages, downtime</span></div></a></div></div><div class="dh-item cur"><button class="dh-top" type="button" aria-expanded="false">Resources</button><div class="dh-panel"><a href="/implementation-blueprints"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><div><b>Implementation blueprints</b><span>How DATUM is rolled out, step by step</span></div></a><a href="/roi-calculator"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6.5h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18.5h8"/></svg><div><b>ROI calculator</b><span>Estimate savings and payback</span></div></a><a href="/readiness-assessment" class="cur" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><div><b>ERP readiness check</b><span>8 questions, instant score</span></div></a><a href="/pricing"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg><div><b>Pricing & engagement</b><span>How projects are scoped and priced</span></div></a><a href="/security"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><div><b>Security & trust</b><span>Data protection, access and AI controls</span></div></a><a href="/faqs"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .5c0 2-2.5 2-2.5 4M12 17h.01"/></svg><div><b>FAQs</b><span>Answers to common questions</span></div></a><a href="/brochure"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><div><b>Product brochure</b><span>A short overview to share with your team</span></div></a></div></div></nav><a class="dh-cta" href="/book-a-demo?from=readiness" data-track="cta_header">Book a Demo</a><button class="dh-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="dhNav"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></header>
+<nav class="dh-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/implementation-blueprints">Resources</a></li><li aria-current="page">ERP readiness check</li></ol></nav>
+<!-- /SITE:HEADER -->
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">DATUM by SoluLab · ERP readiness check</span>
+    <h1>How ready is your plant <em>for a new ERP?</em></h1>
+    <p>Answer 8 quick questions to get your readiness score, your weakest areas and three next steps.</p>
+  </div>
+</section>
+
+<div class="quiz-sec" id="assessment">
+  <div class="wrap">
+    <div class="quiz" id="quizCard">
+      <div class="q-top"><span class="cnt" id="qCnt" aria-live="polite"></span><span class="sec" id="qSec"></span></div>
+      <div class="prog" role="progressbar" aria-label="Assessment progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progBar"><i id="prog" style="width:0"></i></div>
+      <div class="q-body" id="qBody"></div>
+      <div class="q-nav">
+        <button type="button" class="btn btn-ghost" id="backBtn">← Back</button>
+        <span class="note" id="navNote"></span>
+        <button type="button" class="btn btn-red" id="nextBtn">Next →</button>
+      </div>
+    </div>
+    <p class="q-alt" id="qAlt"><button type="button" class="tlink" id="modeBtn">Prefer more detail? Take the detailed assessment (18 questions)</button></p>
+
+    <div class="results" id="results" aria-live="polite"></div>
+
+    <details class="more" id="what">
+      <summary>Six things that decide whether an ERP project succeeds</summary>
+      <div class="more-in">
+        <p style="color:var(--muted);margin-bottom:16px">Software is rarely why ERP projects stall. These six areas are, and each can be strengthened before or during implementation.</p>
+        <div class="assess">
+          <div class="as"><div class="n">01</div><h4>Strategy &amp; sponsorship</h4><p>Clear goals and an executive owner keep scope focused and teams aligned.</p></div>
+          <div class="as"><div class="n">02</div><h4>Process maturity</h4><p>Consistent, documented processes are easier to configure. Variation adds time and cost.</p></div>
+          <div class="as"><div class="n">03</div><h4>Data quality</h4><p>Accurate BOMs, routings, item masters and stock are the base for planning, costing and AI.</p></div>
+          <div class="as"><div class="n">04</div><h4>Systems &amp; integration</h4><p>What you run, what stays and what connects shapes the architecture and migration.</p></div>
+          <div class="as"><div class="n">05</div><h4>People &amp; change</h4><p>Process owners with time allocated, plus a training plan, drive adoption after go-live.</p></div>
+          <div class="as"><div class="n">06</div><h4>Budget &amp; timeline</h4><p>Realistic funding and phasing avoid rushed go-lives and cut corners.</p></div>
+        </div>
+      </div>
+    </details>
+  </div>
+</div>
+
+<section class="cta-band" id="book"><div class="cb-in">
+  <div><span class="cb-eyebrow">Readiness review</span><h2>Review your results with a manufacturing ERP specialist.</h2>
+  <p>A 30-minute session with a manufacturing specialist, focused on your industry, plants and challenges.</p></div>
+  <div class="cb-act"><a class="cb-btn" id="bookBtn" href="/book-a-demo?from=readiness" data-track="cta_band">Book a Demo <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <ul><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>No obligation</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>30 minutes</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>Manufacturing specialist</li></ul></div>
+</div></section>
+
+<section id="faq" style="background:var(--bg)">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">Questions</span><h2>About the assessment</h2></div>
+    <div class="faq">
+      <details><summary>How is the score calculated?</summary><p>Each answer scores 0 to 3. A dimension's score is the share of available points in it, and the overall score is the average of the six dimensions. The detailed version asks three questions per dimension.</p></details>
+      <details><summary>A low score. Does that mean we shouldn't start?</summary><p>No. It means the first phase should include the foundations: process mapping, data clean-up and a quick visibility win. Many projects start from a low score with the right plan.</p></details>
+      <details><summary>Are my answers stored or sent anywhere?</summary><p>No. The assessment runs in your browser and asks for no personal details. If you book a demo from this page, your score and weakest areas are added to the request so the specialist can prepare.</p></details>
+      <details><summary>Is this a formal assessment?</summary><p>It is a self-assessment that points you in the right direction. A formal readiness review happens during discovery, using your actual processes and data.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- SITE:FOOTER -->
+<footer class="df"><div class="df-in">
+  <div class="df-grid">
+    <div class="df-brand">
+      <a class="dh-logo" href="/"><span class="dh-mark">D</span><span>DATUM<small>by SoluLab</small></span></a>
+      <p>AI-powered manufacturing ERP, built and delivered by SoluLab. Rated 4.9/5 on Clutch from 55 client reviews.</p>
+      <div class="df-soc">
+        <a href="https://www.linkedin.com/company/solulab" target="_blank" rel="noopener" aria-label="SoluLab on LinkedIn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7h.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a>
+        <a href="https://clutch.co/profile/solulab" target="_blank" rel="noopener" aria-label="SoluLab reviews on Clutch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></a>
+        <a href="mailto:sales@solulab.com" aria-label="Email SoluLab sales"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+      </div>
+    </div>
+    <div><h4>Product</h4><ul><li><a href="/product">Platform overview</a></li><li><a href="/use-cases">Use cases</a></li><li><a href="/interactive-demo">Interactive demo</a></li><li><a href="/integrations">Integrations</a></li><li><a href="/book-a-demo?from=readiness">Book a demo</a></li></ul></div>
+    <div><h4>Industries</h4><ul><li><a href="/industries#auto">Automotive components</a></li><li><a href="/industries#machinery">Industrial machinery</a></li><li><a href="/industries#metal">Metal fabrication</a></li><li><a href="/industries#plastics">Plastics & packaging</a></li><li><a href="/industries#electronics">Electrical & electronics</a></li><li><a href="/roles">By role</a></li><li><a href="/challenges">By challenge</a></li></ul></div>
+    <div><h4>Resources</h4><ul><li><a href="/implementation-blueprints">Implementation blueprints</a></li><li><a href="/roi-calculator">ROI calculator</a></li><li><a href="/readiness-assessment">ERP readiness check</a></li><li><a href="/pricing">Pricing & engagement</a></li><li><a href="/security">Security & trust</a></li><li><a href="/faqs">FAQs</a></li><li><a href="/brochure">Product brochure</a></li></ul></div>
+  </div>
+  <div class="df-bottom">
+    <span>© 2026 SoluLab. All rights reserved. DATUM is a SoluLab product built on the open-source ERPNext framework.</span>
+    <span><a href="https://www.solulab.com/" target="_blank" rel="noopener">solulab.com</a> · <a href="https://www.solulab.com/about-us/" target="_blank" rel="noopener">About SoluLab</a> · <a href="https://www.solulab.com/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a> · <a href="mailto:sales@solulab.com">sales@solulab.com</a> · <a href="tel:+14244049371">+1 424 404 9371</a></span>
+  </div>
+</div></footer>
+<div class="dm-cta"><a href="/book-a-demo?from=readiness" data-track="cta_mobile_bar">Book a Demo</a></div>
+<!-- /SITE:FOOTER -->
+<script>
+const DIMS=[
+ {k:'strategy',name:'Strategy & sponsorship',short:'Strategy',
+  fix:'Name an executive sponsor and agree 3–5 measurable goals before selecting modules. A one-page business case keeps scope focused.',
+  qs:[['Do you have clear, measurable goals for a new ERP?','',['Not yet: we know something must change','A general sense (e.g. "better visibility")','Some goals, partly quantified','Yes: 3–5 KPIs with targets agreed by leadership']],
+      ['Who sponsors the project at leadership level?','',['No one yet','IT is leading it','A department head (finance or operations)','The CEO or MD, with a named project owner']],
+      ['How urgent is the need?','',['Nice to have, no timeline','Within the next 1–2 years','Within 12 months','Pressing: a growth, customer or compliance deadline']]]},
+ {k:'process',name:'Process maturity',short:'Process',
+  fix:'Map the order-to-cash and plan-to-produce flows for your main product line. Agree one standard way of working before configuring it.',
+  qs:[['How documented are your core processes (order to dispatch)?','',['Mostly in people\'s heads','Some SOPs, often outdated','Key processes documented','Documented, current and followed']],
+      ['How consistent are processes across plants, lines or shifts?','',['Each team works its own way','Some common practices','Mostly standard with known exceptions','Standardised and audited']],
+      ['How do you plan production today?','',['Day to day, by experience','Spreadsheets updated weekly','A system, but heavily corrected by hand','A system the team trusts']]]},
+ {k:'data',name:'Data quality',short:'Data',
+  fix:'Clean up item masters, BOMs and routings for your top products first, and run cycle counts to bring stock accuracy above 95%.',
+  qs:[['How accurate are your bills of materials (BOMs)?','Including quantities, revisions and alternates.',['No formal BOMs','BOMs exist but are often wrong','Mostly accurate for main products','Accurate and revision-controlled']],
+      ['How accurate is your stock data versus physical stock?','',['We don\'t really know','Large differences at stock-takes','Within a few percent','Above 95%, with regular cycle counts']],
+      ['How well do you know real product costs?','',['We don\'t track product cost','Rough estimates','Standard costs, updated occasionally','Actual costs by order or batch']]]},
+ {k:'systems',name:'Systems & integration',short:'Systems',
+  fix:'List every system and spreadsheet in use, decide what stays, and identify the 3–5 integrations that matter most (accounting, machines, customer EDI).',
+  qs:[['What do you run on today?','',['Mostly paper and spreadsheets','Accounting software plus spreadsheets','An older or partial ERP','A modern ERP we want to keep and extend']],
+      ['How many separate systems and spreadsheets hold key data?','Planning, inventory, quality, costing, sales…',['Too many to count','Several, with manual re-keying','A few, partly connected','Few, mostly integrated']],
+      ['Do you have IT support for a new system?','Internal team or a trusted partner.',['None','One person, part-time','A small IT team','IT team with ERP experience']]]},
+ {k:'people',name:'People & change',short:'People',
+  fix:'Assign a process owner for each area with protected time (20–30%), and plan training and super-users before go-live.',
+  qs:[['Can key people give time to the project?','Process owners from production, stores, finance, quality.',['No: everyone is fully stretched','Occasionally','Yes, part-time','Yes, with time formally allocated']],
+      ['How has the team handled new systems before?','',['Strong resistance','Slow, with workarounds','Accepted with support','Adopted well']],
+      ['How comfortable are shop-floor staff with tablets or screens?','',['Not at all','A few people','Most supervisors','Most operators and supervisors']]]},
+ {k:'budget',name:'Budget & timeline',short:'Budget',
+  fix:'Fund a first phase rather than everything at once. Set a timeline that avoids peak season, with milestones tied to measurable results.',
+  qs:[['Is budget available for this project?','',['Not yet discussed','Being explored','Approved in principle','Allocated for this year']],
+      ['What timeline do you expect for the first go-live?','',['As soon as possible, no plan','Under 2 months','3–6 months, phased','6–12 months, phased with milestones']],
+      ['How will you measure success after go-live?','',['We haven\'t thought about it','Users are happy','A few operational metrics','Agreed KPIs tracked against a baseline']]]}
+];
+// scores per option: 0..3; timeline question: under 2 months is less realistic than 3–6
+const SCORE_OVERRIDE={'budget-1':[0,1,3,3]};
+
+const LEVELS=[
+ {min:0,name:'Foundational',head:'Build the foundations first, then implement in focused steps',desc:'Several basics need attention before a broad ERP rollout. That is common, and fixable: a short foundations phase plus a quick visibility win reduces risk and builds momentum.'},
+ {min:40,name:'Developing',head:'Ready for a phased implementation, with a few gaps to close',desc:'You have enough in place to start. A phased approach that targets your biggest business problem first, while closing the gaps below, gives the best balance of speed and risk.'},
+ {min:65,name:'Ready',head:'Well prepared: start with a focused first phase',desc:'Your organisation has the sponsorship, processes and capacity for a successful implementation. A focused first phase can deliver measurable results within a few months.'},
+ {min:85,name:'Advanced',head:'Highly ready: move quickly and add AI early',desc:'Strong foundations across the board. You can run a broader first phase and switch on AI forecasting and alerts early, once history is loaded.'}
+];
+function level(o){return LEVELS.filter(l=>o>=l.min).pop()}
+function path(r){
+  const sys=ans['systems-0'];
+  const keepErp=sys===3;
+  if(r.overall<40)return {tag:'Recommended path',name:'Foundations + quick visibility win',desc:'Start by standardising your core processes and cleaning up master data, while a live dashboard gives leadership early visibility. Core ERP modules follow once the foundations are in place.',
+    phases:[['Weeks 1–6','Foundations',['Process mapping for main product line','Item, BOM and stock data clean-up','Goals, KPIs and baseline agreed']],['Weeks 6–12','Quick win',['Management dashboard on existing data','Inventory and stock accuracy','Process owners trained']],['Months 4–9','Core ERP',['Production, inventory, purchasing','Costing and quality','Phase-by-phase go-live']]]};
+  if(keepErp)return {tag:'Recommended path',name:'AI intelligence layer over your current ERP',desc:'You already run a modern ERP. DATUM can add a command center, AI alerts and the assistant on top of it, and extend or replace weaker modules over time.',
+    phases:[['Weeks 1–4','Discover & map',['KPI definitions and data sources','Access and security model','Integration plan']],['Weeks 4–10','Connect & visualise',['Connectors to ERP and machines','Executive and plant dashboards','Data quality checks']],['Weeks 10–16','Intelligence',['Proactive risk alerts','Conversational assistant','Gap modules where needed']]]};
+  if(r.overall<85)return {tag:'Recommended path',name:'Phased core ERP, problem-first',desc:'Implement DATUM in phases, starting with the modules that address your biggest business problem, while closing the readiness gaps identified below.',
+    phases:[['Weeks 1–3','Discover & baseline',['Process and data review','First-phase scope and KPIs','Gap-closing plan']],['Weeks 3–12','Core first phase',['Production, inventory, purchasing','Accounting and costing','Training and go-live']],['Months 4–8','Extend & add AI',['Quality, maintenance, planning','Integrations','Forecasting and alerts']]]};
+  return {tag:'Recommended path',name:'Accelerated multi-module rollout',desc:'You are ready for a broader first phase covering the core manufacturing flow, with AI forecasting and alerts switched on as soon as there is enough history.',
+    phases:[['Weeks 1–2','Discover & design',['Solution design','Data migration plan','KPI targets']],['Weeks 2–10','Core ERP',['Full plan-to-produce and order-to-cash','Quality and maintenance','Key integrations']],['Weeks 10–14','AI & optimise',['Forecasting and risk alerts','AI assistant','Continuous improvement cadence']]]};
+}
+
+function gauge(v){
+  const r=60,c=2*Math.PI*r,off=c*(1-v/100);
+  return `<svg class="gauge" viewBox="0 0 150 150" role="img" aria-label="Readiness score ${v} out of 100"><circle cx="75" cy="75" r="${r}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="14"/><circle cx="75" cy="75" r="${r}" fill="none" stroke="#FF8FA5" stroke-width="14" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 75 75)"/><text x="75" y="80" text-anchor="middle" font-size="38" font-weight="800" fill="#fff" font-family="Inter,sans-serif">${v}</text><text x="75" y="102" text-anchor="middle" font-size="12" fill="#C9D2E3" font-family="Inter,sans-serif">out of 100</text></svg>`;
+}
+
+// The 8-question check uses the most diagnostic question(s) from each dimension; the detailed mode asks all 18.
+const CORE=['strategy-0','strategy-1','process-0','data-0','data-1','systems-0','people-0','budget-0'];
+let detailed=false, STEPS=[], step=0, R=null;
+const ans={};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function buildSteps(){
+  STEPS=[];
+  DIMS.forEach((d,di)=>d.qs.forEach((q,qi)=>{const id=`${d.k}-${qi}`;if(detailed||CORE.includes(id))STEPS.push({di,qi,id})}));
+}
+
+function render(focusHeading){
+  const s=STEPS[step],total=STEPS.length,answered=STEPS.filter(x=>ans[x.id]!==undefined).length;
+  const pct=Math.round(answered/total*100);
+  $('prog').style.width=pct+'%';$('progBar').setAttribute('aria-valuenow',pct);
+  $('qCnt').textContent=`Question ${step+1} of ${total}`;
+  const d=DIMS[s.di],q=d.qs[s.qi];
+  $('qSec').textContent=d.name;
+  $('qBody').innerHTML=`<div class="fade"><h3 id="qH" tabindex="-1">${esc(q[0])}</h3><p class="help">${esc(q[1]||'Pick the answer closest to today, not where you plan to be.')}</p>
+    <div class="opts" role="group" aria-labelledby="qH">${q[2].map((o,i)=>`<button type="button" class="opt" aria-pressed="${ans[s.id]===i}" data-i="${i}"><span class="rad" aria-hidden="true"></span><span>${esc(o)}</span><span class="k" aria-hidden="true">${i+1}</span></button>`).join('')}</div></div>`;
+  document.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>choose(+b.dataset.i)));
+  $('backBtn').style.visibility=step===0?'hidden':'visible';
+  $('nextBtn').disabled=ans[s.id]===undefined;
+  $('nextBtn').textContent=step===total-1?'See my results →':'Next →';
+  $('navNote').textContent=ans[s.id]===undefined?'Select an answer (or press 1–4)':'';
+  if(focusHeading)$('qH').focus({preventScroll:true});
+}
+function choose(i){
+  const s=STEPS[step];ans[s.id]=i;render(false);
+  // Move on automatically after a short pause so the choice is visible; the last question waits for "See my results".
+  const sel=document.querySelector(`.opt[data-i="${i}"]`);if(sel)sel.focus();
+  if(step<STEPS.length-1)setTimeout(()=>{if(STEPS[step]===s)go(1)},280);
+}
+function go(dir){
+  const s=STEPS[step];
+  if(dir>0&&ans[s.id]===undefined)return;
+  if(dir>0&&step===STEPS.length-1){showResults();return}
+  step=Math.max(0,Math.min(STEPS.length-1,step+dir));render(true);
+  const top=$('quizCard').getBoundingClientRect().top;if(top<70||top>innerHeight*0.6)window.scrollTo({top:$('quizCard').getBoundingClientRect().top+scrollY-90,behavior:'smooth'});
+}
+$('backBtn').addEventListener('click',()=>go(-1));
+$('nextBtn').addEventListener('click',()=>go(1));
+document.addEventListener('keydown',e=>{
+  if($('quizCard').style.display==='none'||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
+  if(!$('quizCard').contains(document.activeElement)&&document.activeElement!==document.body)return;
+  if(/^[1-4]$/.test(e.key)){const b=document.querySelectorAll('.opt')[+e.key-1];if(b){e.preventDefault();b.click()}}
+});
+
+function setMode(det){
+  detailed=det;Object.keys(ans).forEach(k=>delete ans[k]);step=0;buildSteps();
+  $('modeBtn').textContent=detailed?'Prefer the quick version? Take the 8-question check':'Prefer more detail? Take the detailed assessment (18 questions)';
+}
+$('modeBtn').addEventListener('click',()=>{setMode(!detailed);R=null;$('results').classList.remove('show');$('results').innerHTML='';$('quizCard').style.display='';render(true)});
+
+// Dimension score = share of available points among the questions answered in that dimension (0-100).
+function scores(){
+  const r={};
+  DIMS.forEach(d=>{
+    let pts=0,n=0;
+    d.qs.forEach((_,qi)=>{const id=`${d.k}-${qi}`,a=ans[id];if(a===undefined)return;const ov=SCORE_OVERRIDE[id];pts+=ov?ov[a]:a;n++});
+    r[d.k]=n?Math.round(pts/(3*n)*100):0;
+  });
+  r.overall=Math.round(DIMS.reduce((s,d)=>s+r[d.k],0)/DIMS.length);
+  return r;
+}
+
+function showResults(){
+  R=scores();const L=level(R.overall),P=path(R);
+  // Weakest three dimensions (ties keep the page's dimension order) -> exactly three recommendations.
+  const weakest=DIMS.map((d,i)=>({d,i,v:R[d.k]})).sort((a,b)=>a.v-b.v||a.i-b.i).slice(0,3);
+  $('quizCard').style.display='none';$('qAlt').style.display='none';
+  const date=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  $('results').innerHTML=`<div class="fade">
+    <p class="print-only">DATUM by SoluLab · ERP readiness check · ${esc(date)} · sales@solulab.com</p>
+    <div class="r-hero">
+      ${gauge(R.overall)}
+      <div><span class="lvl">${esc(L.name)}</span><h2>${esc(L.head)}</h2><p>${esc(L.desc)}</p>
+        <div class="r-acts"><button type="button" class="tlink" id="retakeBtn">Retake the assessment</button><button type="button" class="tlink" id="printBtn">Save results as PDF</button></div></div>
+    </div>
+    <div class="r-grid">
+      <div class="panel"><h3>Score by dimension</h3><p class="sub">Out of 100. Red below 40, amber 40–66, navy 67 and above.</p>
+        ${DIMS.map(d=>{const v=R[d.k];return `<div class="dim-row"><b>${esc(d.name)}</b><div class="dbar" role="img" aria-label="${esc(d.name)} ${v} out of 100"><i class="${v<40?'low':v<67?'mid':''}" style="width:${Math.max(3,v)}%"></i></div><span class="v">${v}</span></div>`}).join('')}
+      </div>
+      <div class="panel"><h3>Your three next steps</h3><p class="sub">Based on your three lowest-scoring dimensions.</p>
+        <div class="recs">${weakest.map(({d,v})=>`<div class="rec ${v>=67?'ok':v>=40?'mid':''}"><div class="h"><b>${esc(d.name)}</b><span>${v} / 100</span></div><p>${v>=67?'Already a strength. To keep it that way: ':''}${esc(d.fix)}</p></div>`).join('')}</div>
+      </div>
+    </div>
+    <details class="more" id="pathMore"><summary>Suggested implementation path: ${esc(P.name)}</summary><div class="more-in path-in">
+      <span class="path-tag">${esc(P.tag)}</span><h4>${esc(P.name)}</h4><p>${esc(P.desc)}</p>
+      <div class="phases">${P.phases.map(p=>`<div class="ph"><div class="w">${esc(p[0])}</div><b>${esc(p[1])}</b><ul>${p[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div></div></details>
+    <p class="disclaim">A self-assessment based only on your answers${detailed?'':' to 8 questions'}. A full readiness review is part of discovery.</p>
+  </div>`;
+  $('results').classList.add('show');
+  $('retakeBtn').addEventListener('click',restart);
+  $('printBtn').addEventListener('click',()=>window.print());
+  updateBooking(weakest);
+  window.scrollTo({top:$('results').getBoundingClientRect().top+scrollY-100,behavior:'smooth'});
+  $('results').setAttribute('tabindex','-1');$('results').focus({preventScroll:true});
+}
+
+/* Booking CTA carries the score so the specialist sees it ("Attached to your request"). */
+function updateBooking(weakest){
+  const ctx=weakest?`Readiness score ${R.overall}/100 (${level(R.overall).name}); weakest areas: ${weakest.map(w=>`${w.d.name} ${w.v}`).join(', ')}`.slice(0,300):null;
+  document.querySelectorAll('a[href*="book-a-demo"]').forEach(a=>{
+    try{const u=new URL(a.getAttribute('href'),location.href);u.searchParams.set('from','readiness');if(ctx)u.searchParams.set('ctx',ctx);else u.searchParams.delete('ctx');a.setAttribute('href',u.pathname+u.search)}catch(e){}
+  });
+}
+function restart(){
+  setMode(detailed);R=null;
+  $('results').classList.remove('show');$('results').innerHTML='';$('quizCard').style.display='';$('qAlt').style.display='';
+  updateBooking(null);
+  render(true);window.scrollTo({top:$('quizCard').getBoundingClientRect().top+scrollY-90,behavior:'smooth'});
+}
+// Expand the path details when printing so the PDF is complete.
+window.addEventListener('beforeprint',()=>{const p=$('pathMore');if(p)p.open=true});
+
+if(new URLSearchParams(location.search).get('detailed')==='1')detailed=true;
+setMode(detailed);render(false);
+</script>
+</body>
+</html>
