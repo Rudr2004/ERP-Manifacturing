@@ -386,8 +386,7 @@ function select(k){
     <div class="d-main">
       <div><h3>Top 3 problems, and how DATUM solves them</h3><div class="ps">${TOP[k].map(([p,m])=>`<div class="ps-row"><div class="p"><small>Problem</small><b>${esc(s.pains[p][0])}</b><p>${esc(s.pains[p][1])}</p></div><div class="s"><small>DATUM solution</small><b>${esc(s.modules[m][0])}</b><p>${esc(s.modules[m][1])}</p></div></div>`).join('')}</div></div>
       <div><h3>In the product</h3><div class="shot"><div class="shot-bar"><i></i><i></i><i></i><span>DATUM · ${esc(sh[1])}</span></div>
-        <img src="/assets/img/product/${sh[0]}.webp" alt="${esc(sh[2])}" width="1600" height="900" loading="lazy"></div>
-        <p class="cap">Product tour using demonstration data.</p></div>
+        <img src="/assets/img/product/${sh[0]}.webp" alt="${esc(sh[2])}" width="1600" height="900" loading="lazy"></div></div>
     </div>
     <div class="meta">
       <div class="card"><h3>KPIs you track live</h3><div class="chips">${s.kpis.map(x=>`<span title="${esc(x[1])}">${esc(x[0])}</span>`).join('')}</div></div>

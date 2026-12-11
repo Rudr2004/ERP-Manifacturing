@@ -416,8 +416,7 @@ function select(k){
       <div class="solve${sh?' has-shot':''}">
         <ol class="steps">${steps.map(s=>`<li><span class="lbl">${s[0]}</span><div><b>${esc(s[1])}</b><p>${esc(s[2][0])}. ${esc(s[2][1])}.</p></div></li>`).join('')}</ol>
         ${sh?`<div><div class="shot"><div class="shot-bar"><i></i><i></i><i></i><span>DATUM · ${esc(sh[1])}</span></div>
-          <img src="/assets/img/product/${sh[0]}.webp" alt="${esc(sh[2])}" width="1600" height="900" loading="lazy"></div>
-          <p class="cap">Product tour using demonstration data.</p></div>`:''}
+          <img src="/assets/img/product/${sh[0]}.webp" alt="${esc(sh[2])}" width="1600" height="900" loading="lazy"></div></div>`:''}
       </div></div>
     <div class="stage"><div class="stage-h"><span class="n">3</span>Business impact</div>
       ${im?`<div class="impact">${im.map(m=>`<div class="im"><span>${esc(m[0])}</span><b>${esc(m[1])}</b><small>${esc(m[2])}</small></div>`).join('')}</div>

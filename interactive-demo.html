@@ -365,7 +365,7 @@ footer{background:#0E192C;color:#9AA6BB;padding:40px 0;font-size:14px}
         </aside>
       </div>
     </div>
-    <p class="ws-note">Product tour using demonstration data. Your workspace is configured on your own data during implementation.</p>
+    <p class="ws-note">Your workspace is configured on your own data during implementation.</p>
 
     <details class="more" id="advanced" data-clarity-mask="true">
       <summary>Advanced: use your own numbers</summary>
@@ -386,7 +386,7 @@ footer{background:#0E192C;color:#9AA6BB;padding:40px 0;font-size:14px}
           <div class="field"><label for="f-scrap">Scrap & rework <span class="hint">(% of output)</span></label><input id="f-scrap" type="number" inputmode="decimal" min="0" max="40" step="0.5" value="4"></div>
         </div>
         <div class="adv-foot">
-          <button type="button" class="tlink" id="resetBtn">Reset to demonstration values</button>
+          <button type="button" class="tlink" id="resetBtn">Reset to typical values</button>
           <button type="button" class="tlink" id="copyBtn">Copy a link to this setup</button>
         </div>
       </div>
@@ -483,7 +483,7 @@ footer{background:#0E192C;color:#9AA6BB;padding:40px 0;font-size:14px}
   <div class="wrap">
     <div class="center"><span class="eyebrow">Questions</span><h2>About this demo</h2></div>
     <div class="faq">
-      <details><summary>What data is the workspace showing?</summary><p>Demonstration data for a typical plant, adjusted to the industry, role and challenge you pick and to any numbers you enter. It shows how DATUM presents your situation; it is not an audit of your business.</p></details>
+      <details><summary>What data is the workspace showing?</summary><p>Figures for a typical plant, adjusted to the industry, role and challenge you pick and to any numbers you enter. It shows how DATUM presents your situation; it is not an audit of your business.</p></details>
       <details><summary>Where does my information go?</summary><p>Nothing you enter leaves your browser, and nothing is saved. If you choose to book a demo, your selections and a one-line value summary are passed to the booking form, where you can review them before sending.</p></details>
       <details><summary>How are the value figures calculated?</summary><p>Conservative assumptions applied to the figures in use: part of the gap between target and realised margin, a 15% inventory reduction at a 20% carrying cost, a partial OEE improvement and less scrap. The assumptions are listed under the estimate.</p></details>
       <details><summary>Do we have to replace our current ERP?</summary><p>No. Many manufacturers start with DATUM as an intelligence layer connected to their existing ERP, MES or accounting system, then decide later whether to consolidate.</p></details>
@@ -756,7 +756,7 @@ function renderValue(){
   $('vTotal').textContent=money(S.total);
   $('vTotalWc').textContent=money(S.wcRelease);
   $('vList').innerHTML=[['Margin recovery',S.marginRec],['Inventory carrying cost',S.carrying],['Recovered capacity',S.capValue],['Scrap & rework',S.scrapValue]].map(x=>`<li><span>${x[0]}</span><b>${money(x[1])}</b></li>`).join('');
-  $('assump').innerHTML=`<b>Assumptions.</b> ${S.custom?'Based on the figures you entered':'Based on the demonstration figures (enter your own under Advanced)'}: revenue ${money(S.R)}; COGS ${money(S.cogs)} at ${pct(S.margin)} realised margin. Margin recovery 35% of the target gap; inventory reduction 15% at a 20% carrying cost; OEE uplift capped at 6 points with 50% of freed capacity sold; scrap reduction 25%. Directional estimates, not guaranteed results.`;
+  $('assump').innerHTML=`<b>Assumptions.</b> ${S.custom?'Based on the figures you entered':'Based on typical figures (enter your own under Advanced)'}: revenue ${money(S.R)}; COGS ${money(S.cogs)} at ${pct(S.margin)} realised margin. Margin recovery 35% of the target gap; inventory reduction 15% at a 20% carrying cost; OEE uplift capped at 6 points with 50% of freed capacity sold; scrap reduction 25%. Directional estimates, not guaranteed results.`;
   $('useOwn').hidden=S.custom;
 }
 
@@ -764,7 +764,7 @@ function renderValue(){
 function updateBook(){
   const a=document.querySelector('#book .cb-btn');if(!a)return;
   const u=new URLSearchParams({from:'interactive-demo',segment:S.industry,role:S.role,challenge:S.challenge});
-  const ctx=`Interactive demo (${S.custom?'my figures':'demonstration figures'}): ${S.seg.label}, ${ROLE_LABEL[S.role]}, focus on ${CHALLENGE_LABEL[S.challenge].toLowerCase()}. Estimated impact ${money(S.total)} a year plus ${money(S.wcRelease)} one-time cash release.`;
+  const ctx=`Interactive demo (${S.custom?'my figures':'typical figures'}): ${S.seg.label}, ${ROLE_LABEL[S.role]}, focus on ${CHALLENGE_LABEL[S.challenge].toLowerCase()}. Estimated impact ${money(S.total)} a year plus ${money(S.wcRelease)} one-time cash release.`;
   u.set('ctx',ctx.slice(0,300));
   const c=window.datumContext||{};
   ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','landing'].forEach(k=>{if(c[k])u.set(k,c[k])});
@@ -793,7 +793,7 @@ function flash(){const a=$('app');a.classList.add('flash');setTimeout(()=>a.clas
 }));
 let deb;
 document.querySelectorAll('#advanced input,#advanced select').forEach(el=>el.addEventListener('input',()=>{clearTimeout(deb);deb=setTimeout(()=>render(),250)}));
-$('resetBtn').addEventListener('click',()=>{Object.entries(DEFAULTS).forEach(([k,v])=>$(k).value=v);render();toast('Demonstration values restored')});
+$('resetBtn').addEventListener('click',()=>{Object.entries(DEFAULTS).forEach(([k,v])=>$(k).value=v);render();toast('Typical values restored')});
 $('useOwn').addEventListener('click',()=>{const d=$('advanced');d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('f-company').focus({preventScroll:true}),400)});
 
 const PARAMS={company:'f-company',segment:'f-industry',industry:'f-industry',role:'f-role',challenge:'f-challenge',currency:'f-currency',revenue:'f-revenue',plants:'f-plants',orders:'f-orders',target:'f-target',margin:'f-margin',inventory:'f-inventory',oee:'f-oee',otd:'f-otd',scrap:'f-scrap'};

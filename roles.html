@@ -85,7 +85,7 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);ba
 .tlink:hover{color:var(--red-d);text-decoration:underline}
 .cap{font-size:12.5px;color:var(--muted);margin-top:10px}
 
-/* Role dashboard (demonstration data) */
+/* Role dashboard */
 .dash{background:var(--navy);border-radius:18px;padding:18px;box-shadow:var(--shadow-lg);color:#fff}
 .dash-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:13px;color:#C9D2E3;gap:10px}
 .dash-top b{color:#fff;font-size:14px}
@@ -391,10 +391,9 @@ $('roleTabs').addEventListener('keydown',e=>{
 function visual(r){
   const s=SHOTS[r.k];
   if(s)return `<div class="shot"><div class="shot-bar"><i></i><i></i><i></i><span>DATUM · ${esc(s[1])}</span></div>
-    <img src="/assets/img/product/${s[0]}.webp" alt="${esc(s[2])}" width="1600" height="900" loading="lazy"></div>
-    <p class="cap">Product tour using demonstration data.</p>`;
-  return `<div class="dash" role="img" aria-label="${esc(r.short)} dashboard in DATUM, demonstration data">
-    <div class="dash-top"><b>${esc(r.short)} view</b><span class="live">Demonstration data</span></div>
+    <img src="/assets/img/product/${s[0]}.webp" alt="${esc(s[2])}" width="1600" height="900" loading="lazy"></div>`;
+  return `<div class="dash" role="img" aria-label="${esc(r.short)} dashboard in DATUM">
+    <div class="dash-top"><b>${esc(r.short)} view</b><span class="live">Today · all plants</span></div>
     <div class="tiles">${r.tiles.map(t=>`<div class="tile"><span>${esc(t[0])}</span><b>${esc(t[1])}</b><small class="${t[3]}">${esc(t[2])}</small></div>`).join('')}</div>
     <div class="alerts">${r.alerts.map(a=>`<div class="al"><i class="${a[0]==='w'?'w':''}"></i><div><b>${esc(a[1])}</b><span>${esc(a[2])}</span></div></div>`).join('')}</div>
   </div>`;
@@ -418,7 +417,7 @@ function select(k){
       <div><h3>Your dashboard</h3>${visual(r)}</div>
     </div>
     <details class="more"><summary>Ask DATUM AI the questions ${esc(WHO[r.k])} ask</summary><div class="more-in">
-      <p class="small-note">Answers draw on ERP data and are limited to what your role can access. Shown here with demonstration data.</p>
+      <p class="small-note">Answers draw on ERP data and are limited to what your role can access.</p>
       <div class="ask"><div class="qs" id="qs">${r.qs.map((q,i)=>`<button class="q" type="button" data-i="${i}">${esc(q[0])}</button>`).join('')}</div><div class="ans" id="ans" aria-live="polite"></div></div>
     </div></details>
     <details class="more"><summary>Common concerns from ${esc(WHO[r.k])}, answered</summary><div class="more-in">
