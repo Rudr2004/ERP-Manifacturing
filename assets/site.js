@@ -5,20 +5,57 @@
   function track(name, params) {
     params = params || {};
     params.page = location.pathname;
+    if (BOT) return;
+    if (INTERNAL) params.traffic_type = 'internal';
     window.dataLayer.push(Object.assign({ event: name }, params));
     if (typeof window.gtag === 'function') window.gtag('event', name, params);
   }
   window.datumTrack = track;
 
-  // Analytics loaders (only when IDs are configured)
-  if (C.ga4Id) {
-    var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(C.ga4Id);
-    document.head.appendChild(g);
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag('js', new Date()); window.gtag('config', C.ga4Id);
+  // Traffic that should not count as conversions: automated browsers and link scanners, plus internal visits.
+  // Visit any page once with ?internal=1 to mark this browser as internal (?internal=0 clears it).
+  var BOT = navigator.webdriver || /bot|crawl|spider|slurp|preview|scan|headless|lighthouse|facebookexternalhit|linkedinbot|skypeuripreview|proofpoint|mimecast|barracuda/i.test(navigator.userAgent);
+  try { var iq = new URLSearchParams(location.search).get('internal'); if (iq === '1') localStorage.setItem('datum_internal', '1'); if (iq === '0') localStorage.removeItem('datum_internal'); } catch (e) {}
+  var INTERNAL = false; try { INTERNAL = localStorage.getItem('datum_internal') === '1'; } catch (e) {}
+
+  // Analytics load only after the visitor accepts (and never for bots). Without IDs configured, nothing loads and no banner shows.
+  var HAS_AN = !!(C.ga4Id || C.clarityId), CKEY = 'datum_consent';
+  function consent() { try { return localStorage.getItem(CKEY); } catch (e) { return null; } }
+  function loadAnalytics() {
+    if (BOT || window.__datumAn) return; window.__datumAn = 1;
+    if (C.ga4Id) {
+      var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(C.ga4Id);
+      document.head.appendChild(g);
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      // No personal data is sent: page paths and campaign/context parameters only
+      var gc = { anonymize_ip: true }; if (INTERNAL) gc.traffic_type = 'internal';
+      window.gtag('config', C.ga4Id, gc);
+    }
+    if (C.clarityId) {
+      (function (c, l, a, r, i, t, y) { c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); }; t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i; y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y); })(window, document, 'clarity', 'script', C.clarityId);
+      if (INTERNAL) window.clarity('set', 'internal', '1');
+    }
   }
-  if (C.clarityId) {
-    (function (c, l, a, r, i, t, y) { c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); }; t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i; y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y); })(window, document, 'clarity', 'script', C.clarityId);
+  function banner() {
+    if (document.getElementById('ck')) return;
+    var b = document.createElement('div'); b.id = 'ck'; b.className = 'ck'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Cookie preferences');
+    b.innerHTML = '<p><b>Cookies on this site</b>We use analytics cookies to see which pages help manufacturers, so we can improve them. Nothing is tracked unless you accept. <a href="https://www.solulab.com/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a></p>' +
+      '<div class="ck-b"><button type="button" class="ck-no">Decline</button><button type="button" class="ck-yes">Accept analytics</button></div>';
+    b.querySelector('.ck-yes').addEventListener('click', function () { try { localStorage.setItem(CKEY, 'yes'); } catch (e) {} b.remove(); loadAnalytics(); });
+    b.querySelector('.ck-no').addEventListener('click', function () { try { localStorage.setItem(CKEY, 'no'); } catch (e) {} b.remove(); });
+    document.body.appendChild(b);
+  }
+  if (HAS_AN && !BOT) {
+    if (consent() === 'yes') loadAnalytics();
+    else if (consent() !== 'no') document.addEventListener('DOMContentLoaded', banner);
+    // "Cookie settings" in the footer lets visitors change their mind
+    document.addEventListener('DOMContentLoaded', function () {
+      var leg = document.querySelector('.df-legal span'); if (!leg) return;
+      var l = document.createElement('a'); l.href = '#'; l.textContent = 'Cookie settings';
+      l.addEventListener('click', function (e) { e.preventDefault(); try { localStorage.removeItem(CKEY); } catch (x) {} banner(); });
+      leg.appendChild(document.createTextNode(' \u00b7 ')); leg.appendChild(l);
+    });
   }
 
   // Keep campaign parameters for the whole visit so the booking form can pass them on
@@ -40,6 +77,52 @@
     } catch (e) {}
   }
   document.querySelectorAll('a[href*="book-a-demo"]').forEach(decorate);
+
+  // Industry, role and challenge picked on a page are remembered for the whole visit and passed to booking
+  function saveCtx(k, v) {
+    if (!v || saved[k] === v) return;
+    saved[k] = String(v).slice(0, 80);
+    try { sessionStorage.setItem('datum_ctx', JSON.stringify(saved)); } catch (e) {}
+    track('context_select', { context: k, value: saved[k] });
+  }
+  window.datumSetContext = saveCtx;
+  function syncFromBookLinks() {
+    var a = document.querySelector('#cbBtn, .cta-band a.cb-btn'); if (!a) return;
+    try { var u = new URL(a.getAttribute('href'), location.href); ['segment', 'role', 'challenge'].forEach(function (k) { saveCtx(k, u.searchParams.get(k)); }); } catch (e) {}
+  }
+  if (typeof window.setBookLinks === 'function') {
+    var sbl = window.setBookLinks;
+    window.setBookLinks = function () { var r = sbl.apply(this, arguments); syncFromBookLinks(); return r; };
+    // A deep link (#cfo, ?segment=auto) counts as a selection; the page default does not
+    if (location.hash.length > 1 || /[?&](role|segment|challenge)=/.test(location.search)) syncFromBookLinks();
+  }
+
+  // Tool usage events
+  var once = {};
+  function first(name, params) { if (once[name]) return; once[name] = 1; track(name, params); }
+  var path = location.pathname;
+  if (/interactive-demo$/.test(path)) {
+    var views = {};
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('#workspace')) return;
+      first('demo_start');
+      var v = e.target.closest('[data-view]'); if (v) views[v.dataset.view] = 1;
+      if (e.target.closest('#assistQs button')) views.assistant = 1;
+      if (Object.keys(views).length >= 3) first('demo_complete', { views: Object.keys(views).join(',') });
+    }, true);
+    document.addEventListener('click', function (e) { var n = e.target.closest('#tourNext'); if (n && /Finish/.test(n.textContent)) first('demo_complete', { via: 'tour' }); }, true);
+  }
+  if (/roi-calculator$/.test(path)) {
+    document.addEventListener('input', function (e) { if (e.target.closest('input[id^="i-"]')) first('roi_used'); }, true);
+    document.addEventListener('click', function (e) { var c = e.target.closest('[data-cur]'); if (c) track('roi_currency', { currency: c.dataset.cur }); }, true);
+  }
+  if (/readiness-assessment$/.test(path)) {
+    document.addEventListener('click', function (e) { if (e.target.closest('#quizCard')) first('assessment_start'); }, true);
+    if (typeof window.showResults === 'function') {
+      var sr = window.showResults;
+      window.showResults = function () { var r = sr.apply(this, arguments); first('assessment_complete'); return r; };
+    }
+  }
 
   // Header menu
   var dh = document.getElementById('dh');

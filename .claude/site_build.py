@@ -2,8 +2,9 @@
 then (re)writes the header, breadcrumbs, footer, mobile booking bar and <head> links on every page."""
 import os, re, glob, json
 
-# Public address of the site. Change this when the final domain goes live, then re-run this script.
-SITE_URL = 'https://erpmanifacturing.vercel.app'
+# Public address of the site comes from .claude/deploy.json (production origin + base path).
+_DEPLOY = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'deploy.json'), encoding='utf-8'))
+SITE_URL = _DEPLOY['production_origin'].rstrip('/') + _DEPLOY['base_path'].rstrip('/')
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
@@ -169,7 +170,7 @@ HEAD = '''<!-- SITE:HEAD -->
 <link rel="canonical" href="{url}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/site.css">
-<script src="/assets/config.js"></script>
+<script src="/assets/config.js" defer></script>
 <script src="/assets/site.js" defer></script>
 <!-- /SITE:HEAD -->'''
 
@@ -220,6 +221,10 @@ def run():
             return s.replace('</body>', n + '\n</body>', 1)
         s = re.sub(r'<!-- SITE:FOOTER -->.*?<!-- /SITE:FOOTER -->\s*', '', s, flags=re.S)
         s = put_footer(s, footer(f))
+        # 6b. one <main> landmark around the page content (for screen readers and skip navigation)
+        if '<main' not in s:
+            s = s.replace('<!-- /SITE:HEADER -->', '<!-- /SITE:HEADER -->\n<main id="content">', 1)
+            s = s.replace('<!-- SITE:FOOTER -->', '</main>\n<!-- SITE:FOOTER -->', 1)
         if s != o: open(f, 'w', encoding='utf-8').write(s); print('updated', f)
 
     # 7. old addresses keep working on Vercel

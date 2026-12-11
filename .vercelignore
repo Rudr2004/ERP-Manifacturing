@@ -4,3 +4,6 @@ pages.html
 DATUM-Manufacturing-Website-Review-Pack.pdf
 *.py
 *.md
+launch-report
+deploy
+dist

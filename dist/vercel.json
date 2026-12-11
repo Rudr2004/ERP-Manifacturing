@@ -1,0 +1,423 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/datum/manufacturing/",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-Homepage-v3.html",
+      "destination": "/datum/manufacturing/",
+      "permanent": true
+    },
+    {
+      "source": "/datum/manufacturing/DATUM-Manufacturing-Homepage-v3.html",
+      "destination": "/datum/manufacturing/",
+      "permanent": true
+    },
+    {
+      "source": "/home",
+      "destination": "/datum/manufacturing/",
+      "permanent": true
+    },
+    {
+      "source": "/datum/manufacturing/home",
+      "destination": "/datum/manufacturing/",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/datum/manufacturing/",
+      "permanent": true
+    },
+    {
+      "source": "/datum/manufacturing/index.html",
+      "destination": "/datum/manufacturing/",
+      "permanent": true
+    },
+    {
+      "source": "/index",
+      "destination": "/datum/manufacturing/",
+      "permanent": true
+    },
+    {
+      "source": "/datum/manufacturing/index",
+      "destination": "/datum/manufacturing/",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-Capabilities.html",
+      "destination": "/datum/manufacturing/product",
+      "permanent": true
+    },
+    {
+      "source": "/datum/manufacturing/DATUM-Manufacturing-Capabilities.html",
+      "destination": "/datum/manufacturing/product",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-Use-Cases-v3.html",
+      "destination": "/datum/manufacturing/use-cases",
+      "permanent": true
+    },
+    {
+      "source": "/datum/manufacturing/DATUM-Manufacturing-Use-Cases-v3.html",
+      "destination": "/datum/manufacturing/use-cases",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-Interactive-Demo.html",
+      "destination": "/datum/manufacturing/interactive-demo",
+      "permanent": true
+    },
+    {
+      "source": "/datum/manufacturing/DATUM-Manufacturing-Interactive-Demo.html",
+      "destination": "/datum/manufacturing/interactive-demo",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-Integrations.html",
+      "destination": "/datum/manufacturing/integrations",
+      "permanent": true
+    },
+    {
+      "source": "/datum/manufacturing/DATUM-Manufacturing-Integrations.html",
+      "destination": "/datum/manufacturing/integrations",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-Solutions-by-Segment.html",
+      "destination": "/datum/manufacturing/industries",
+      "permanent": true
+    },
+    {
+      "source": "/datum/manufacturing/DATUM-Manufacturing-Solutions-by-Segment.html",
+      "destination": "/datum/manufacturing/industries",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-Solutions-by-Role.html",
+      "destination": "/datum/manufacturing/roles",
+      "permanent": true
+    },
+    {
+      "source": "/datum/manufacturing/DATUM-Manufacturing-Solutions-by-Role.html",
+      "destination": "/datum/manufacturing/roles",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-Solutions-by-Challenge.html",
+      "destination": "/datum/manufacturing/challenges",
+      "permanent": true
+    },
+    {
+      "source": "/datum/manufacturing/DATUM-Manufacturing-Solutions-by-Challenge.html",
+      "destination": "/datum/manufacturing/challenges",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-Case-Studies.html",
+      "destination": "/datum/manufacturing/implementation-blueprints",
+      "permanent": true
+    },
+    {
+      "source": "/datum/manufacturing/DATUM-Manufacturing-Case-Studies.html",
+      "destination": "/datum/manufacturing/implementation-blueprints",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies",
+      "destination": "/datum/manufacturing/implementation-blueprints",
+      "permanent": true
+    },
+    {
+      "source": "/datum/manufacturing/case-studies",
+      "destination": "/datum/manufacturing/implementation-blueprints",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-ROI-Calculator.html",
+      "destination": "/datum/manufacturing/roi-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/datum/manufacturing/DATUM-Manufacturing-ROI-Calculator.html",
+      "destination": "/datum/manufacturing/roi-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-ERP-Readiness-Assessment.html",
+      "destination": "/datum/manufacturing/readiness-assessment",
+      "permanent": true
+    },
+    {
+      "source": "/datum/manufacturing/DATUM-Manufacturing-ERP-Readiness-Assessment.html",
+      "destination": "/datum/manufacturing/readiness-assessment",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-Pricing-Engagement.html",
+      "destination": "/datum/manufacturing/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/datum/manufacturing/DATUM-Manufacturing-Pricing-Engagement.html",
+      "destination": "/datum/manufacturing/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-Security-Trust.html",
+      "destination": "/datum/manufacturing/security",
+      "permanent": true
+    },
+    {
+      "source": "/datum/manufacturing/DATUM-Manufacturing-Security-Trust.html",
+      "destination": "/datum/manufacturing/security",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-FAQs.html",
+      "destination": "/datum/manufacturing/faqs",
+      "permanent": true
+    },
+    {
+      "source": "/datum/manufacturing/DATUM-Manufacturing-FAQs.html",
+      "destination": "/datum/manufacturing/faqs",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-Brochure.html",
+      "destination": "/datum/manufacturing/brochure",
+      "permanent": true
+    },
+    {
+      "source": "/datum/manufacturing/DATUM-Manufacturing-Brochure.html",
+      "destination": "/datum/manufacturing/brochure",
+      "permanent": true
+    },
+    {
+      "source": "/pages",
+      "destination": "/datum/manufacturing/",
+      "permanent": true
+    },
+    {
+      "source": "/datum/manufacturing/pages",
+      "destination": "/datum/manufacturing/",
+      "permanent": true
+    },
+    {
+      "source": "/pages.html",
+      "destination": "/datum/manufacturing/",
+      "permanent": true
+    },
+    {
+      "source": "/datum/manufacturing/pages.html",
+      "destination": "/datum/manufacturing/",
+      "permanent": true
+    },
+    {
+      "source": "/product",
+      "destination": "/datum/manufacturing/product",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "destination": "/datum/manufacturing/product",
+      "permanent": true
+    },
+    {
+      "source": "/use-cases",
+      "destination": "/datum/manufacturing/use-cases",
+      "permanent": true
+    },
+    {
+      "source": "/use-cases.html",
+      "destination": "/datum/manufacturing/use-cases",
+      "permanent": true
+    },
+    {
+      "source": "/interactive-demo",
+      "destination": "/datum/manufacturing/interactive-demo",
+      "permanent": true
+    },
+    {
+      "source": "/interactive-demo.html",
+      "destination": "/datum/manufacturing/interactive-demo",
+      "permanent": true
+    },
+    {
+      "source": "/integrations",
+      "destination": "/datum/manufacturing/integrations",
+      "permanent": true
+    },
+    {
+      "source": "/integrations.html",
+      "destination": "/datum/manufacturing/integrations",
+      "permanent": true
+    },
+    {
+      "source": "/industries",
+      "destination": "/datum/manufacturing/industries",
+      "permanent": true
+    },
+    {
+      "source": "/industries.html",
+      "destination": "/datum/manufacturing/industries",
+      "permanent": true
+    },
+    {
+      "source": "/roles",
+      "destination": "/datum/manufacturing/roles",
+      "permanent": true
+    },
+    {
+      "source": "/roles.html",
+      "destination": "/datum/manufacturing/roles",
+      "permanent": true
+    },
+    {
+      "source": "/challenges",
+      "destination": "/datum/manufacturing/challenges",
+      "permanent": true
+    },
+    {
+      "source": "/challenges.html",
+      "destination": "/datum/manufacturing/challenges",
+      "permanent": true
+    },
+    {
+      "source": "/implementation-blueprints",
+      "destination": "/datum/manufacturing/implementation-blueprints",
+      "permanent": true
+    },
+    {
+      "source": "/implementation-blueprints.html",
+      "destination": "/datum/manufacturing/implementation-blueprints",
+      "permanent": true
+    },
+    {
+      "source": "/roi-calculator",
+      "destination": "/datum/manufacturing/roi-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/roi-calculator.html",
+      "destination": "/datum/manufacturing/roi-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/readiness-assessment",
+      "destination": "/datum/manufacturing/readiness-assessment",
+      "permanent": true
+    },
+    {
+      "source": "/readiness-assessment.html",
+      "destination": "/datum/manufacturing/readiness-assessment",
+      "permanent": true
+    },
+    {
+      "source": "/pricing",
+      "destination": "/datum/manufacturing/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/pricing.html",
+      "destination": "/datum/manufacturing/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/security",
+      "destination": "/datum/manufacturing/security",
+      "permanent": true
+    },
+    {
+      "source": "/security.html",
+      "destination": "/datum/manufacturing/security",
+      "permanent": true
+    },
+    {
+      "source": "/faqs",
+      "destination": "/datum/manufacturing/faqs",
+      "permanent": true
+    },
+    {
+      "source": "/faqs.html",
+      "destination": "/datum/manufacturing/faqs",
+      "permanent": true
+    },
+    {
+      "source": "/brochure",
+      "destination": "/datum/manufacturing/brochure",
+      "permanent": true
+    },
+    {
+      "source": "/brochure.html",
+      "destination": "/datum/manufacturing/brochure",
+      "permanent": true
+    },
+    {
+      "source": "/book-a-demo",
+      "destination": "/datum/manufacturing/book-a-demo",
+      "permanent": true
+    },
+    {
+      "source": "/book-a-demo.html",
+      "destination": "/datum/manufacturing/book-a-demo",
+      "permanent": true
+    },
+    {
+      "source": "/assets/:path*",
+      "destination": "/datum/manufacturing/assets/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/videos/:path*",
+      "destination": "/datum/manufacturing/videos/:path*",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    },
+    {
+      "source": "/datum/manufacturing/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/datum/manufacturing/videos/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
+  ]
+}

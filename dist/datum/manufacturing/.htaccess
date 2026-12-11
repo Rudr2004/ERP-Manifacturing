@@ -1,0 +1,32 @@
+# DATUM manufacturing site: clean URLs and legacy redirects. Query strings (UTM) are kept.
+Options -MultiViews
+RewriteEngine On
+ErrorDocument 404 /datum/manufacturing/404.html
+RewriteRule ^DATUM\-Manufacturing\-Homepage\-v3\.html$ /datum/manufacturing/ [R=301,L]
+RewriteRule ^home$ /datum/manufacturing/ [R=301,L]
+RewriteRule ^index\.html$ /datum/manufacturing/ [R=301,L]
+RewriteRule ^index$ /datum/manufacturing/ [R=301,L]
+RewriteRule ^DATUM\-Manufacturing\-Capabilities\.html$ /datum/manufacturing/product [R=301,L]
+RewriteRule ^DATUM\-Manufacturing\-Use\-Cases\-v3\.html$ /datum/manufacturing/use-cases [R=301,L]
+RewriteRule ^DATUM\-Manufacturing\-Interactive\-Demo\.html$ /datum/manufacturing/interactive-demo [R=301,L]
+RewriteRule ^DATUM\-Manufacturing\-Integrations\.html$ /datum/manufacturing/integrations [R=301,L]
+RewriteRule ^DATUM\-Manufacturing\-Solutions\-by\-Segment\.html$ /datum/manufacturing/industries [R=301,L]
+RewriteRule ^DATUM\-Manufacturing\-Solutions\-by\-Role\.html$ /datum/manufacturing/roles [R=301,L]
+RewriteRule ^DATUM\-Manufacturing\-Solutions\-by\-Challenge\.html$ /datum/manufacturing/challenges [R=301,L]
+RewriteRule ^DATUM\-Manufacturing\-Case\-Studies\.html$ /datum/manufacturing/implementation-blueprints [R=301,L]
+RewriteRule ^case\-studies$ /datum/manufacturing/implementation-blueprints [R=301,L]
+RewriteRule ^DATUM\-Manufacturing\-ROI\-Calculator\.html$ /datum/manufacturing/roi-calculator [R=301,L]
+RewriteRule ^DATUM\-Manufacturing\-ERP\-Readiness\-Assessment\.html$ /datum/manufacturing/readiness-assessment [R=301,L]
+RewriteRule ^DATUM\-Manufacturing\-Pricing\-Engagement\.html$ /datum/manufacturing/pricing [R=301,L]
+RewriteRule ^DATUM\-Manufacturing\-Security\-Trust\.html$ /datum/manufacturing/security [R=301,L]
+RewriteRule ^DATUM\-Manufacturing\-FAQs\.html$ /datum/manufacturing/faqs [R=301,L]
+RewriteRule ^DATUM\-Manufacturing\-Brochure\.html$ /datum/manufacturing/brochure [R=301,L]
+RewriteRule ^pages$ /datum/manufacturing/ [R=301,L]
+RewriteRule ^pages\.html$ /datum/manufacturing/ [R=301,L]
+# /page.html -> /page
+RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?]
+RewriteRule ^ /%1 [R=301,L]
+# /page -> page.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]

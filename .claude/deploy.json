@@ -1,0 +1,6 @@
+{
+  "_comment": "Where the DATUM site lives. Change here, then run: python .claude/site_build.py && python .claude/build_prod.py && python .claude/build_brochure.py",
+  "production_origin": "https://www.solulab.com",
+  "base_path": "/datum/manufacturing",
+  "preview_origin": "https://erpmanifacturing.vercel.app"
+}

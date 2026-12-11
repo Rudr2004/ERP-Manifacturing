@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manufacturing ERP Integrations: ERP, Accounting, Machines, CAD, CRM, EDI | DATUM by SoluLab</title>
+<meta name="description" content="DATUM connects to existing ERPs, accounting, PLCs and SCADA, CAD/PLM, LIMS, CRM, EDI, BI and identity providers. See integration methods, architecture and build your own integration plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+<style>
+:root{
+  --navy:#14233C; --navy-2:#1E3254; --navy-3:#2A4270;
+  --red:#C52242; --red-d:#A31B37; --red-soft:#FBE9ED;
+  --bg:#F6F7FA; --white:#FFFFFF; --line:#E2E6EE; --line-2:#EEF1F6;
+  --ink:#14233C; --muted:#5B6678; --muted-2:#667085;
+  --radius:14px; --shadow:0 10px 30px rgba(20,35,60,.08); --shadow-lg:0 24px 60px rgba(20,35,60,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);background:var(--white);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;margin:10px 0 14px}
+.lead{font-size:18px;color:var(--muted);max-width:720px}
+section{padding:88px 0}
+.center{text-align:center}.center .lead{margin:0 auto}
+.tlink{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--red);font-weight:600;background:none;border:0;padding:0;cursor:pointer;text-decoration:none}
+.tlink:hover{text-decoration:underline}
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 400px at 85% 10%,rgba(197,34,66,.28),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(42,66,112,.9),transparent 70%)}
+.hero .wrap{position:relative}
+.hero .eyebrow{color:#FF8FA5}
+.hero h1{font-size:clamp(32px,4.6vw,52px);font-weight:800;margin:14px 0 16px;max-width:900px}
+.hero h1 em{font-style:normal;color:#FF8FA5}
+.hero p{font-size:19px;color:#C9D2E3;max-width:680px}
+.faq{max-width:860px;margin:32px auto 0}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{font-weight:700;font-size:16.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:28px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;color:var(--red);line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq details p{color:var(--muted);margin-top:10px;font-size:15px}
+@media (max-width:860px){section{padding:64px 0}}
+@media (max-width:420px){.wrap{padding:0 18px}}
+.hero{padding:64px 0 72px}
+.hero h1{max-width:820px}
+
+/* Architecture diagram */
+.arch-sec{padding:64px 0;background:var(--bg)}
+.hub{display:grid;grid-template-columns:1fr 230px 1fr;max-width:1000px;margin:32px auto 0}
+.hub-col{display:grid;gap:14px}
+.hub-node{display:flex;align-items:center}
+.hub-col.l .hub-node::after,.hub-col.r .hub-node::before{content:"";flex:1;min-width:20px;border-top:2px dashed #FF8FA5}
+.hn{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;width:250px;max-width:100%;box-shadow:var(--shadow)}
+.hn .ic{width:22px;height:22px;color:var(--red)}
+.hn b{display:block;font-size:15px}
+.hn span{display:block;font-size:12.5px;color:var(--muted)}
+.hub-core{background:var(--navy);color:#fff;border-radius:18px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px 18px;box-shadow:var(--shadow-lg);position:relative}
+.hub-core::before{content:"";position:absolute;inset:0;border-radius:18px;background:radial-gradient(80% 60% at 50% 0%,rgba(197,34,66,.45),transparent 70%)}
+.hub-core>*{position:relative}
+.hub-core .mark{width:48px;height:48px;border-radius:12px;background:var(--red);display:grid;place-items:center;font-weight:800;font-size:20px;margin-bottom:10px}
+.hub-core b{font-size:22px;letter-spacing:-.01em}
+.hub-core span{font-size:13px;color:#C9D2E3;margin-top:4px}
+.hub-cap{text-align:center;font-size:14px;color:var(--muted);margin-top:22px}
+
+/* Catalogue */
+.cat-tools{margin:24px 0 12px}
+.search{display:block;position:relative;max-width:560px}
+.search input{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px 12px 40px;outline:none;background:#fff}
+.search input:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(20,35,60,.08)}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted-2)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;min-height:42px;padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer;transition:.15s;color:var(--navy)}
+.chip:hover{border-color:var(--navy)}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chip small{font-weight:500;opacity:.7;margin-left:4px}
+.cgrp{margin-bottom:26px}
+.cgrp h3{font-size:18px;margin-bottom:10px;display:flex;gap:8px;align-items:baseline}
+.cgrp h3 small{font-size:12.5px;font-weight:600;color:var(--muted-2)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.icard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.icard .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.icard b{font-size:15px}
+.icard .sub{font-size:11px;font-weight:700;color:var(--muted-2);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.icard p{font-size:13.5px;color:var(--muted)}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:#E8ECF4;color:var(--navy);white-space:nowrap}
+.tag.dir{background:var(--red-soft);color:var(--red)}
+.empty{text-align:center;color:var(--muted);padding:28px;border:1.5px dashed var(--line);border-radius:14px}
+.cat-note{font-size:13.5px;color:var(--muted);margin-top:6px}
+.cat-note b{color:var(--navy)}
+
+/* Plan builder */
+.plan{display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:start}
+.pgrp{margin-bottom:14px}
+.pgrp h4{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2);margin-bottom:8px}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.picks label{display:flex;align-items:center;gap:8px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13.5px;font-weight:600;cursor:pointer;background:#fff}
+.picks label.on{border-color:var(--red);background:var(--red-soft)}
+.picks input{accent-color:var(--red);width:auto;flex:none}
+.stack{position:sticky;top:92px;background:var(--navy);color:#fff;border-radius:14px;padding:20px}
+.stack h3{font-size:17px;margin-bottom:10px}
+.stack-sum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.stack-sum div{background:rgba(255,255,255,.07);border-radius:9px;padding:8px 10px}
+.stack-sum b{display:block;font-size:18px}
+.stack-sum span{font-size:11.5px;color:#C9D2E3}
+.stack-list{font-size:13.5px;color:#DCE3F0;margin-bottom:10px}
+.stack-empty{font-size:13.5px;color:#C9D2E3;border:1.5px dashed rgba(255,255,255,.2);border-radius:10px;padding:14px;text-align:center}
+.stack .tlink{color:#FF8FA5}
+.stack .clr{color:#C9D2E3;font-weight:600;font-size:13.5px}
+
+/* Patterns & delivery (inside disclosures) */
+.patterns{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.pt{background:var(--bg);border-radius:12px;padding:18px}
+.pt .n{font-size:12px;font-weight:800;color:var(--red);letter-spacing:.1em}
+.pt h3{font-size:16px;margin:4px 0 6px}
+.pt p{font-size:14px;color:var(--muted)}
+.pt .ex{font-size:12.5px;color:var(--navy);font-weight:600;margin-top:8px}
+.steps{display:grid;gap:10px}
+.step{display:flex;gap:14px;background:var(--bg);border-radius:12px;padding:14px 16px}
+.step .n{flex:none;width:30px;height:30px;border-radius:8px;background:var(--red-soft);color:var(--red);display:grid;place-items:center;font-weight:800;font-size:13px}
+.step b{display:block;font-size:15px}
+.step p{font-size:14px;color:var(--muted)}
+.ops{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;margin-top:16px}
+.ops li{font-size:14px;color:var(--muted);padding-left:22px;position:relative}
+.ops li::before{content:"✓";position:absolute;left:0;color:var(--red);font-weight:800}
+.ops li b{color:var(--navy)}
+.methods{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.mt{border:1px solid var(--line);border-radius:12px;padding:12px}
+.mt b{display:block;font-size:14px}
+.mt span{font-size:13px;color:var(--muted)}
+
+@media (max-width:1000px){.grid{grid-template-columns:1fr 1fr}.methods{grid-template-columns:1fr 1fr}.plan{grid-template-columns:1fr}.stack{position:static}}
+@media (max-width:820px){
+  .hub{grid-template-columns:1fr 1fr;gap:10px}
+  .hub-col{display:contents}
+  .hub-col .hub-node::before,.hub-col .hub-node::after{display:none!important}
+  .hub-core{grid-column:1/-1;order:-1;margin-bottom:6px}
+  .hn{width:100%;padding:12px;gap:10px}
+}
+@media (max-width:600px){.grid,.patterns,.ops,.picks{grid-template-columns:1fr}.methods{grid-template-columns:1fr}.hn span{display:none}}
+</style>
+<!-- SITE:HEAD -->
+<link rel="icon" href="/datum/manufacturing/favicon.svg?v=3" type="image/svg+xml"><link rel="icon" href="/datum/manufacturing/favicon-32.png?v=3" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/datum/manufacturing/apple-touch-icon.png?v=3">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DATUM by SoluLab">
+<meta property="og:title" content="Manufacturing ERP Integrations: ERP, Accounting, Machines, CAD, CRM, EDI | DATUM by SoluLab">
+<meta property="og:description" content="DATUM connects to existing ERPs, accounting, PLCs and SCADA, CAD/PLM, LIMS, CRM, EDI, BI and identity providers. See integration methods, architecture and build your own integration plan.">
+<meta property="og:url" content="https://www.solulab.com/datum/manufacturing/integrations">
+<meta property="og:image" content="https://www.solulab.com/datum/manufacturing/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://www.solulab.com/datum/manufacturing/integrations">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/datum/manufacturing/assets/site.css">
+<script src="/datum/manufacturing/assets/config.js" defer></script>
+<script src="/datum/manufacturing/assets/site.js" defer></script>
+<!-- /SITE:HEAD -->
+</head>
+<body>
+<!-- SITE:HEADER -->
+<header class="dh" id="dh"><div class="dh-wrap"><a class="dh-logo" href="/datum/manufacturing/" aria-label="DATUM manufacturing ERP home"><img class="dh-mark" src="/datum/manufacturing/assets/img/datum-logo.svg" alt="" width="34" height="34"><span>DATUM<small>by SoluLab</small></span></a><nav class="dh-nav" id="dhNav" aria-label="Main"><div class="dh-item cur"><button class="dh-top" type="button" aria-expanded="false">Product</button><div class="dh-panel"><a href="/datum/manufacturing/product"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><div><b>Platform overview</b><span>Every module from order to cash, with AI built in</span></div></a><a href="/datum/manufacturing/use-cases"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg><div><b>Use cases</b><span>20 everyday plant and finance workflows</span></div></a><a href="/datum/manufacturing/interactive-demo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><div><b>Interactive demo</b><span>Explore a working DATUM workspace</span></div></a><a href="/datum/manufacturing/integrations" class="cur" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v5"/></svg><div><b>Integrations</b><span>Works with your ERP, accounting and machines</span></div></a></div></div><div class="dh-item"><button class="dh-top" type="button" aria-expanded="false">Industries</button><div class="dh-panel wide"><div class="dh-sub">Manufacturing segments</div><a href="/datum/manufacturing/industries#auto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3 17v-4l2-5h14l2 5v4"/><path d="M3 13h18"/></svg><div><b>Automotive components</b></div></a><a href="/datum/manufacturing/industries#machinery"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><div><b>Industrial machinery</b></div></a><a href="/datum/manufacturing/industries#metal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><div><b>Metal fabrication</b></div></a><a href="/datum/manufacturing/industries#plastics"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg><div><b>Plastics & packaging</b></div></a><a href="/datum/manufacturing/industries#electronics"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><div><b>Electrical & electronics</b></div></a><a href="/datum/manufacturing/industries#food"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19 13 11"/></svg><div><b>Food & beverage</b></div></a><a href="/datum/manufacturing/industries#chem"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7 15h10"/></svg><div><b>Chemicals & pharma</b></div></a><div class="dh-sub">Also browse by</div><a href="/datum/manufacturing/roles"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><div><b>By role</b><span>What DATUM gives each leader</span></div></a><a href="/datum/manufacturing/challenges"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><div><b>By business challenge</b><span>Margin, delays, shortages, downtime</span></div></a></div></div><div class="dh-item"><button class="dh-top" type="button" aria-expanded="false">Resources</button><div class="dh-panel"><a href="/datum/manufacturing/implementation-blueprints"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><div><b>Implementation blueprints</b><span>How DATUM is rolled out, step by step</span></div></a><a href="/datum/manufacturing/roi-calculator"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6.5h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18.5h8"/></svg><div><b>ROI calculator</b><span>Estimate savings and payback</span></div></a><a href="/datum/manufacturing/readiness-assessment"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><div><b>ERP readiness check</b><span>8 questions, instant score</span></div></a><a href="/datum/manufacturing/pricing"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg><div><b>Pricing & engagement</b><span>How projects are scoped and priced</span></div></a><a href="/datum/manufacturing/security"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><div><b>Security & trust</b><span>Data protection, access and AI controls</span></div></a><a href="/datum/manufacturing/faqs"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .5c0 2-2.5 2-2.5 4M12 17h.01"/></svg><div><b>FAQs</b><span>Answers to common questions</span></div></a><a href="/datum/manufacturing/brochure"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><div><b>Product brochure</b><span>A short overview to share with your team</span></div></a></div></div></nav><a class="dh-cta" href="/datum/manufacturing/book-a-demo?from=integrations" data-track="cta_header">Book a Demo</a><button class="dh-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="dhNav"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></header>
+<nav class="dh-crumbs" aria-label="Breadcrumb"><ol><li><a href="/datum/manufacturing/">Home</a></li><li><a href="/datum/manufacturing/product">Product</a></li><li aria-current="page">Integrations</li></ol></nav>
+<!-- /SITE:HEADER -->
+<main id="content">
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">DATUM by SoluLab · Integrations</span>
+    <h1>Keep your existing ERP. <em>Connect everything else.</em></h1>
+    <p>DATUM works alongside the ERP, accounting, machines and tools you already run, so nothing has to be ripped out.</p>
+  </div>
+</section>
+
+<section class="arch-sec" id="architecture" aria-labelledby="archH">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">How it fits</span><h2 id="archH">DATUM in the middle of the systems you already use</h2></div>
+    <div class="hub" role="img" aria-label="Diagram: DATUM in the centre, connected to your existing ERP, accounting, machines and IoT, CRM, BI and reporting, and suppliers and EDI">
+      <div class="hub-col l">
+        <div class="hub-node"><div class="hn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><div><b>Existing ERP</b><span>SAP, Oracle, Dynamics</span></div></div></div>
+        <div class="hub-node"><div class="hn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6.5h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18.5h8"/></svg><div><b>Accounting</b><span>Tally, QuickBooks, Xero, Sage</span></div></div></div>
+        <div class="hub-node"><div class="hn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><div><b>Machines & IoT</b><span>PLCs, SCADA, sensors, scales</span></div></div></div>
+      </div>
+      <div class="hub-core"><span class="mark" aria-hidden="true">D</span><b>DATUM</b><span>ERP core · AI layer · dashboards · assistant</span></div>
+      <div class="hub-col r">
+        <div class="hub-node"><div class="hn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><div><b>CRM</b><span>Salesforce, HubSpot, Zoho</span></div></div></div>
+        <div class="hub-node"><div class="hn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 20v-6M11 20V9M16 20v-9M21 20V5"/></svg><div><b>BI & reporting</b><span>Power BI, Tableau, warehouses</span></div></div></div>
+        <div class="hub-node"><div class="hn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg><div><b>Suppliers / EDI</b><span>X12, EDIFACT, portals</span></div></div></div>
+      </div>
+    </div>
+    <p class="hub-cap">Connected through APIs, webhooks, EDI, file and database sync, and an edge gateway for machines.</p>
+  </div>
+</section>
+
+<section id="catalogue">
+  <div class="wrap">
+    <span class="eyebrow">Integration catalogue</span>
+    <h2>Systems manufacturers connect to DATUM</h2>
+    <p class="lead">Search or filter by category. <b>Each integration is confirmed during scoping.</b></p>
+    <div class="cat-tools"><label class="search"><span style="position:absolute;left:-9999px">Search integrations</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search, e.g. Tally, OPC-UA, Salesforce, scales" maxlength="60"></label></div>
+    <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+    <div id="grid" aria-live="polite"></div>
+    <p class="cat-note">Tags show the integration method and direction: <span class="tag dir">⇄</span> two-way, <span class="tag dir">→ DATUM</span> into DATUM, <span class="tag dir">DATUM →</span> out of DATUM. Product names are trademarks of their owners and are listed to show compatibility, not partnership. Exact connectors, versions and scope are confirmed during scoping.</p>
+
+    <details class="more" id="plan"><summary>Build your integration plan (optional)</summary><div class="more-in">
+      <p class="cat-note" style="margin:0 0 14px">Tick the systems you run. Your list and suggested pattern are attached when you book a demo.</p>
+      <div class="plan">
+        <div id="picks"></div>
+        <aside class="stack" aria-live="polite"><h3>My integration plan</h3><div id="stackBody"></div></aside>
+      </div>
+    </div></details>
+
+    <details class="more" id="patterns"><summary>Four ways DATUM fits into your landscape</summary><div class="more-in">
+      <div class="patterns">
+        <div class="pt"><div class="n">PATTERN 1</div><h3>AI layer over your ERP</h3><p>Keep SAP, Oracle, Dynamics or Tally as the system of record. DATUM reads the data and adds dashboards, alerts and the assistant.</p><div class="ex">Best for: a modern ERP you want to keep</div></div>
+        <div class="pt"><div class="n">PATTERN 2</div><h3>Coexist & extend</h3><p>Run DATUM for manufacturing (planning, shop floor, quality) while finance stays in your accounting system, synced both ways.</p><div class="ex">Best for: strong accounting, weak operations tools</div></div>
+        <div class="pt"><div class="n">PATTERN 3</div><h3>Full replacement</h3><p>Move to DATUM as your complete ERP, phase by phase, retiring spreadsheets and legacy tools.</p><div class="ex">Best for: spreadsheets or an ageing ERP</div></div>
+        <div class="pt"><div class="n">PATTERN 4</div><h3>Connect the shop floor</h3><p>Add machine counts, stops, weights and test results directly from equipment, with any of the patterns above.</p><div class="ex">Best for: accurate OEE and less manual entry</div></div>
+      </div>
+    </div></details>
+
+    <details class="more" id="delivery"><summary>How integrations are planned, built and monitored</summary><div class="more-in">
+      <div class="steps">
+        <div class="step"><span class="n">1</span><div><b>Map systems and data flows</b><p>Which system owns which data, what moves where, how often and in which direction.</p></div></div>
+        <div class="step"><span class="n">2</span><div><b>Choose the method per system</b><p>APIs where available, EDI for trading partners, gateways for machines, secure file or database sync for legacy tools.</p></div></div>
+        <div class="step"><span class="n">3</span><div><b>Build and test with real data</b><p>Field mapping, validation rules and end-to-end tests on a copy of your data before cutover.</p></div></div>
+        <div class="step"><span class="n">4</span><div><b>Cut over in phases</b><p>Run in parallel where needed, switch over by plant or module, and retire manual re-keying.</p></div></div>
+        <div class="step"><span class="n">5</span><div><b>Monitor and support</b><p>Integrations are logged and monitored, with alerts and agreed support terms after go-live.</p></div></div>
+      </div>
+      <ul class="ops">
+        <li><b>Retries and queues</b> so a temporary outage doesn't lose transactions</li>
+        <li><b>Integration logs</b> showing each message, status and error</li>
+        <li><b>Alerts</b> to IT when a sync fails or data looks wrong</li>
+        <li><b>Validation rules</b> that stop bad data at the boundary</li>
+        <li><b>Scoped API keys</b> limited to what each integration needs</li>
+        <li><b>Documented APIs</b> on an open-source core, so your team can extend them</li>
+      </ul>
+      <div class="methods">
+        <div class="mt"><b>REST API & webhooks</b><span>Modern ERPs, CRM, e-commerce and SaaS tools</span></div>
+        <div class="mt"><b>EDI & portals</b><span>Customer schedules, ASNs, invoices (X12, EDIFACT)</span></div>
+        <div class="mt"><b>OPC-UA, MQTT, Modbus</b><span>PLCs, SCADA, sensors through an edge gateway</span></div>
+        <div class="mt"><b>File & database sync</b><span>Legacy systems, scheduled CSV/XML or DB views</span></div>
+      </div>
+    </div></details>
+  </div>
+</section>
+
+<section class="cta-band" id="book"><div class="cb-in">
+  <div><span class="cb-eyebrow">Integration review</span><h2>Show us your stack. We'll show you how DATUM connects.</h2>
+  <p>In a personalised session, our manufacturing ERP specialists cover your biggest margin, production and inventory challenges, the DATUM workflows for your segment, where you could save, and a recommended way to implement.</p></div>
+  <div class="cb-act"><a class="cb-btn" href="/datum/manufacturing/book-a-demo?from=integrations" data-track="cta_band">Book a Demo <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <ul><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>30 minutes</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>No obligation</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>Personalised to your business</li></ul></div>
+</div></section>
+
+<section id="faq" style="background:var(--bg)">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">Questions</span><h2>About integrations</h2></div>
+    <div class="faq">
+      <details><summary>Do we have to replace our current ERP?</summary><p>No. DATUM can run as an AI and visibility layer over your existing ERP, or handle manufacturing while finance stays where it is. Full replacement is one option, not a requirement.</p></details>
+      <details><summary>Our system isn't in the catalogue. Can you still connect it?</summary><p>Usually, yes. Systems with an API, database access, file export or EDI can be connected, and scheduled file or database sync is a reliable fallback for older systems. Mention it when you book.</p></details>
+      <details><summary>Do machines need to be replaced to connect them?</summary><p>No. Most PLCs and controllers can be read through OPC-UA, Modbus or vendor drivers via an edge gateway. Older machines can use simple counters or sensors.</p></details>
+      <details><summary>Who maintains integrations after go-live?</summary><p>That is agreed upfront. Options range from full SoluLab support to handing over to your IT team, with documentation, monitoring and training either way.</p></details>
+      <details><summary>Is data secure in transit?</summary><p>Integrations use encrypted connections and scoped credentials, and exchanges are logged. The <a class="tlink" style="min-height:0" href="/datum/manufacturing/security">Security & trust</a> page covers the full security model.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+<!-- SITE:FOOTER -->
+<footer class="df"><div class="df-in">
+  <div class="df-grid">
+    <div class="df-brand">
+      <a class="dh-logo" href="/datum/manufacturing/"><img class="dh-mark" src="/datum/manufacturing/assets/img/datum-logo.svg" alt="" width="34" height="34"><span>DATUM<small>by SoluLab</small></span></a>
+      <p>AI-powered manufacturing ERP, built and delivered by SoluLab. Rated 4.9/5 on Clutch from 55 client reviews.</p>
+      <div class="df-soc">
+        <a href="https://www.linkedin.com/company/solulab" target="_blank" rel="noopener" aria-label="SoluLab on LinkedIn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7h.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a>
+        <a href="https://clutch.co/profile/solulab" target="_blank" rel="noopener" aria-label="SoluLab reviews on Clutch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></a>
+        <a href="mailto:sales@solulab.com" aria-label="Email SoluLab sales"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+      </div>
+    </div>
+    <div><h4>Product</h4><ul><li><a href="/datum/manufacturing/product">Platform overview</a></li><li><a href="/datum/manufacturing/use-cases">Use cases</a></li><li><a href="/datum/manufacturing/interactive-demo">Interactive demo</a></li><li><a href="/datum/manufacturing/integrations">Integrations</a></li><li><a href="/datum/manufacturing/book-a-demo?from=integrations">Book a demo</a></li></ul></div>
+    <div><h4>Industries</h4><ul><li><a href="/datum/manufacturing/industries#auto">Automotive components</a></li><li><a href="/datum/manufacturing/industries#machinery">Industrial machinery</a></li><li><a href="/datum/manufacturing/industries#metal">Metal fabrication</a></li><li><a href="/datum/manufacturing/industries#plastics">Plastics & packaging</a></li><li><a href="/datum/manufacturing/industries#electronics">Electrical & electronics</a></li><li><a href="/datum/manufacturing/roles">By role</a></li><li><a href="/datum/manufacturing/challenges">By challenge</a></li></ul></div>
+    <div><h4>Resources</h4><ul><li><a href="/datum/manufacturing/implementation-blueprints">Implementation blueprints</a></li><li><a href="/datum/manufacturing/roi-calculator">ROI calculator</a></li><li><a href="/datum/manufacturing/readiness-assessment">ERP readiness check</a></li><li><a href="/datum/manufacturing/pricing">Pricing & engagement</a></li><li><a href="/datum/manufacturing/security">Security & trust</a></li><li><a href="/datum/manufacturing/faqs">FAQs</a></li><li><a href="/datum/manufacturing/brochure">Product brochure</a></li></ul></div>
+  </div>
+  <div class="df-bottom">
+    <span>© 2026 SoluLab. All rights reserved. DATUM is a SoluLab product built on the open-source ERPNext framework.</span>
+    <span><a href="https://www.solulab.com/" target="_blank" rel="noopener">solulab.com</a> · <a href="https://www.solulab.com/about-us/" target="_blank" rel="noopener">About SoluLab</a> · <a href="https://www.solulab.com/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a> · <a href="mailto:sales@solulab.com">sales@solulab.com</a> · <a href="tel:+14244049371">+1 424 404 9371</a></span>
+  </div>
+</div></footer>
+<div class="dm-cta"><a href="/datum/manufacturing/book-a-demo?from=integrations" data-track="cta_mobile_bar">Book a Demo</a></div>
+<!-- /SITE:FOOTER -->
+<script>
+const CATS={erp:'ERP',acc:'Accounting',shop:'Machines & shop floor',crm:'CRM',bi:'Business intelligence',other:'Other'};
+// [id, name, category, description, methods[], direction, sub-label for "Other"]
+const INT=[
+ ['sap','SAP ECC / S/4HANA','erp','Read orders, stock and financials for the AI layer, or sync master data when DATUM runs manufacturing.',['API','DB'],'both'],
+ ['oracle','Oracle EBS / NetSuite','erp','Sync items, orders, inventory and GL postings with Oracle systems.',['API'],'both'],
+ ['dynamics','Microsoft Dynamics 365','erp','Exchange master data, orders and financial postings with Business Central or F&O.',['API'],'both'],
+ ['tally','Tally Prime','acc','Push invoices, purchases and stock journals to Tally; pull ledgers and balances.',['API','File'],'both'],
+ ['qb','QuickBooks / Xero','acc','Sync invoices, bills, payments and chart of accounts with cloud accounting.',['API'],'both'],
+ ['sage','Sage / Zoho Books','acc','Post sales, purchases and journals to existing accounting.',['API','File'],'both'],
+ ['plc','PLCs (Siemens, Rockwell, Mitsubishi…)','shop','Machine counts, cycle times, states and alarms for OEE and downtime.',['OPC-UA','Modbus'],'in'],
+ ['scada','SCADA / HMI & historians','shop','Process values, batch parameters and events from SCADA or historians.',['OPC-UA','DB'],'in'],
+ ['mes','MES','shop','Send work orders to MES and receive output, scrap and labour bookings.',['API','DB'],'both'],
+ ['iot','IoT sensors & gateways','shop','Temperature, vibration, energy and counters via MQTT-based gateways.',['MQTT'],'in'],
+ ['scale','Weighing scales','shop','Capture weights directly into receipts, batches and dispatches.',['Serial','API'],'in'],
+ ['scan','Barcode & RFID scanners','shop','Scan items, lots and locations on mobiles and handhelds.',['Native'],'in'],
+ ['label','Label printers (Zebra and others)','shop','Print item, lot, pallet and shipping labels from DATUM.',['ZPL','Native'],'out'],
+ ['sf','Salesforce','crm','Sync accounts, opportunities, quotes and order status with sales.',['API'],'both'],
+ ['hubspot','HubSpot','crm','Pass won deals into sales orders and share order status back.',['API'],'both'],
+ ['zohocrm','Zoho CRM','crm','Sync customers, quotes and orders with Zoho CRM.',['API'],'both'],
+ ['pbi','Power BI / Tableau','bi','Feed curated manufacturing data into existing BI dashboards.',['API','DB'],'out'],
+ ['dw','Data warehouse (Snowflake, BigQuery)','bi','Scheduled exports of ERP data to your warehouse or lake.',['DB','File'],'out'],
+ ['excel','Excel & Google Sheets','bi','Import and export data, and connect live reports to spreadsheets.',['File','API'],'both'],
+ ['edi','Customer EDI (X12, EDIFACT)','other','Receive orders and schedules; send ASNs and invoices.',['EDI'],'both','Suppliers & customers'],
+ ['portal','Customer & supplier portals','other','Exchange forecasts, POs and confirmations with OEM and supplier portals.',['API','File'],'both','Suppliers & customers'],
+ ['einv','e-Invoicing & tax portals','other','Generate e-invoices and e-way bills where required, e.g. India GST.',['API'],'out','Suppliers & customers'],
+ ['solid','SolidWorks PDM','other','Bring released BOMs and drawings into DATUM as items and BOMs.',['API','File'],'in','Engineering'],
+ ['autodesk','Autodesk Vault / Inventor','other','Import engineering BOMs and item properties on release.',['API','File'],'in','Engineering'],
+ ['plm','Teamcenter / Windchill','other','Sync parts, BOM revisions and engineering changes from PLM.',['API'],'in','Engineering'],
+ ['lims','LIMS','other','Send samples and receive test results for QC release.',['API','File'],'both','Quality & lab'],
+ ['cmm','CMM & digital gauges','other','Import measurement results into inspection records.',['File','Serial'],'in','Quality & lab'],
+ ['carrier','Shipping carriers','other','Book shipments, print labels and track deliveries.',['API'],'both','Logistics'],
+ ['wms','Warehouse management (WMS)','other','Sync stock, picks and receipts with a third-party WMS.',['API'],'both','Logistics'],
+ ['shopify','E-commerce (Shopify, WooCommerce)','other','Bring web orders into DATUM and update stock availability.',['API'],'both','Logistics'],
+ ['hrms','HRMS & payroll','other','Share employees, shifts and labour costs with HR and payroll.',['API','Native'],'both','HR'],
+ ['bio','Time & attendance / biometrics','other','Import attendance and shift data for labour costing.',['API','File'],'in','HR'],
+ ['sso','Microsoft Entra ID / Google SSO','other','Single sign-on and user provisioning from your identity provider.',['SSO'],'in','Identity'],
+ ['teams','Microsoft Teams / Slack','other','Deliver alerts and approvals to the channels your team already uses.',['Webhook'],'out','Collaboration'],
+ ['msg','Email, SMS & WhatsApp','other','Send notifications, documents and alerts to staff, customers and suppliers.',['API'],'out','Collaboration']
+];
+const DIR={both:'⇄',in:'→ DATUM',out:'DATUM →'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byId=id=>INT.find(i=>i[0]===id);
+let cat='all',stack=[];
+
+// Catalogue
+function renderChips(){
+  const counts={};INT.forEach(i=>counts[i[2]]=(counts[i[2]]||0)+1);
+  $('chips').innerHTML=`<button type="button" class="chip ${cat==='all'?'on':''}" data-c="all" aria-pressed="${cat==='all'}">All<small>${INT.length}</small></button>`+
+    Object.entries(CATS).map(([k,v])=>`<button type="button" class="chip ${cat===k?'on':''}" data-c="${k}" aria-pressed="${cat===k}">${esc(v)}<small>${counts[k]||0}</small></button>`).join('');
+  document.querySelectorAll('#chips .chip').forEach(b=>b.addEventListener('click',()=>{cat=b.dataset.c;renderChips();renderGrid()}));
+}
+function card(i){
+  return `<div class="icard"><div class="top"><b>${esc(i[1])}</b>${i[6]?`<span class="sub">${esc(i[6])}</span>`:''}</div><p>${esc(i[3])}</p>
+    <div class="tags">${i[4].map(m=>`<span class="tag">${esc(m)}</span>`).join('')}<span class="tag dir">${DIR[i[5]]}</span></div></div>`;
+}
+function renderGrid(){
+  const q=$('q').value.trim().toLowerCase();
+  const list=INT.filter(i=>(cat==='all'||i[2]===cat)&&(!q||[i[1],CATS[i[2]],i[6]||'',i[3],i[4].join(' ')].join(' ').toLowerCase().includes(q)));
+  if(!list.length){$('grid').innerHTML=`<div class="empty">No match for "${esc(q)}". Systems with an API, file export or database access can usually still be connected; mention it when you book.</div>`;return}
+  $('grid').innerHTML=Object.keys(CATS).filter(k=>list.some(i=>i[2]===k)).map(k=>{const items=list.filter(i=>i[2]===k);
+    return `<div class="cgrp"><h3>${esc(CATS[k])} <small>${items.length}</small></h3><div class="grid">${items.map(card).join('')}</div></div>`}).join('');
+}
+$('q').addEventListener('input',renderGrid);
+
+// Optional plan builder
+function renderPicks(){
+  $('picks').innerHTML=Object.entries(CATS).map(([k,v])=>`<div class="pgrp"><h4>${esc(v)}</h4><div class="picks">${INT.filter(i=>i[2]===k).map(i=>`<label class="${stack.includes(i[0])?'on':''}"><input type="checkbox" value="${i[0]}" ${stack.includes(i[0])?'checked':''}>${esc(i[1])}</label>`).join('')}</div></div>`).join('');
+  document.querySelectorAll('#picks input').forEach(c=>c.addEventListener('change',()=>{
+    stack=c.checked?stack.concat(c.value):stack.filter(x=>x!==c.value);
+    c.parentElement.classList.toggle('on',c.checked);renderStack();
+  }));
+}
+function suggestPattern(){
+  const has=c=>stack.some(id=>byId(id)[2]===c);
+  if(stack.some(id=>['sap','oracle','dynamics'].includes(id)))return 'AI layer over your ERP';
+  if(has('acc'))return 'Coexist & extend';
+  if(has('shop')&&stack.length<=3)return 'Connect the shop floor';
+  return stack.length?'Full replacement':'Not sure yet';
+}
+function renderStack(){
+  const items=stack.map(byId);
+  if(!items.length){
+    $('stackBody').innerHTML='<div class="stack-empty">Tick the systems you run to build your plan.</div>';
+  }else{
+    const two=items.filter(i=>i[5]==='both').length,cats=new Set(items.map(i=>i[2])).size;
+    $('stackBody').innerHTML=`<div class="stack-sum"><div><b>${items.length}</b><span>systems</span></div><div><b>${cats}</b><span>categories</span></div><div><b>${two}</b><span>two-way syncs</span></div><div><b style="font-size:13.5px;line-height:1.3">${esc(suggestPattern())}</b><span>suggested pattern</span></div></div>
+      <p class="stack-list">${items.map(i=>esc(i[1])).join(', ')}</p>
+      <a class="tlink" href="#book">Attached to your demo request ↓</a> <button type="button" class="tlink clr" id="clearStack">Clear</button>`;
+    $('clearStack').addEventListener('click',()=>{stack=[];renderPicks();renderStack()});
+  }
+  setCtx(items);
+}
+// Pass the plan to every booking link on the page (keeps parameters added by site.js)
+function setCtx(items){
+  const ctx=items.length?(`Integration plan (${items.length} systems, suggested pattern: ${suggestPattern()}): `+items.map(i=>i[1]).join(', ')).slice(0,300):'';
+  document.querySelectorAll('a[href*="book-a-demo"]').forEach(a=>{
+    try{const u=new URL(a.getAttribute('href'),location.href);if(ctx)u.searchParams.set('ctx',ctx);else u.searchParams.delete('ctx');a.setAttribute('href',u.pathname+u.search+u.hash)}catch(e){}
+  });
+}
+function openFromHash(){
+  const h=location.hash.slice(1);
+  if(['plan','patterns','delivery'].includes(h)){const d=$(h);d.open=true;setTimeout(()=>d.scrollIntoView({block:'start'}),60)}
+}
+window.addEventListener('hashchange',openFromHash);
+
+// Deep link: ?stack=sap,plc,tally preselects systems and opens the plan
+(function(){
+  const s=new URLSearchParams(location.search).get('stack');
+  if(s)stack=s.split(',').filter(id=>INT.some(i=>i[0]===id)).slice(0,40);
+  renderChips();renderGrid();renderPicks();renderStack();
+  if(stack.length)$('plan').open=true;
+  openFromHash();
+})();
+</script>
+</body>
+</html>

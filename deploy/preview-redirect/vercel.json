@@ -1,0 +1,270 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "https://www.solulab.com/datum/manufacturing/",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-Homepage-v3.html",
+      "destination": "https://www.solulab.com/datum/manufacturing/",
+      "permanent": true
+    },
+    {
+      "source": "/home",
+      "destination": "https://www.solulab.com/datum/manufacturing/",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "https://www.solulab.com/datum/manufacturing/",
+      "permanent": true
+    },
+    {
+      "source": "/index",
+      "destination": "https://www.solulab.com/datum/manufacturing/",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-Capabilities.html",
+      "destination": "https://www.solulab.com/datum/manufacturing/product",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-Use-Cases-v3.html",
+      "destination": "https://www.solulab.com/datum/manufacturing/use-cases",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-Interactive-Demo.html",
+      "destination": "https://www.solulab.com/datum/manufacturing/interactive-demo",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-Integrations.html",
+      "destination": "https://www.solulab.com/datum/manufacturing/integrations",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-Solutions-by-Segment.html",
+      "destination": "https://www.solulab.com/datum/manufacturing/industries",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-Solutions-by-Role.html",
+      "destination": "https://www.solulab.com/datum/manufacturing/roles",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-Solutions-by-Challenge.html",
+      "destination": "https://www.solulab.com/datum/manufacturing/challenges",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-Case-Studies.html",
+      "destination": "https://www.solulab.com/datum/manufacturing/implementation-blueprints",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies",
+      "destination": "https://www.solulab.com/datum/manufacturing/implementation-blueprints",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-ROI-Calculator.html",
+      "destination": "https://www.solulab.com/datum/manufacturing/roi-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-ERP-Readiness-Assessment.html",
+      "destination": "https://www.solulab.com/datum/manufacturing/readiness-assessment",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-Pricing-Engagement.html",
+      "destination": "https://www.solulab.com/datum/manufacturing/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-Security-Trust.html",
+      "destination": "https://www.solulab.com/datum/manufacturing/security",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-FAQs.html",
+      "destination": "https://www.solulab.com/datum/manufacturing/faqs",
+      "permanent": true
+    },
+    {
+      "source": "/DATUM-Manufacturing-Brochure.html",
+      "destination": "https://www.solulab.com/datum/manufacturing/brochure",
+      "permanent": true
+    },
+    {
+      "source": "/pages",
+      "destination": "https://www.solulab.com/datum/manufacturing/",
+      "permanent": true
+    },
+    {
+      "source": "/pages.html",
+      "destination": "https://www.solulab.com/datum/manufacturing/",
+      "permanent": true
+    },
+    {
+      "source": "/product",
+      "destination": "https://www.solulab.com/datum/manufacturing/product",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "destination": "https://www.solulab.com/datum/manufacturing/product",
+      "permanent": true
+    },
+    {
+      "source": "/use-cases",
+      "destination": "https://www.solulab.com/datum/manufacturing/use-cases",
+      "permanent": true
+    },
+    {
+      "source": "/use-cases.html",
+      "destination": "https://www.solulab.com/datum/manufacturing/use-cases",
+      "permanent": true
+    },
+    {
+      "source": "/interactive-demo",
+      "destination": "https://www.solulab.com/datum/manufacturing/interactive-demo",
+      "permanent": true
+    },
+    {
+      "source": "/interactive-demo.html",
+      "destination": "https://www.solulab.com/datum/manufacturing/interactive-demo",
+      "permanent": true
+    },
+    {
+      "source": "/integrations",
+      "destination": "https://www.solulab.com/datum/manufacturing/integrations",
+      "permanent": true
+    },
+    {
+      "source": "/integrations.html",
+      "destination": "https://www.solulab.com/datum/manufacturing/integrations",
+      "permanent": true
+    },
+    {
+      "source": "/industries",
+      "destination": "https://www.solulab.com/datum/manufacturing/industries",
+      "permanent": true
+    },
+    {
+      "source": "/industries.html",
+      "destination": "https://www.solulab.com/datum/manufacturing/industries",
+      "permanent": true
+    },
+    {
+      "source": "/roles",
+      "destination": "https://www.solulab.com/datum/manufacturing/roles",
+      "permanent": true
+    },
+    {
+      "source": "/roles.html",
+      "destination": "https://www.solulab.com/datum/manufacturing/roles",
+      "permanent": true
+    },
+    {
+      "source": "/challenges",
+      "destination": "https://www.solulab.com/datum/manufacturing/challenges",
+      "permanent": true
+    },
+    {
+      "source": "/challenges.html",
+      "destination": "https://www.solulab.com/datum/manufacturing/challenges",
+      "permanent": true
+    },
+    {
+      "source": "/implementation-blueprints",
+      "destination": "https://www.solulab.com/datum/manufacturing/implementation-blueprints",
+      "permanent": true
+    },
+    {
+      "source": "/implementation-blueprints.html",
+      "destination": "https://www.solulab.com/datum/manufacturing/implementation-blueprints",
+      "permanent": true
+    },
+    {
+      "source": "/roi-calculator",
+      "destination": "https://www.solulab.com/datum/manufacturing/roi-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/roi-calculator.html",
+      "destination": "https://www.solulab.com/datum/manufacturing/roi-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/readiness-assessment",
+      "destination": "https://www.solulab.com/datum/manufacturing/readiness-assessment",
+      "permanent": true
+    },
+    {
+      "source": "/readiness-assessment.html",
+      "destination": "https://www.solulab.com/datum/manufacturing/readiness-assessment",
+      "permanent": true
+    },
+    {
+      "source": "/pricing",
+      "destination": "https://www.solulab.com/datum/manufacturing/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/pricing.html",
+      "destination": "https://www.solulab.com/datum/manufacturing/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/security",
+      "destination": "https://www.solulab.com/datum/manufacturing/security",
+      "permanent": true
+    },
+    {
+      "source": "/security.html",
+      "destination": "https://www.solulab.com/datum/manufacturing/security",
+      "permanent": true
+    },
+    {
+      "source": "/faqs",
+      "destination": "https://www.solulab.com/datum/manufacturing/faqs",
+      "permanent": true
+    },
+    {
+      "source": "/faqs.html",
+      "destination": "https://www.solulab.com/datum/manufacturing/faqs",
+      "permanent": true
+    },
+    {
+      "source": "/brochure",
+      "destination": "https://www.solulab.com/datum/manufacturing/brochure",
+      "permanent": true
+    },
+    {
+      "source": "/brochure.html",
+      "destination": "https://www.solulab.com/datum/manufacturing/brochure",
+      "permanent": true
+    },
+    {
+      "source": "/book-a-demo",
+      "destination": "https://www.solulab.com/datum/manufacturing/book-a-demo",
+      "permanent": true
+    },
+    {
+      "source": "/book-a-demo.html",
+      "destination": "https://www.solulab.com/datum/manufacturing/book-a-demo",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "destination": "https://www.solulab.com/datum/manufacturing/:path*",
+      "permanent": true
+    }
+  ]
+}

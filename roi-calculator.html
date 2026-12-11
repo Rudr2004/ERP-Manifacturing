@@ -7,13 +7,13 @@
 <meta name="description" content="Estimate annual savings, one-time inventory cash release and payback of an AI-powered manufacturing ERP, with transparent, adjustable assumptions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
   --navy:#14233C; --navy-2:#1E3254; --navy-3:#2A4270;
   --red:#C52242; --red-d:#A31B37; --red-soft:#FBE9ED;
   --bg:#F6F7FA; --white:#FFFFFF; --line:#E2E6EE; --line-2:#EEF1F6;
-  --ink:#14233C; --muted:#5B6678; --muted-2:#8A93A3;
+  --ink:#14233C; --muted:#5B6678; --muted-2:#667085;
   --radius:14px; --shadow:0 10px 30px rgba(20,35,60,.08); --shadow-lg:0 24px 60px rgba(20,35,60,.16);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -158,7 +158,7 @@ section{padding:88px 0}
   #printReport .pr-top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #14233C;padding-bottom:10px;margin-bottom:16px}
   #printReport .pr-logo{font-size:20px;font-weight:800}
   #printReport .pr-logo small{font-size:11px;font-weight:600;color:#5B6678;margin-left:6px}
-  #printReport h1{font-size:22px;margin:0 0 4px}
+  #printReport .pr-title{font-size:22px;margin:0 0 4px}
   #printReport h2{font-size:14px;margin:18px 0 6px;text-transform:uppercase;letter-spacing:.06em;color:#C52242}
   #printReport .pr-sub{color:#5B6678;margin-bottom:12px}
   #printReport .pr-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -182,14 +182,14 @@ section{padding:88px 0}
 <meta property="og:site_name" content="DATUM by SoluLab">
 <meta property="og:title" content="Manufacturing ERP ROI Calculator | DATUM by SoluLab">
 <meta property="og:description" content="Estimate annual savings, one-time inventory cash release and payback of an AI-powered manufacturing ERP, with transparent, adjustable assumptions.">
-<meta property="og:url" content="https://erpmanifacturing.vercel.app/roi-calculator">
-<meta property="og:image" content="https://erpmanifacturing.vercel.app/assets/img/og-image.png">
+<meta property="og:url" content="https://www.solulab.com/datum/manufacturing/roi-calculator">
+<meta property="og:image" content="https://www.solulab.com/datum/manufacturing/assets/img/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<link rel="canonical" href="https://erpmanifacturing.vercel.app/roi-calculator">
+<link rel="canonical" href="https://www.solulab.com/datum/manufacturing/roi-calculator">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/site.css">
-<script src="/assets/config.js"></script>
+<script src="/assets/config.js" defer></script>
 <script src="/assets/site.js" defer></script>
 <!-- /SITE:HEAD -->
 </head>
@@ -198,6 +198,7 @@ section{padding:88px 0}
 <header class="dh" id="dh"><div class="dh-wrap"><a class="dh-logo" href="/" aria-label="DATUM manufacturing ERP home"><img class="dh-mark" src="/assets/img/datum-logo.svg" alt="" width="34" height="34"><span>DATUM<small>by SoluLab</small></span></a><nav class="dh-nav" id="dhNav" aria-label="Main"><div class="dh-item"><button class="dh-top" type="button" aria-expanded="false">Product</button><div class="dh-panel"><a href="/product"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><div><b>Platform overview</b><span>Every module from order to cash, with AI built in</span></div></a><a href="/use-cases"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg><div><b>Use cases</b><span>20 everyday plant and finance workflows</span></div></a><a href="/interactive-demo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><div><b>Interactive demo</b><span>Explore a working DATUM workspace</span></div></a><a href="/integrations"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v5"/></svg><div><b>Integrations</b><span>Works with your ERP, accounting and machines</span></div></a></div></div><div class="dh-item"><button class="dh-top" type="button" aria-expanded="false">Industries</button><div class="dh-panel wide"><div class="dh-sub">Manufacturing segments</div><a href="/industries#auto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3 17v-4l2-5h14l2 5v4"/><path d="M3 13h18"/></svg><div><b>Automotive components</b></div></a><a href="/industries#machinery"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><div><b>Industrial machinery</b></div></a><a href="/industries#metal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><div><b>Metal fabrication</b></div></a><a href="/industries#plastics"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg><div><b>Plastics & packaging</b></div></a><a href="/industries#electronics"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><div><b>Electrical & electronics</b></div></a><a href="/industries#food"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19 13 11"/></svg><div><b>Food & beverage</b></div></a><a href="/industries#chem"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7 15h10"/></svg><div><b>Chemicals & pharma</b></div></a><div class="dh-sub">Also browse by</div><a href="/roles"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><div><b>By role</b><span>What DATUM gives each leader</span></div></a><a href="/challenges"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><div><b>By business challenge</b><span>Margin, delays, shortages, downtime</span></div></a></div></div><div class="dh-item cur"><button class="dh-top" type="button" aria-expanded="false">Resources</button><div class="dh-panel"><a href="/implementation-blueprints"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><div><b>Implementation blueprints</b><span>How DATUM is rolled out, step by step</span></div></a><a href="/roi-calculator" class="cur" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6.5h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18.5h8"/></svg><div><b>ROI calculator</b><span>Estimate savings and payback</span></div></a><a href="/readiness-assessment"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><div><b>ERP readiness check</b><span>8 questions, instant score</span></div></a><a href="/pricing"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg><div><b>Pricing & engagement</b><span>How projects are scoped and priced</span></div></a><a href="/security"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><div><b>Security & trust</b><span>Data protection, access and AI controls</span></div></a><a href="/faqs"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .5c0 2-2.5 2-2.5 4M12 17h.01"/></svg><div><b>FAQs</b><span>Answers to common questions</span></div></a><a href="/brochure"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><div><b>Product brochure</b><span>A short overview to share with your team</span></div></a></div></div></nav><a class="dh-cta" href="/book-a-demo?from=roi" data-track="cta_header">Book a Demo</a><button class="dh-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="dhNav"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></header>
 <nav class="dh-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/implementation-blueprints">Resources</a></li><li aria-current="page">ROI calculator</li></ol></nav>
 <!-- /SITE:HEADER -->
+<main id="content">
 
 <section class="hero">
   <div class="wrap">
@@ -286,6 +287,7 @@ section{padding:88px 0}
       <div class="more-in">
         <ul class="method-list">
           <li><b>Annual savings</b> are recurring: the sum of the six levers below at full run-rate.</li>
+          <li><b>No double counting:</b> scrap savings are subtracted from margin recovery, because part of the margin gap is scrap.</li>
           <li><b>Inventory cash release</b> happens once, when stock comes down. It is never added to annual savings; only the carrying cost saved on that stock counts each year.</li>
           <li><b>Payback</b> counts months until recurring savings, net of annual running cost and ramped up as modules go live, cover the implementation investment.</li>
           <li>Simple mode uses the advanced-mode values for everything else; open Advanced mode to change them.</li>
@@ -298,9 +300,9 @@ section{padding:88px 0}
 
 <section class="cta-band" id="book"><div class="cb-in">
   <div><span class="cb-eyebrow">ROI review</span><h2>Turn this estimate into a business case your board will sign.</h2>
-  <p>A 30-minute session with a manufacturing specialist, focused on your industry, plants and challenges.</p></div>
+  <p>In a personalised session, our manufacturing ERP specialists cover your biggest margin, production and inventory challenges, the DATUM workflows for your segment, where you could save, and a recommended way to implement.</p></div>
   <div class="cb-act"><a class="cb-btn" id="bookBtn" href="/book-a-demo?from=roi" data-track="cta_band">Book a Demo <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-  <ul><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>No obligation</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>30 minutes</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>Manufacturing specialist</li></ul></div>
+  <ul><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>30 minutes</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>No obligation</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>Personalised to your business</li></ul></div>
 </div></section>
 
 <section id="faq" style="background:var(--bg)">
@@ -319,6 +321,7 @@ section{padding:88px 0}
 <div class="toast" id="toast"></div>
 <div id="printReport" aria-hidden="true"></div>
 
+</main>
 <!-- SITE:FOOTER -->
 <footer class="df"><div class="df-in">
   <div class="df-grid">
@@ -388,9 +391,11 @@ function compute(I,f){
   const gap=Math.max(0,I.tgm-I.gm)/100;
   const L=[];
   // --- Recurring annual savings (profit improvement), one entry per lever ---
-  L.push({k:'margin',name:'Margin recovery',desc:'Costing, pricing and margin alerts',v:R*gap*f.gap});
   // Scrap input is a % of revenue (simple mode), so the baseline cost is revenue x scrap %.
-  L.push({k:'scrap',name:'Scrap & rework',desc:'Quality tracking and root cause',v:R*(I.scrap/100)*f.scrap});
+  const scrapV=R*(I.scrap/100)*f.scrap;
+  // Part of the margin gap is scrap, so the scrap saving is taken out of margin recovery to avoid counting it twice.
+  L.push({k:'margin',name:'Margin recovery',desc:'Costing, pricing and margin alerts',v:Math.max(0,R*gap*f.gap-scrapV)});
+  L.push({k:'scrap',name:'Scrap & rework',desc:'Quality tracking and root cause',v:scrapV});
   const oeeUp=I.oee>0?clamp((85-I.oee)*f.oeeK,0,f.oeeCap):0;
   const capPct=I.oee>0?oeeUp/I.oee:0;   // guard: OEE 0 would divide by zero
   L.push({k:'oee',name:'Capacity from OEE',desc:`+${oeeUp.toFixed(1)} pts OEE, ${I.ramp}% sold`,v:R*capPct*(I.ramp/100)*gm});
@@ -505,7 +510,7 @@ function buildReport(){
   const inRows=NUM.map(k=>{const money=MONEY.includes(k)?` (${cur})`:'';return `<tr><td>${esc(LABEL[k])}${money}</td><td class="r">${esc(String(I[k]))}</td></tr>`}).join('');
   $('printReport').innerHTML=`
     <div class="pr-top"><div class="pr-logo"><img src="/assets/img/datum-logo.svg" alt="" width="28" height="28" style="vertical-align:-7px;margin-right:8px">DATUM<small>by SoluLab</small></div><div>${esc(d)}</div></div>
-    <h1>Manufacturing ERP ROI estimate</h1>
+    <h2 class="pr-title">Manufacturing ERP ROI estimate</h2>
     <p class="pr-sub">${I.company?'Prepared for '+esc(I.company)+' · ':''}${F[scen].label} case · ${cur}</p>
     <div class="pr-kpis">
       <div><span>Potential annual savings</span><b>${fmt(Rz.annual)}</b>${fmt(Rz.netAnnual)} after running costs</div>

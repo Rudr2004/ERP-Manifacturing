@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Security & Trust | DATUM Manufacturing ERP by SoluLab</title>
+<meta name="description" content="How DATUM protects manufacturing data: role-based access, encryption, audit trails, deployment options, backups, permission-aware AI and answers to common security questionnaire items.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+<style>
+:root{
+  --navy:#14233C; --navy-2:#1E3254; --navy-3:#2A4270;
+  --red:#C52242; --red-d:#A31B37; --red-soft:#FBE9ED;
+  --bg:#F6F7FA; --white:#FFFFFF; --line:#E2E6EE; --line-2:#EEF1F6;
+  --ink:#14233C; --muted:#5B6678; --muted-2:#667085;
+  --radius:14px; --shadow:0 10px 30px rgba(20,35,60,.08); --shadow-lg:0 24px 60px rgba(20,35,60,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);background:var(--white);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;margin:10px 0 14px}
+.lead{font-size:18px;color:var(--muted);max-width:720px}
+section{padding:88px 0}
+.center{text-align:center}.center .lead{margin:0 auto}
+.tlink{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--red);font-weight:600;background:none;border:0;padding:0;cursor:pointer;text-decoration:none}
+.tlink:hover{text-decoration:underline}
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 400px at 85% 10%,rgba(197,34,66,.28),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(42,66,112,.9),transparent 70%)}
+.hero .wrap{position:relative}
+.hero .eyebrow{color:#FF8FA5}
+.hero h1{font-size:clamp(32px,4.6vw,52px);font-weight:800;margin:14px 0 16px;max-width:900px}
+.hero h1 em{font-style:normal;color:#FF8FA5}
+.hero p{font-size:19px;color:#C9D2E3;max-width:680px}
+.faq{max-width:860px;margin:32px auto 0}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{font-weight:700;font-size:16.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:28px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;color:var(--red);line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq details p{color:var(--muted);margin-top:10px;font-size:15px}
+@media (max-width:860px){section{padding:64px 0}}
+@media (max-width:420px){.wrap{padding:0 18px}}
+.hero{padding:64px 0 76px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.hero .shot{box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.hero .shot-cap{font-size:13px;color:#C9D2E3;margin-top:10px;max-width:none}
+
+/* Trust pillars */
+.pillars4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:32px}
+.p4{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;border-top:3px solid var(--navy)}
+.p4:nth-child(even){border-top-color:var(--red)}
+.p4 .pic{width:46px;height:46px;border-radius:12px;background:var(--red-soft);color:var(--red);display:grid;place-items:center;margin-bottom:14px}
+.p4 .pic .ic{width:24px;height:24px}
+.p4 h3{font-size:18px;margin-bottom:6px}
+.p4 p{font-size:14.5px;color:var(--muted)}
+
+/* Detailed controls */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pl{background:var(--bg);border-radius:12px;padding:18px}
+.pl h3{font-size:16px;margin-bottom:10px}
+.pl ul{list-style:none;display:grid;gap:7px}
+.pl li{font-size:14px;padding-left:20px;position:relative}
+.pl li::before{content:"✓";position:absolute;left:0;color:var(--red);font-weight:800}
+
+/* Deployment table */
+.rt-wrap{overflow-x:auto;margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:16px}
+table.rt{width:100%;border-collapse:collapse;font-size:14.5px;min-width:640px}
+table.rt th,table.rt td{padding:13px 16px;border-top:1px solid var(--line-2);text-align:left;vertical-align:top}
+table.rt thead th{border-top:0;background:var(--navy);color:#fff;font-size:15px}
+table.rt thead th:first-child{background:var(--bg);color:var(--muted-2);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+table.rt tbody th{font-weight:700;width:24%}
+table.rt td{color:var(--muted);font-size:14px}
+table.rt tr.grp th{background:var(--bg);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted-2)}
+.who{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.who.s{background:var(--navy);color:#fff}
+.who.c{background:var(--red-soft);color:var(--red)}
+.who.b{background:#E8ECF4;color:var(--navy)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:12px;align-items:center}
+
+/* AI flow */
+.flow{display:grid;gap:10px}
+.fs{display:flex;gap:14px;align-items:flex-start;background:var(--bg);border-radius:12px;padding:14px 16px}
+.fs .n{flex:none;width:30px;height:30px;border-radius:8px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+.fs.gate .n{background:var(--red)}
+.fs b{display:block;font-size:15px}
+.fs p{font-size:14px;color:var(--muted)}
+
+/* Questionnaire */
+.search{display:block;position:relative;margin:4px 0 12px}
+.search input{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px 12px 40px;outline:none;background:#fff}
+.search input:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(20,35,60,.08)}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted-2)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;min-height:40px;padding:7px 14px;font-size:13.5px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.qa details{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:8px;background:#fff}
+.qa summary{font-weight:700;font-size:15.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary .cat{font-size:11px;font-weight:700;color:var(--muted-2);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;margin-left:auto}
+.qa summary::after{content:"+";font-size:20px;color:var(--red);line-height:1}
+.qa details[open] summary::after{content:"−"}
+.qa details p{color:var(--muted);margin-top:10px;font-size:14.5px}
+.qa .empty{text-align:center;color:var(--muted);padding:24px;border:1.5px dashed var(--line);border-radius:12px}
+.qa-count{font-size:13px;color:var(--muted);margin-bottom:10px}
+.note{font-size:14px;color:var(--muted);margin-top:18px}
+
+@media (max-width:1000px){.pillars4{grid-template-columns:1fr 1fr}.pillars{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:32px}}
+@media (max-width:600px){.pillars4,.pillars{grid-template-columns:1fr}.qa summary .cat{display:none}}
+</style>
+<!-- SITE:HEAD -->
+<link rel="icon" href="/datum/manufacturing/favicon.svg?v=3" type="image/svg+xml"><link rel="icon" href="/datum/manufacturing/favicon-32.png?v=3" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/datum/manufacturing/apple-touch-icon.png?v=3">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DATUM by SoluLab">
+<meta property="og:title" content="Security & Trust | DATUM Manufacturing ERP by SoluLab">
+<meta property="og:description" content="How DATUM protects manufacturing data: role-based access, encryption, audit trails, deployment options, backups, permission-aware AI and answers to common security questionnaire items.">
+<meta property="og:url" content="https://www.solulab.com/datum/manufacturing/security">
+<meta property="og:image" content="https://www.solulab.com/datum/manufacturing/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://www.solulab.com/datum/manufacturing/security">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/datum/manufacturing/assets/site.css">
+<script src="/datum/manufacturing/assets/config.js" defer></script>
+<script src="/datum/manufacturing/assets/site.js" defer></script>
+<!-- /SITE:HEAD -->
+</head>
+<body>
+<!-- SITE:HEADER -->
+<header class="dh" id="dh"><div class="dh-wrap"><a class="dh-logo" href="/datum/manufacturing/" aria-label="DATUM manufacturing ERP home"><img class="dh-mark" src="/datum/manufacturing/assets/img/datum-logo.svg" alt="" width="34" height="34"><span>DATUM<small>by SoluLab</small></span></a><nav class="dh-nav" id="dhNav" aria-label="Main"><div class="dh-item"><button class="dh-top" type="button" aria-expanded="false">Product</button><div class="dh-panel"><a href="/datum/manufacturing/product"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><div><b>Platform overview</b><span>Every module from order to cash, with AI built in</span></div></a><a href="/datum/manufacturing/use-cases"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg><div><b>Use cases</b><span>20 everyday plant and finance workflows</span></div></a><a href="/datum/manufacturing/interactive-demo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><div><b>Interactive demo</b><span>Explore a working DATUM workspace</span></div></a><a href="/datum/manufacturing/integrations"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v5"/></svg><div><b>Integrations</b><span>Works with your ERP, accounting and machines</span></div></a></div></div><div class="dh-item"><button class="dh-top" type="button" aria-expanded="false">Industries</button><div class="dh-panel wide"><div class="dh-sub">Manufacturing segments</div><a href="/datum/manufacturing/industries#auto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3 17v-4l2-5h14l2 5v4"/><path d="M3 13h18"/></svg><div><b>Automotive components</b></div></a><a href="/datum/manufacturing/industries#machinery"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><div><b>Industrial machinery</b></div></a><a href="/datum/manufacturing/industries#metal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><div><b>Metal fabrication</b></div></a><a href="/datum/manufacturing/industries#plastics"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg><div><b>Plastics & packaging</b></div></a><a href="/datum/manufacturing/industries#electronics"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><div><b>Electrical & electronics</b></div></a><a href="/datum/manufacturing/industries#food"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19 13 11"/></svg><div><b>Food & beverage</b></div></a><a href="/datum/manufacturing/industries#chem"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7 15h10"/></svg><div><b>Chemicals & pharma</b></div></a><div class="dh-sub">Also browse by</div><a href="/datum/manufacturing/roles"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><div><b>By role</b><span>What DATUM gives each leader</span></div></a><a href="/datum/manufacturing/challenges"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><div><b>By business challenge</b><span>Margin, delays, shortages, downtime</span></div></a></div></div><div class="dh-item cur"><button class="dh-top" type="button" aria-expanded="false">Resources</button><div class="dh-panel"><a href="/datum/manufacturing/implementation-blueprints"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><div><b>Implementation blueprints</b><span>How DATUM is rolled out, step by step</span></div></a><a href="/datum/manufacturing/roi-calculator"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6.5h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18.5h8"/></svg><div><b>ROI calculator</b><span>Estimate savings and payback</span></div></a><a href="/datum/manufacturing/readiness-assessment"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><div><b>ERP readiness check</b><span>8 questions, instant score</span></div></a><a href="/datum/manufacturing/pricing"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg><div><b>Pricing & engagement</b><span>How projects are scoped and priced</span></div></a><a href="/datum/manufacturing/security" class="cur" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><div><b>Security & trust</b><span>Data protection, access and AI controls</span></div></a><a href="/datum/manufacturing/faqs"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .5c0 2-2.5 2-2.5 4M12 17h.01"/></svg><div><b>FAQs</b><span>Answers to common questions</span></div></a><a href="/datum/manufacturing/brochure"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><div><b>Product brochure</b><span>A short overview to share with your team</span></div></a></div></div></nav><a class="dh-cta" href="/datum/manufacturing/book-a-demo?from=security" data-track="cta_header">Book a Demo</a><button class="dh-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="dhNav"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></header>
+<nav class="dh-crumbs" aria-label="Breadcrumb"><ol><li><a href="/datum/manufacturing/">Home</a></li><li><a href="/datum/manufacturing/implementation-blueprints">Resources</a></li><li aria-current="page">Security & trust</li></ol></nav>
+<!-- /SITE:HEADER -->
+<main id="content">
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">DATUM by SoluLab · Security & trust</span>
+      <h1>Your production data, <em>under your control.</em></h1>
+      <p>How DATUM handles data security, access, hosting and AI, so your IT and security teams can review it quickly.</p>
+    </div>
+    <div>
+      <div class="shot"><div class="shot-bar"><i></i><i></i><i></i><span>DATUM · Ask DATUM</span></div>
+      <img src="/datum/manufacturing/assets/img/product/ask-datum.webp" alt="Ask DATUM assistant answering a question about customer exposure, with the sources behind each answer" width="1600" height="900" loading="lazy"></div>
+      <p class="shot-cap">The assistant answers within the user's permissions and lists its sources.</p>
+    </div>
+  </div>
+</section>
+
+<section id="pillars">
+  <div class="wrap">
+    <span class="eyebrow">Four pillars of trust</span>
+    <h2>Security built into the platform</h2>
+    <div class="pillars4">
+      <div class="p4"><span class="pic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5M12 14.5v2.5"/></svg></span>
+        <h3>Data security</h3><p>TLS on every connection, with encrypted storage and backups depending on hosting. Each customer runs a dedicated instance, and your data stays exportable.</p></div>
+      <div class="p4"><span class="pic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2.5 20c1.2-3.6 3.6-5.5 6.5-5.5 1.4 0 2.6.4 3.6 1.1"/><path d="M15 19.5h6M18 16.5v6"/></svg></span>
+        <h3>Access control</h3><p>Permissions by role, field and record, so people see only their plants and values. Supports SSO, LDAP and two-factor authentication.</p></div>
+      <div class="p4"><span class="pic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9.5a4.3 4.3 0 0 1-.5 8.5z"/><path d="M12 11v5M9.5 13.5 12 11l2.5 2.5"/></svg></span>
+        <h3>Deployment flexibility</h3><p>Managed cloud, your own cloud account or on-premise. Data stays in the region or country you choose.</p></div>
+      <div class="p4"><span class="pic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><path d="m9.5 12 1.8 1.8 3.2-3.3"/></svg></span>
+        <h3>AI governance</h3><p>The assistant works within each user's permissions and shows its sources. AI suggests; people approve transactions.</p></div>
+    </div>
+
+    <details class="more" id="controls"><summary>See all security controls</summary><div class="more-in">
+      <p class="note" style="margin:0 0 14px">DATUM is built on the open-source ERPNext / Frappe framework, whose code is publicly reviewable, with SoluLab's extensions and AI layer on top.</p>
+      <div class="pillars">
+        <div class="pl"><h3>Access control</h3><ul>
+          <li>Role-based permissions by document type and action</li>
+          <li>Field-level restrictions for costs, prices and salaries</li>
+          <li>Record-level rules by plant, warehouse or customer</li>
+          <li>Single sign-on (OAuth / SAML via your IdP) and LDAP</li>
+          <li>Two-factor authentication and password policies</li></ul></div>
+        <div class="pl"><h3>Data protection</h3><ul>
+          <li>TLS encryption for all connections</li>
+          <li>Encrypted storage and backups (hosting-dependent)</li>
+          <li>Separate environments for test and production</li>
+          <li>Data stays in the region or country you choose</li>
+          <li>Your data remains yours, exportable at any time</li></ul></div>
+        <div class="pl"><h3>Audit & traceability</h3><ul>
+          <li>Version history showing who changed what, and when</li>
+          <li>Submit, amend and cancel workflows instead of silent edits</li>
+          <li>Login and activity logs</li>
+          <li>Approval workflows with recorded sign-offs</li>
+          <li>Integration logs for every message exchanged</li></ul></div>
+        <div class="pl"><h3>Application security</h3><ul>
+          <li>Open-source core with an active security community</li>
+          <li>Regular framework and dependency updates</li>
+          <li>Code review for SoluLab extensions</li>
+          <li>Scoped API keys per integration</li>
+          <li>Session timeouts and IP restrictions</li></ul></div>
+        <div class="pl"><h3>Infrastructure & resilience</h3><ul>
+          <li>Automated daily backups, with restore testing set out in your service terms</li>
+          <li>Backup retention and recovery targets agreed upfront</li>
+          <li>Monitoring and alerting on availability</li>
+          <li>Offline-tolerant shop-floor capture where needed</li>
+          <li>Disaster recovery approach agreed in your service terms</li></ul></div>
+        <div class="pl"><h3>AI governance</h3><ul>
+          <li>The assistant uses the asking user's permissions</li>
+          <li>Answers show the data sources used</li>
+          <li>AI suggests; people approve transactions</li>
+          <li>AI prompts and responses can be logged for review</li>
+          <li>Model hosting options agreed with you</li></ul></div>
+      </div>
+    </div></details>
+
+    <details class="more" id="ai"><summary>How the assistant handles a question</summary><div class="more-in">
+      <div class="flow">
+        <div class="fs"><span class="n">1</span><div><b>User asks a question</b><p>"Which open orders are below target margin?"</p></div></div>
+        <div class="fs gate"><span class="n">2</span><div><b>Permission check</b><p>Retrieval is limited to data this user is allowed to see: their plants, documents and fields.</p></div></div>
+        <div class="fs"><span class="n">3</span><div><b>Answer from ERP data</b><p>The model summarises the retrieved records and reports, rather than drawing on general knowledge.</p></div></div>
+        <div class="fs"><span class="n">4</span><div><b>Sources shown</b><p>The answer lists the reports and records used, so people can check it.</p></div></div>
+        <div class="fs gate"><span class="n">5</span><div><b>Human approval for actions</b><p>Suggested actions, such as a PO or reschedule, stay drafts until a person approves them.</p></div></div>
+      </div>
+      <p class="note">Where models run is agreed during scoping: providers under enterprise data terms, or models hosted in your own cloud. Questions, answers and AI-suggested actions can be logged for review.</p>
+    </div></details>
+  </div>
+</section>
+
+<section style="background:var(--bg)" id="deploy">
+  <div class="wrap">
+    <span class="eyebrow">Deployment options</span>
+    <h2>Choose where DATUM runs, and who manages what</h2>
+    <p class="lead">A clear split of responsibilities for each option, so IT and security know what they own.</p>
+    <div class="rt-wrap"><table class="rt">
+      <thead><tr><th scope="col">Area</th><th scope="col">Managed cloud</th><th scope="col">Your cloud account</th><th scope="col">On-premise</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Where it runs</th><td>SoluLab hosts a dedicated environment in the region you choose</td><td>Your AWS, Azure or Google Cloud account, under your policies</td><td>Servers in your data centre or plant</td></tr>
+        <tr><th scope="row">Best for</th><td>Teams without a large IT function who want a fully managed service</td><td>A cloud strategy, data-residency rules or central security operations</td><td>Strict network isolation or rules to keep systems on site</td></tr>
+        <tr class="grp"><th colspan="4" scope="rowgroup">Who manages what</th></tr>
+        <tr><th scope="row">Infrastructure & hosting</th><td><span class="who s">SoluLab</span></td><td><span class="who c">You</span></td><td><span class="who c">You</span></td></tr>
+        <tr><th scope="row">Network & firewall</th><td><span class="who s">SoluLab</span></td><td><span class="who b">Shared</span></td><td><span class="who c">You</span></td></tr>
+        <tr><th scope="row">Application updates</th><td><span class="who s">SoluLab</span></td><td><span class="who s">SoluLab</span></td><td><span class="who b">Shared</span></td></tr>
+        <tr><th scope="row">Backups & recovery</th><td><span class="who s">SoluLab</span></td><td><span class="who b">Shared</span></td><td><span class="who c">You</span></td></tr>
+        <tr><th scope="row">Monitoring & incident response</th><td><span class="who b">Shared</span></td><td><span class="who b">Shared</span></td><td><span class="who b">Shared</span></td></tr>
+        <tr><th scope="row">User access & roles</th><td><span class="who c">You</span></td><td><span class="who c">You</span></td><td><span class="who c">You</span></td></tr>
+        <tr><th scope="row">Data ownership</th><td><span class="who c">You</span></td><td><span class="who c">You</span></td><td><span class="who c">You</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="legend">Typical split; final terms are agreed in your contract. SoluLab provides installation, updates and support for on-premise deployments.</p>
+  </div>
+</section>
+
+<section id="questionnaire">
+  <div class="wrap">
+    <span class="eyebrow">For IT & security teams</span>
+    <h2>Security questionnaire: quick answers</h2>
+    <p class="lead">Short answers to the questions asked most often in vendor security reviews.</p>
+    <details class="more" id="qaBox"><summary>Search the security Q&amp;A (<span id="qaTotal">21</span> answers)</summary><div class="more-in">
+      <label class="search"><span style="position:absolute;left:-9999px">Search questions</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="qaQ" type="search" placeholder="Search, e.g. SSO, backup, encryption, data residency" maxlength="60"></label>
+      <div class="chips" id="qaChips"></div>
+      <div class="qa-count" id="qaCount" aria-live="polite"></div>
+      <div class="qa" id="qa"></div>
+    </div></details>
+    <p class="note">Specific controls and contractual terms are confirmed in writing during evaluation. <a class="tlink" href="mailto:sales@solulab.com?subject=DATUM%20security%20questions">Email security questions to sales@solulab.com</a></p>
+  </div>
+</section>
+
+<section class="cta-band" id="book"><div class="cb-in">
+  <div><span class="cb-eyebrow">Technical deep-dive</span><h2>Bring your IT team to a technical deep-dive.</h2>
+  <p>In a personalised session, our manufacturing ERP specialists cover your biggest margin, production and inventory challenges, the DATUM workflows for your segment, where you could save, and a recommended way to implement.</p></div>
+  <div class="cb-act"><a class="cb-btn" href="/datum/manufacturing/book-a-demo?from=security" data-track="cta_band">Book a Demo <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <ul><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>30 minutes</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>No obligation</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>Personalised to your business</li></ul></div>
+</div></section>
+
+</main>
+<!-- SITE:FOOTER -->
+<footer class="df"><div class="df-in">
+  <div class="df-grid">
+    <div class="df-brand">
+      <a class="dh-logo" href="/datum/manufacturing/"><img class="dh-mark" src="/datum/manufacturing/assets/img/datum-logo.svg" alt="" width="34" height="34"><span>DATUM<small>by SoluLab</small></span></a>
+      <p>AI-powered manufacturing ERP, built and delivered by SoluLab. Rated 4.9/5 on Clutch from 55 client reviews.</p>
+      <div class="df-soc">
+        <a href="https://www.linkedin.com/company/solulab" target="_blank" rel="noopener" aria-label="SoluLab on LinkedIn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7h.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a>
+        <a href="https://clutch.co/profile/solulab" target="_blank" rel="noopener" aria-label="SoluLab reviews on Clutch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></a>
+        <a href="mailto:sales@solulab.com" aria-label="Email SoluLab sales"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+      </div>
+    </div>
+    <div><h4>Product</h4><ul><li><a href="/datum/manufacturing/product">Platform overview</a></li><li><a href="/datum/manufacturing/use-cases">Use cases</a></li><li><a href="/datum/manufacturing/interactive-demo">Interactive demo</a></li><li><a href="/datum/manufacturing/integrations">Integrations</a></li><li><a href="/datum/manufacturing/book-a-demo?from=security">Book a demo</a></li></ul></div>
+    <div><h4>Industries</h4><ul><li><a href="/datum/manufacturing/industries#auto">Automotive components</a></li><li><a href="/datum/manufacturing/industries#machinery">Industrial machinery</a></li><li><a href="/datum/manufacturing/industries#metal">Metal fabrication</a></li><li><a href="/datum/manufacturing/industries#plastics">Plastics & packaging</a></li><li><a href="/datum/manufacturing/industries#electronics">Electrical & electronics</a></li><li><a href="/datum/manufacturing/roles">By role</a></li><li><a href="/datum/manufacturing/challenges">By challenge</a></li></ul></div>
+    <div><h4>Resources</h4><ul><li><a href="/datum/manufacturing/implementation-blueprints">Implementation blueprints</a></li><li><a href="/datum/manufacturing/roi-calculator">ROI calculator</a></li><li><a href="/datum/manufacturing/readiness-assessment">ERP readiness check</a></li><li><a href="/datum/manufacturing/pricing">Pricing & engagement</a></li><li><a href="/datum/manufacturing/security">Security & trust</a></li><li><a href="/datum/manufacturing/faqs">FAQs</a></li><li><a href="/datum/manufacturing/brochure">Product brochure</a></li></ul></div>
+  </div>
+  <div class="df-bottom">
+    <span>© 2026 SoluLab. All rights reserved. DATUM is a SoluLab product built on the open-source ERPNext framework.</span>
+    <span><a href="https://www.solulab.com/" target="_blank" rel="noopener">solulab.com</a> · <a href="https://www.solulab.com/about-us/" target="_blank" rel="noopener">About SoluLab</a> · <a href="https://www.solulab.com/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a> · <a href="mailto:sales@solulab.com">sales@solulab.com</a> · <a href="tel:+14244049371">+1 424 404 9371</a></span>
+  </div>
+</div></footer>
+<div class="dm-cta"><a href="/datum/manufacturing/book-a-demo?from=security" data-track="cta_mobile_bar">Book a Demo</a></div>
+<!-- /SITE:FOOTER -->
+<script>
+const QA=[
+ ['access','Do you support single sign-on (SSO)?','Yes. DATUM supports SSO through OAuth 2.0 / OpenID Connect providers such as Microsoft Entra ID and Google Workspace, and LDAP / Active Directory. SAML can be provided through your identity provider or a connector, confirmed during scoping.'],
+ ['access','Is multi-factor authentication available?','Yes. Two-factor authentication can be enforced for all users or specific roles, alongside password strength and expiry policies.'],
+ ['access','How granular are permissions?','Permissions are set by role for each document type and action (read, write, create, submit, cancel, export). Field-level restrictions hide sensitive values like costs and prices, and record-level rules limit users to their plant, warehouse or customer.'],
+ ['access','How are user accounts reviewed and removed?','Administrators can list users by role and last login, disable accounts immediately and run periodic access reviews. With SSO, disabling a user in your identity provider blocks access to DATUM.'],
+ ['data','Is data encrypted in transit and at rest?','All connections use TLS. Encryption at rest is applied at the storage and backup level; the method depends on the hosting option and is documented for your deployment during evaluation.'],
+ ['data','Where is our data stored? Can it stay in our country?','You choose. With managed cloud, we deploy in the region you select. With your own cloud or on-premise, data stays wherever you host it.'],
+ ['data','Who owns the data? Can we export it?','You own your data. It can be exported at any time through reports, export tools or APIs, and a full export is provided at the end of a contract.'],
+ ['data','Is our data shared with other customers?','Each customer runs in its own dedicated instance and database, separate from other customers.'],
+ ['audit','Is there an audit trail of changes?','Yes. Documents keep a version history showing what changed, who changed it and when. Submitted transactions are amended or cancelled rather than silently edited, preserving the record.'],
+ ['audit','Do you support electronic signatures for regulated industries?','Approval workflows record who approved what and when. For regulated environments such as pharmaceuticals, e-signature and audit-trail controls that support 21 CFR Part 11 programmes can be configured and validated as part of implementation.'],
+ ['audit','Are logins and API calls logged?','Yes. Login activity, user actions and integration messages are logged and can be reviewed by administrators or exported to your logging tools.'],
+ ['ops','How are backups handled?','Automated backups run at least daily. Retention, recovery-point and recovery-time objectives and restore testing are agreed in the service terms.'],
+ ['ops','How do you handle security updates?','Framework and dependency updates are applied on a regular schedule, with critical security fixes prioritised. Updates are tested in a staging environment before production.'],
+ ['ops','What happens during an incident?','Incidents follow a documented response process: detection, containment, communication with your named contacts, resolution and a post-incident report. Notification timelines are set out in the agreement.'],
+ ['ops','What uptime do you commit to?','Availability targets and support response times are defined in the service agreement for managed deployments, and agreed with you for other options.'],
+ ['ai','Can the AI assistant see data the user can\'t?','It is designed not to. The assistant retrieves data using the same permissions as the user asking, so a report or field the user cannot open is not available to the assistant either.'],
+ ['ai','Is our data used to train AI models?','Model hosting and data terms are agreed with you during scoping. Options include providers under enterprise terms that exclude training on your data, or models hosted in your own cloud.'],
+ ['ai','Can the AI change data on its own?','Not on its own. The AI can suggest actions and prepare drafts, but transactions are created or changed only when a user with the right permissions approves them.'],
+ ['ai','How accurate are the AI\'s answers?','Answers are built from your ERP records and reports and list the sources used, so people can check them. Like any AI output, they should be reviewed before acting, which is why actions need human approval.'],
+ ['compliance','What certifications and compliance documents can you provide?','Ask during evaluation. Certifications and compliance documents relevant to your deployment, including those held by your chosen hosting provider, are confirmed in writing so you receive current versions.'],
+ ['compliance','Can DATUM help us meet data protection laws?','DATUM provides controls that support obligations under laws such as GDPR and India\'s DPDP Act: access control, data export, retention settings and audit logs. A data processing agreement is available.'],
+ ['compliance','Can we run a penetration test?','Yes, by arrangement. Customers can test their own environment under an agreed scope and schedule, and we work with you on any findings.']
+];
+const QCATS={all:'All',access:'Access & identity',data:'Data protection',audit:'Audit',ops:'Operations',ai:'AI',compliance:'Compliance'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let qcat='all';
+
+function renderQA(){
+  const q=$('qaQ').value.trim().toLowerCase();
+  $('qaChips').innerHTML=Object.entries(QCATS).map(([k,v])=>`<button type="button" class="chip ${qcat===k?'on':''}" data-c="${k}" aria-pressed="${qcat===k}">${esc(v)}</button>`).join('');
+  document.querySelectorAll('#qaChips .chip').forEach(b=>b.addEventListener('click',()=>{qcat=b.dataset.c;renderQA()}));
+  const list=QA.filter(x=>(qcat==='all'||x[0]===qcat)&&(!q||(x[1]+' '+x[2]).toLowerCase().includes(q)));
+  $('qaCount').textContent=`${list.length} of ${QA.length} questions`;
+  $('qa').innerHTML=list.length?list.map(x=>`<details${q&&list.length<=3?' open':''}><summary>${esc(x[1])}<span class="cat">${esc(QCATS[x[0]])}</span></summary><p>${esc(x[2])}</p></details>`).join('')
+    :`<div class="empty">No answer found for "${esc(q)}". <a class="tlink" href="mailto:sales@solulab.com?subject=DATUM%20security%20questions">Email your question to sales@solulab.com</a></div>`;
+}
+$('qaQ').addEventListener('input',renderQA);
+$('qaTotal').textContent=QA.length;
+// Open the matching disclosure when a deep link targets it (#controls, #ai, #questionnaire)
+function openFromHash(){
+  const h=location.hash.slice(1),map={controls:'controls',ai:'ai',questionnaire:'qaBox',qa:'qaBox'};
+  if(map[h]){const d=$(map[h]);d.open=true;setTimeout(()=>d.scrollIntoView({block:'start'}),60)}
+}
+window.addEventListener('hashchange',openFromHash);
+renderQA();openFromHash();
+</script>
+</body>
+</html>

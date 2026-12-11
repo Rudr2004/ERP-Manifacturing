@@ -7,13 +7,13 @@
 <meta name="description" content="DATUM by SoluLab product brochure: the AI-powered manufacturing ERP, its AI assistant, segments, phased delivery, security and next steps. Download the PDF to share with your team.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
   --navy:#14233C; --navy-2:#1E3254; --navy-3:#2A4270;
   --red:#C52242; --red-d:#A31B37; --red-soft:#FBE9ED; --pink:#FF8FA5;
   --bg:#F6F7FA; --line:#E2E6EE; --line-2:#EEF1F6;
-  --ink:#14233C; --muted:#5B6678; --muted-2:#8A93A3;
+  --ink:#14233C; --muted:#5B6678; --muted-2:#667085;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);background:#DDE2EA;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -200,14 +200,14 @@ p,li{font-size:9.5pt}
 <meta property="og:site_name" content="DATUM by SoluLab">
 <meta property="og:title" content="DATUM Manufacturing ERP Brochure | SoluLab">
 <meta property="og:description" content="DATUM by SoluLab product brochure: the AI-powered manufacturing ERP, its AI assistant, segments, phased delivery, security and next steps. Download the PDF to share with your team.">
-<meta property="og:url" content="https://erpmanifacturing.vercel.app/brochure">
-<meta property="og:image" content="https://erpmanifacturing.vercel.app/assets/img/og-image.png">
+<meta property="og:url" content="https://www.solulab.com/datum/manufacturing/brochure">
+<meta property="og:image" content="https://www.solulab.com/datum/manufacturing/assets/img/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<link rel="canonical" href="https://erpmanifacturing.vercel.app/brochure">
+<link rel="canonical" href="https://www.solulab.com/datum/manufacturing/brochure">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/site.css">
-<script src="/assets/config.js"></script>
+<script src="/assets/config.js" defer></script>
 <script src="/assets/site.js" defer></script>
 <!-- /SITE:HEAD -->
 </head>
@@ -257,7 +257,7 @@ p,li{font-size:9.5pt}
     </div>
     <div class="sub-h">What DATUM shows instead</div>
     <div class="shot"><div class="shot-bar"><i></i><i></i><i></i><span>DATUM · Finance · Margin forecast</span></div>
-    <img src="/assets/img/product/margin-forecast.webp" alt="DATUM margin forecast: planned vs forecast profit, drivers of the gap and an AI explanation of why margin dropped" width="1600" height="900"></div>
+    <img loading="lazy" decoding="async" src="/assets/img/product/margin-forecast.webp" alt="DATUM margin forecast: planned vs forecast profit, drivers of the gap and an AI explanation of why margin dropped" width="1600" height="900"></div>
     <p class="cap">Forecast margin per product family, what drove the gap, and a plain-language explanation, before month-end.</p>
   </div>
   <div class="pfoot"><span><b>DATUM</b> Manufacturing ERP</span><span>02</span></div>
@@ -274,7 +274,7 @@ p,li{font-size:9.5pt}
       <div class="lp"><div class="k">ACT</div><h3>Guided action</h3><p>Suggested steps and drafts, approved by the right people.</p></div>
     </div>
     <div class="shot"><div class="shot-bar"><i></i><i></i><i></i><span>DATUM · Operations overview</span></div>
-    <img src="/assets/img/product/operations-overview.webp" alt="DATUM operations overview: margin at risk, orders at risk, slow-moving stock, priority alerts and plants today" width="1600" height="900"></div>
+    <img loading="lazy" decoding="async" src="/assets/img/product/operations-overview.webp" alt="DATUM operations overview: margin at risk, orders at risk, slow-moving stock, priority alerts and plants today" width="1600" height="900"></div>
     <div class="sub-h">Core modules</div>
     <div class="mods">
       <div class="mod"><b>Production</b><span>Work orders, routings, shop floor</span></div>
@@ -296,7 +296,7 @@ p,li{font-size:9.5pt}
     <h2>Ask DATUM. Get answers with sources.</h2>
     <p class="intro">Ask in plain English. DATUM answers from the data you are permitted to see and shows where each answer came from.</p>
     <div class="shot"><div class="shot-bar"><i></i><i></i><i></i><span>DATUM · Ask DATUM</span></div>
-    <img src="/assets/img/product/ask-datum.webp" alt="Ask DATUM assistant answering which customers are exposed if line C2 stops, with sources behind each answer" width="1600" height="900"></div>
+    <img loading="lazy" decoding="async" src="/assets/img/product/ask-datum.webp" alt="Ask DATUM assistant answering which customers are exposed if line C2 stops, with sources behind each answer" width="1600" height="900"></div>
     <div class="sub-h">Typical questions</div>
     <div class="chat">
       <div class="bubble"><div class="q">Which orders are at risk of shipping late this week?</div><div class="src">Uses: sales orders, purchase orders, work-order schedule</div></div>
@@ -391,9 +391,9 @@ p,li{font-size:9.5pt}
       <div class="blk"><h3>Security controls</h3><ul class="chk">
         <li>Role-, field- and record-level permissions</li>
         <li>SSO and two-factor authentication</li>
-        <li>Encryption in transit and at rest</li>
+        <li>Encryption in transit; at rest depending on hosting</li>
         <li>Audit trail of changes and logins</li>
-        <li>Backups with tested restores</li>
+        <li>Automated backups, restore testing agreed upfront</li>
         <li>AI does not change data without approval</li>
         <li>Your data stays yours, exportable at any time</li>
       </ul></div>
