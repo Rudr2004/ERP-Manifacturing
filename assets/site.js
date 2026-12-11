@@ -77,48 +77,79 @@
   }, true);
 
   // Email links: many visitors have no desktop mail app, so a bare mailto: opens nothing.
-  // Offer Gmail, Outlook, the default app, or copying the address.
-  var em = null;
-  function closeEm() { if (em) { em.remove(); em = null; } }
+  // Show a branded modal: Gmail, Outlook, default app, copy address, or book a demo instead.
+  var em = null, emLast = null;
+  var IC = {
+    mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+    copy: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
+    check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>',
+    arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    ext: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+    gmail: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" stroke="none" d="M3 7.5 12 14l9-6.5V6.2a1.6 1.6 0 0 0-2.6-1.3L12 9.6 5.6 4.9A1.6 1.6 0 0 0 3 6.2z"/><path fill="#4285F4" stroke="none" d="M3 7.5V18a1 1 0 0 0 1 1h3v-8.3z"/><path fill="#34A853" stroke="none" d="M21 7.5V18a1 1 0 0 1-1 1h-3v-8.3z"/></svg>',
+    outlook: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="12" height="14" rx="2" fill="#0A64C9" stroke="none"/><path d="M14 8h7v9h-7" fill="#28A8EA" stroke="none"/><ellipse cx="8" cy="12" rx="2.6" ry="3.2" stroke="#fff" stroke-width="1.8" fill="none"/></svg>'
+  };
+  function closeEm() {
+    if (!em) return;
+    var m = em; em = null; m.classList.remove('in');
+    document.documentElement.classList.remove('em-lock');
+    setTimeout(function () { m.remove(); }, 180);
+    if (emLast) try { emLast.focus(); } catch (e) {}
+  }
   function openEm(a) {
-    closeEm();
+    closeEm(); emLast = a;
     var u = new URL(a.href), to = decodeURIComponent(u.pathname), subj = u.searchParams.get('subject') || '', body = u.searchParams.get('body') || '';
     var enc = encodeURIComponent;
     var gmail = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + enc(to) + (subj ? '&su=' + enc(subj) : '') + (body ? '&body=' + enc(body) : '');
     var outlook = 'https://outlook.office.com/mail/deeplink/compose?to=' + enc(to) + (subj ? '&subject=' + enc(subj) : '') + (body ? '&body=' + enc(body) : '');
-    em = document.createElement('div'); em.className = 'em-pop'; em.setAttribute('role', 'dialog'); em.setAttribute('aria-label', 'Email ' + to);
-    em.innerHTML = '<div class="em-h"><b>Email us</b><span></span><button type="button" class="em-x" aria-label="Close">&times;</button></div>' +
-      '<a class="em-o" target="_blank" rel="noopener" data-m="gmail">Open in Gmail</a>' +
-      '<a class="em-o" target="_blank" rel="noopener" data-m="outlook">Open in Outlook</a>' +
-      '<a class="em-o" data-m="app">Use my email app</a>' +
-      '<button type="button" class="em-o em-copy">Copy address</button>';
-    em.querySelector('.em-h span').textContent = to;
+    em = document.createElement('div'); em.className = 'em-modal';
+    em.innerHTML =
+      '<div class="em-back" data-close></div>' +
+      '<div class="em-card" role="dialog" aria-modal="true" aria-labelledby="emT">' +
+        '<button type="button" class="em-x" data-close aria-label="Close">&times;</button>' +
+        '<div class="em-top"><span class="em-badge">' + IC.mail + '</span>' +
+          '<p class="em-eye">Talk to our team</p><h3 id="emT">Email DATUM sales</h3>' +
+          '<p class="em-sub">A manufacturing specialist replies within one business day.</p></div>' +
+        '<div class="em-addr"><span class="em-to"></span><button type="button" class="em-copy">' + IC.copy + '<span>Copy</span></button></div>' +
+        '<p class="em-lbl">Write from</p>' +
+        '<div class="em-opts">' +
+          '<a class="em-o" target="_blank" rel="noopener" data-m="gmail"><span class="em-oi">' + IC.gmail + '</span><span>Gmail</span><i>' + IC.ext + '</i></a>' +
+          '<a class="em-o" target="_blank" rel="noopener" data-m="outlook"><span class="em-oi">' + IC.outlook + '</span><span>Outlook</span><i>' + IC.ext + '</i></a>' +
+          '<a class="em-o" data-m="app"><span class="em-oi em-oi-n">' + IC.mail + '</span><span>Mail app</span><i>' + IC.arrow + '</i></a>' +
+        '</div>' +
+        '<div class="em-alt"><span>Prefer to talk it through?</span><a class="em-cta" href="/book-a-demo">Book a Demo ' + IC.arrow + '</a></div>' +
+      '</div>';
+    em.querySelector('.em-to').textContent = to;
     em.querySelector('[data-m=gmail]').href = gmail;
     em.querySelector('[data-m=outlook]').href = outlook;
     em.querySelector('[data-m=app]').href = a.href;
-    em.querySelectorAll('a.em-o').forEach(function (o) { o.addEventListener('click', function () { track('email_click', { method: o.dataset.m }); setTimeout(closeEm, 50); }); });
-    em.querySelector('.em-x').addEventListener('click', closeEm);
+    decorate(em.querySelector('.em-cta'));
+    em.querySelectorAll('[data-close]').forEach(function (x) { x.addEventListener('click', closeEm); });
+    em.querySelectorAll('a.em-o').forEach(function (o) { o.addEventListener('click', function () { track('email_click', { method: o.dataset.m }); setTimeout(closeEm, 80); }); });
     var cp = em.querySelector('.em-copy');
     cp.addEventListener('click', function () {
-      var done = function () { cp.textContent = 'Copied: ' + to; track('email_click', { method: 'copy' }); };
+      var done = function () { cp.classList.add('ok'); cp.innerHTML = IC.check + '<span>Copied</span>'; track('email_click', { method: 'copy' });
+        setTimeout(function () { cp.classList.remove('ok'); cp.innerHTML = IC.copy + '<span>Copy</span>'; }, 2200); };
       if (navigator.clipboard) navigator.clipboard.writeText(to).then(done, function () { prompt('Copy this address:', to); });
       else prompt('Copy this address:', to);
     });
     document.body.appendChild(em);
-    var r = a.getBoundingClientRect(), w = em.offsetWidth, h = em.offsetHeight;
-    var left = Math.min(Math.max(12, r.left), window.innerWidth - w - 12);
-    var top = r.bottom + 8 + h > window.innerHeight ? r.top - h - 8 : r.bottom + 8;
-    em.style.left = left + 'px'; em.style.top = Math.max(12, top) + 'px';
+    document.documentElement.classList.add('em-lock');
+    requestAnimationFrame(function () { em && em.classList.add('in'); });
     em.querySelector('.em-o').focus();
   }
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href^="mailto:"]');
-    if (a && !a.classList.contains('em-o')) { e.preventDefault(); openEm(a); return; }
-    if (em && !em.contains(e.target)) closeEm();
+    if (a && !a.classList.contains('em-o')) { e.preventDefault(); openEm(a); }
   });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeEm(); });
-  window.addEventListener('scroll', closeEm, { passive: true });
-  window.addEventListener('resize', closeEm);
+  document.addEventListener('keydown', function (e) {
+    if (!em) return;
+    if (e.key === 'Escape') { closeEm(); return; }
+    if (e.key === 'Tab') {
+      var f = em.querySelectorAll('.em-card a[href], .em-card button'), first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
 
   track('page_view_context', { segment: saved.segment || '', role: saved.role || '', utm_campaign: saved.utm_campaign || '' });
 })();
