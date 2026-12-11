@@ -74,3 +74,15 @@ Each claim below appears on the public site. Wording has already been softened w
 - Roles: "encryption" now reads "encrypted connections".
 - Product: a new "Standard / Configured for your plant / Needs your data or connections" panel separates standard functionality from tailored work.
 - ROI calculator: scrap savings are no longer double-counted inside margin recovery.
+
+## Added in the production-release pass (December 2026)
+
+| Claim or wording | Where | Needs |
+|---|---|---|
+| "SoluLab company track record · across all software and AI projects, not DATUM-specific results" above the four company statistics | Home trust bar | Marketing: confirm the label. It separates SoluLab's company history from DATUM product results. |
+| "Identify cost-saving opportunities, production bottlenecks and relevant ERP solutions in a personalised 30-minute session with our manufacturing specialists." | Home closing section and all 14 page CTA bands | Sales: confirm every session can cover all four agenda points |
+| "Sessions run Monday to Friday; tell us in the notes if Sunday suits you better." (shown to visitors in the UAE and Middle East) | Booking form, preferred-time field | Sales: confirm Middle East working-week cover |
+| "Sessions are available across US Eastern to Pacific business hours." (shown to visitors in the USA) | Booking form, preferred-time field | Sales: confirm US time-zone cover |
+| "A DATUM manufacturing specialist will email you within one business day to confirm a time." | Booking confirmation (when no calendar is connected) | Sales: confirm the response SLA |
+| "Guided product tour · sample company and prepared data, not a live system" and "Prepared sample answers for this guided tour" | Interactive demo | Product: confirm wording |
+| Spelling: the site uses British spelling ("personalised", "optimise"). The brief's copy used "personalized". | Site-wide | Marketing: confirm British spelling for a US/UAE audience, or ask for a US-spelling pass |

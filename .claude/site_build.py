@@ -4,7 +4,8 @@ import os, re, glob, json
 
 # Public address of the site comes from .claude/deploy.json (production origin + base path).
 _DEPLOY = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'deploy.json'), encoding='utf-8'))
-SITE_URL = _DEPLOY['production_origin'].rstrip('/') + _DEPLOY['base_path'].rstrip('/')
+SITE_URL = (_DEPLOY['preview_origin'].rstrip('/') if _DEPLOY.get('live') == 'preview'
+            else _DEPLOY['production_origin'].rstrip('/') + _DEPLOY['base_path'].rstrip('/'))
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
@@ -164,11 +165,15 @@ HEAD = '''<!-- SITE:HEAD -->
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{site}/assets/img/og-image.png">
+<meta property="og:image" content="{site}/assets/img/og/{og}.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{title}">
 <link rel="canonical" href="{url}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{site}/assets/img/og/{og}.jpg">
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/config.js" defer></script>
 <script src="/assets/site.js" defer></script>
@@ -205,7 +210,7 @@ def run():
         # 4. head
         title = re.search(r'<title>(.*?)</title>', s, re.S); desc = re.search(r'<meta name="description" content="([^"]*)"', s)
         url = SITE_URL + PAGES[f][2].rstrip('/') if PAGES[f][2] != '/' else SITE_URL + '/'
-        head = HEAD.format(site=SITE_URL, url=url, title=(title.group(1).strip() if title else 'DATUM by SoluLab').replace('"', '&quot;'), desc=desc.group(1) if desc else '')
+        head = HEAD.format(site=SITE_URL, url=url, og=PAGES[f][3], title=(title.group(1).strip() if title else 'DATUM by SoluLab').replace('"', '&quot;'), desc=desc.group(1) if desc else '')
         s = replace_block(s, 'HEAD', head, lambda s, n: s.replace('</head>', n + '\n</head>', 1))
         # 5. header after <body>
         s = replace_block(s, 'HEADER', header(f), lambda s, n: re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + '\n' + n, s, count=1))

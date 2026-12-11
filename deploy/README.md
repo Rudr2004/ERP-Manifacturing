@@ -13,10 +13,15 @@ python .claude/serve_prod.py 5600     # optional: test the build at http://local
 All addresses come from `.claude/deploy.json`:
 
 ```json
-{ "production_origin": "https://www.solulab.com", "base_path": "/datum/manufacturing", "preview_origin": "https://erpmanifacturing.vercel.app" }
+{ "production_origin": "https://www.solulab.com", "base_path": "/datum/manufacturing",
+  "preview_origin": "https://erpmanifacturing.vercel.app", "live": "preview" }
 ```
 
-To change the domain or path, edit that file and run the four build steps again. No page needs editing.
+- `live: "preview"`: the site Vercel serves today (the repository root) uses the preview address in canonical tags, social links, the sitemap and brochure links, so nothing points at a page that does not exist yet.
+- `dist/` is always built for `production_origin` + `base_path`.
+- **On launch day:** set `live` to `"production"`, rebuild (`site_build.py`, `build_og.py`, `build_brochure.py`, `build_prod.py`), deploy `dist/`, and put `deploy/preview-redirect/` on the preview project so old links forward page by page.
+
+To change the domain or path, edit that file and run the build steps again. No page needs editing. Social images are regenerated with `python .claude/build_og.py` (needs the local server on port 5500).
 
 ## 2. Host (choose one)
 

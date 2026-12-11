@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Book a DATUM Demo | Manufacturing ERP by SoluLab</title>
 <meta name="description" content="Book a 30-minute DATUM demo with a manufacturing specialist, focused on your industry, plants and challenges.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
-<style>
+<link rel="preload" href="/datum/manufacturing/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><style>
 :root{--navy:#14233C;--navy-2:#1E3254;--red:#C52242;--red-d:#A31B37;--red-soft:#FBE9ED;--pink:#FF8FA5;--bg:#F6F7FA;--line:#E2E6EE;--ink:#14233C;--muted:#5B6678}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
@@ -42,8 +40,11 @@ details.opt summary::after{content:"+";color:var(--red);font-size:20px;line-heig
 details.opt[open] summary::after{content:"–"}
 details.opt .grid{padding:4px 16px 16px}
 .attached{grid-column:1/-1;display:none;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.att-ok{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;color:var(--muted);cursor:pointer}
+.att-ok input{width:18px;height:18px;accent-color:var(--navy);margin:0}
 .attached b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.tz{font-size:12.5px;color:var(--muted);margin:6px 0 0}
 .consent{font-size:13px;color:var(--muted);margin-top:16px}
 .consent a{color:var(--navy);font-weight:600}
 .submit{margin-top:18px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:12px;background:var(--red);color:#fff;font:700 17px Inter,system-ui,sans-serif;padding:16px;cursor:pointer;min-height:54px;box-shadow:0 12px 30px rgba(197,34,66,.3)}
@@ -74,11 +75,15 @@ details.opt .grid{padding:4px 16px 16px}
 <meta property="og:title" content="Book a DATUM Demo | Manufacturing ERP by SoluLab">
 <meta property="og:description" content="Book a 30-minute DATUM demo with a manufacturing specialist, focused on your industry, plants and challenges.">
 <meta property="og:url" content="https://www.solulab.com/datum/manufacturing/book-a-demo">
-<meta property="og:image" content="https://www.solulab.com/datum/manufacturing/assets/img/og-image.png">
+<meta property="og:image" content="https://www.solulab.com/datum/manufacturing/assets/img/og/book.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Book a DATUM Demo | Manufacturing ERP by SoluLab">
 <link rel="canonical" href="https://www.solulab.com/datum/manufacturing/book-a-demo">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Book a DATUM Demo | Manufacturing ERP by SoluLab">
+<meta name="twitter:description" content="Book a 30-minute DATUM demo with a manufacturing specialist, focused on your industry, plants and challenges.">
+<meta name="twitter:image" content="https://www.solulab.com/datum/manufacturing/assets/img/og/book.jpg">
 <link rel="stylesheet" href="/datum/manufacturing/assets/site.css">
 <script src="/datum/manufacturing/assets/config.js" defer></script>
 <script src="/datum/manufacturing/assets/site.js" defer></script>
@@ -113,10 +118,13 @@ details.opt .grid{padding:4px 16px 16px}
         <div class="field" id="fl-name"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" maxlength="80" required><div class="err">Please enter your name.</div></div>
         <div class="field" id="fl-company"><label for="company">Company</label><input id="company" name="company" autocomplete="organization" maxlength="100" required><div class="err">Please enter your company.</div></div>
         <div class="field full" id="fl-email"><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="you@company.com" required><div class="err">Please enter a valid work email.</div></div>
-        <div class="attached" id="attached"><b>Attached to your request</b><span id="attachedTxt"></span></div>
+        <div class="attached" id="attached"><b>From your earlier results</b><span id="attachedTxt"></span><label class="att-ok"><input type="checkbox" id="attOk" checked> Share this with the specialist so the session is tailored to it</label></div>
         <details class="opt" id="opt">
           <summary>Add details to tailor the demo <i style="font-style:normal;font-weight:500;color:var(--muted)">(optional)</i></summary>
           <div class="grid">
+            <div class="field full" id="fl-when"><label for="when">Preferred time for the call</label>
+              <select id="when" name="when"><option value="">Any time that suits the specialist</option><option value="Morning (9am–12pm)">Morning (9am–12pm)</option><option value="Afternoon (12pm–4pm)">Afternoon (12pm–4pm)</option><option value="Late afternoon (4pm–6pm)">Late afternoon (4pm–6pm)</option></select>
+              <p class="tz" id="tz">Times are in your local timezone.</p></div>
             <div class="field"><label for="segment">Industry</label>
               <select id="segment" name="segment"><option value="">Select…</option><option value="auto">Automotive components</option><option value="machinery">Industrial machinery</option><option value="metal">Metal fabrication</option><option value="plastics">Plastics &amp; packaging</option><option value="electronics">Electrical &amp; electronics</option><option value="food">Food &amp; beverage</option><option value="chem">Chemicals &amp; pharma</option><option value="other">Other</option></select></div>
             <div class="field"><label for="role">Your role</label>
@@ -198,6 +206,20 @@ document.addEventListener('DOMContentLoaded',function(){
   var submitted=false;
   window.addEventListener('pagehide',function(){if(started&&!submitted)window.datumTrack&&datumTrack('booking_abandon',{from:fromPage,filled:['name','company','email'].filter(function(k){return $(k).value.trim()}).length})});
 
+  // Timezone: detected from the browser, shown to the visitor and sent with the request so sales can offer local slots
+  var TZ=(function(){
+    var z='',off='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+    var m=-new Date().getTimezoneOffset(),h=Math.floor(Math.abs(m)/60),mm=Math.abs(m)%60;off='GMT'+(m>=0?'+':'−')+h+(mm?':'+(mm<10?'0':'')+mm:'');
+    var ME=/^Asia\/(Dubai|Muscat|Riyadh|Qatar|Bahrain|Kuwait|Baghdad|Amman|Beirut|Damascus|Jerusalem|Tel_Aviv|Tehran|Aden)$|^Africa\/Cairo$|^Europe\/Istanbul$/;
+    var region=/^Asia\/(Dubai|Muscat)$/.test(z)?'UAE':ME.test(z)?'Middle East':/^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Indiana|Kentucky|Boise|Juneau|Sitka|Menominee|Nome|North_Dakota)|^Pacific\/Honolulu$|^US\//.test(z)?'USA':'';
+    return {zone:z,label:(z?z.replace(/_/g,' ')+' ':'')+'('+off+')',region:region};
+  })();
+  (function(){
+    var t=$('tz');if(!t)return;
+    var extra=TZ.region==='UAE'||TZ.region==='Middle East'?' Sessions run Monday to Friday; tell us in the notes if Sunday suits you better.':TZ.region==='USA'?' Sessions are available across US Eastern to Pacific business hours.':'';
+    t.textContent='Times are in your timezone: '+TZ.label+'.'+extra;
+  })();
+
   function valid(){
     var ok=true;
     [['name',function(v){return v.length>1}],['company',function(v){return v.length>1}],['email',function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)}]].forEach(function(r){
@@ -210,7 +232,7 @@ document.addEventListener('DOMContentLoaded',function(){
   function label(id){var s=$(id);return s.value?s.options[s.selectedIndex].text:''}
   function payload(){
     return {name:$('name').value.trim(),company:$('company').value.trim(),email:$('email').value.trim(),phone:$('phone').value.trim(),
-      industry:label('segment'),role:label('role'),challenge:label('challenge'),notes:$('notes').value.trim(),attached:note,
+      industry:label('segment'),role:label('role'),challenge:label('challenge'),preferred_time:$('when').value,timezone:TZ.label,region:TZ.region,notes:$('notes').value.trim(),attached:(note&&$('attOk').checked)?note:'',
       source_page:fromPage,landing_page:ctx.landing||'',utm_source:get('utm_source'),utm_medium:get('utm_medium'),utm_campaign:get('utm_campaign'),utm_content:get('utm_content')};
   }
   function showCalendar(p){
@@ -229,7 +251,7 @@ document.addEventListener('DOMContentLoaded',function(){
     $('f').style.display='none';$('cal').style.display='none';$('done').style.display='block';
     if(booked){$('doneTitle').textContent='You’re booked. See you soon.';$('doneTxt').textContent='A calendar invitation is on its way to your inbox.';}
     $('done').focus();window.scrollTo({top:0,behavior:'smooth'});
-    window.datumTrack&&datumTrack(booked?'meeting_booked':'booking_submitted',{from:fromPage});
+    window.datumTrack&&datumTrack(booked?'meeting_booked':'consultation_request_submitted',{from:fromPage,region:TZ.region,preferred_time:$('when').value||'any'});
   }
   var sent=false;
   // Duplicate guard: the same email within 24 hours is not sent twice
@@ -250,10 +272,10 @@ document.addEventListener('DOMContentLoaded',function(){
     var after=function(){ if(!(C.bookingCalendarUrl&&showCalendar(p)))finish(false); };
     if(C.web3formsKey){
       // Readable field names in the email; empty fields are left out
-      var LBL={name:'Name',company:'Company',email:'Work email',phone:'Phone',industry:'Industry',role:'Role',challenge:'Main challenge',
+      var LBL={name:'Name',company:'Company',email:'Work email',phone:'Phone',industry:'Industry',role:'Role',challenge:'Main challenge',preferred_time:'Preferred time',timezone:'Visitor timezone',region:'Visitor region',
         notes:'Notes from visitor',attached:'Attached context',source_page:'Booked from page',landing_page:'First page visited',
         utm_source:'UTM source',utm_medium:'UTM medium',utm_campaign:'UTM campaign',utm_content:'UTM content'};
-      var body={access_key:C.web3formsKey,subject:'DATUM demo request: '+p.company+' ('+p.name+')',from_name:'DATUM website',
+      var body={access_key:C.web3formsKey,subject:'DATUM consultation request: '+p.company+' ('+p.name+')'+(p.region?' · '+p.region:''),from_name:'DATUM website',
         replyto:p.email,botcheck:''};
       Object.keys(LBL).forEach(function(k){if(p[k])body[LBL[k]]=p[k]});
       fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)})

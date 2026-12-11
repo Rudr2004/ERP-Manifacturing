@@ -5,10 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Manufacturing ERP for CEOs, CFOs, Operations, Plant, Supply Chain, Quality & IT | DATUM by SoluLab</title>
 <meta name="description" content="What DATUM manufacturing ERP does for each leader: the CEO, CFO, COO, plant head, supply chain head, quality head and CIO. Daily view, alerts, AI questions and KPIs by role.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
-<style>
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><style>
 :root{
   --navy:#14233C; --navy-2:#1E3254; --navy-3:#2A4270;
   --red:#C52242; --red-d:#A31B37; --red-soft:#FBE9ED;
@@ -165,12 +162,16 @@ table.cm tr.cur td:first-child{box-shadow:inset 3px 0 0 var(--red)}
 <meta property="og:site_name" content="DATUM by SoluLab">
 <meta property="og:title" content="Manufacturing ERP for CEOs, CFOs, Operations, Plant, Supply Chain, Quality & IT | DATUM by SoluLab">
 <meta property="og:description" content="What DATUM manufacturing ERP does for each leader: the CEO, CFO, COO, plant head, supply chain head, quality head and CIO. Daily view, alerts, AI questions and KPIs by role.">
-<meta property="og:url" content="https://www.solulab.com/datum/manufacturing/roles">
-<meta property="og:image" content="https://www.solulab.com/datum/manufacturing/assets/img/og-image.png">
+<meta property="og:url" content="https://erpmanifacturing.vercel.app/roles">
+<meta property="og:image" content="https://erpmanifacturing.vercel.app/assets/img/og/roles.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<link rel="canonical" href="https://www.solulab.com/datum/manufacturing/roles">
+<meta property="og:image:alt" content="Manufacturing ERP for CEOs, CFOs, Operations, Plant, Supply Chain, Quality & IT | DATUM by SoluLab">
+<link rel="canonical" href="https://erpmanifacturing.vercel.app/roles">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Manufacturing ERP for CEOs, CFOs, Operations, Plant, Supply Chain, Quality & IT | DATUM by SoluLab">
+<meta name="twitter:description" content="What DATUM manufacturing ERP does for each leader: the CEO, CFO, COO, plant head, supply chain head, quality head and CIO. Daily view, alerts, AI questions and KPIs by role.">
+<meta name="twitter:image" content="https://erpmanifacturing.vercel.app/assets/img/og/roles.jpg">
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/config.js" defer></script>
 <script src="/assets/site.js" defer></script>
@@ -212,7 +213,7 @@ table.cm tr.cur td:first-child{box-shadow:inset 3px 0 0 var(--red)}
 
 <section class="cta-band" id="book"><div class="cb-in">
   <div><span class="cb-eyebrow">Tailored demo</span><h2>A demo built around <span id="bookRole">your role</span>.</h2>
-  <p>In a personalised session, our manufacturing ERP specialists cover your biggest margin, production and inventory challenges, the DATUM workflows for your segment, where you could save, and a recommended way to implement.</p></div>
+  <p>Identify cost-saving opportunities, production bottlenecks and relevant ERP solutions in a personalised 30-minute session with our manufacturing specialists.</p></div>
   <div class="cb-act"><a class="cb-btn" id="cbBtn" href="/book-a-demo?from=roles" data-track="cta_band">Book a Demo <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   <ul><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>30 minutes</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>No obligation</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>Personalised to your business</li></ul></div>
 </div></section>
@@ -466,7 +467,7 @@ function reveal(){$('pick').scrollIntoView({behavior:'smooth',block:'start'})}
 
 // Deep links: /roles#cfo or /roles?role=cfo, on load and whenever the hash changes
 (function(){
-  const DL_ALIAS={ceo:'ceo',md:'ceo','managing-director':'ceo',owner:'ceo',cfo:'cfo',finance:'cfo',coo:'coo',operations:'coo',plant:'plant','plant-head':'plant','plant-manager':'plant',supply:'supply','supply-chain':'supply',procurement:'supply',purchasing:'supply',quality:'quality','quality-head':'quality',cio:'cio',it:'cio',cto:'cio'};
+  const DL_ALIAS={ceo:'ceo',md:'ceo','managing-director':'ceo',owner:'ceo',cfo:'cfo',finance:'cfo',coo:'coo',operations:'coo',plant:'plant','plant-head':'plant','plant-manager':'plant',supply:'supply','supply-chain':'supply',procurement:'supply',purchasing:'supply',quality:'quality','quality-head':'quality',cio:'cio',it:'cio',cto:'cio','production-manager':'plant','head-of-operations':'coo','quality-manager':'quality','it-head':'cio','general-manager':'ceo',founder:'ceo'};
   const dl=x=>{x=decodeURIComponent(x||'').toLowerCase().trim();return DL_ALIAS[x]||x};
   const h=dl(location.hash.slice(1));
   const q=dl(new URLSearchParams(location.search).get('role'));

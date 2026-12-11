@@ -6,10 +6,16 @@
     params = params || {};
     params.page = location.pathname;
     if (BOT) return;
+    // Milestone events count once per page view, even if a visitor repeats the action
+    if (ONCE.test(name)) { var dk = name + '|' + (params.video || params.tool || ''); if (SEEN[dk]) return; SEEN[dk] = 1; }
+    // Attribution on every event: campaign parameters, first landing page and chosen context
+    var cx = window.datumContext || {};
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'landing', 'segment', 'role', 'challenge'].forEach(function (k) { if (cx[k] && params[k] == null) params[k] = cx[k]; });
     if (INTERNAL) params.traffic_type = 'internal';
     window.dataLayer.push(Object.assign({ event: name }, params));
     if (typeof window.gtag === 'function') window.gtag('event', name, params);
   }
+  var ONCE = /^(campaign_landing|demo_start|demo_complete|assessment_start|assessment_complete|roi_completed|video_start|video_complete|booking_start|meeting_booked|consultation_request_submitted)$/, SEEN = {};
   window.datumTrack = track;
 
   // Traffic that should not count as conversions: automated browsers and link scanners, plus internal visits.
@@ -113,7 +119,13 @@
     document.addEventListener('click', function (e) { var n = e.target.closest('#tourNext'); if (n && /Finish/.test(n.textContent)) first('demo_complete', { via: 'tour' }); }, true);
   }
   if (/roi-calculator$/.test(path)) {
-    document.addEventListener('input', function (e) { if (e.target.closest('input[id^="i-"]')) first('roi_used'); }, true);
+    // Completed = the visitor tailored at least three inputs to their plant, or produced the report
+    var touched = {};
+    document.addEventListener('input', function (e) {
+      var i = e.target.closest('input[id^="i-"]'); if (!i) return; first('roi_used'); touched[i.id] = 1;
+      if (Object.keys(touched).length >= 3) first('roi_completed', { inputs_changed: Object.keys(touched).length });
+    }, true);
+    window.addEventListener('beforeprint', function () { track('roi_report', { inputs_changed: Object.keys(touched).length }); first('roi_completed', { via: 'report' }); });
     document.addEventListener('click', function (e) { var c = e.target.closest('[data-cur]'); if (c) track('roi_currency', { currency: c.dataset.cur }); }, true);
   }
   if (/readiness-assessment$/.test(path)) {
@@ -234,5 +246,12 @@
     }
   });
 
+  // Campaign landing: on the page a tagged link opens, once per campaign per visit (reloads and internal clicks don't repeat it)
+  try {
+    if (qs.get('utm_source') || qs.get('utm_campaign')) {
+      var ck = [qs.get('utm_source'), qs.get('utm_medium'), qs.get('utm_campaign'), qs.get('utm_content')].join('|');
+      if (sessionStorage.getItem('datum_cl') !== ck) { sessionStorage.setItem('datum_cl', ck); track('campaign_landing', { landing_hash: location.hash.slice(0, 60) }); }
+    }
+  } catch (e) {}
   track('page_view_context', { segment: saved.segment || '', role: saved.role || '', utm_campaign: saved.utm_campaign || '' });
 })();

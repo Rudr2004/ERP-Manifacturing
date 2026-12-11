@@ -5,10 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Manufacturing ERP ROI Calculator | DATUM by SoluLab</title>
 <meta name="description" content="Estimate annual savings, one-time inventory cash release and payback of an AI-powered manufacturing ERP, with transparent, adjustable assumptions.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
-<style>
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><style>
 :root{
   --navy:#14233C; --navy-2:#1E3254; --navy-3:#2A4270;
   --red:#C52242; --red-d:#A31B37; --red-soft:#FBE9ED;
@@ -150,6 +147,11 @@ section{padding:88px 0}
 }
 
 /* Printable report: only #printReport is shown */
+.rep-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+  .rep-row span{font-size:13px;color:var(--muted);flex:1 1 220px}
+  .rep-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:10px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font:inherit;font-weight:700;font-size:14.5px;cursor:pointer}
+  .rep-btn:hover{background:var(--navy);color:#fff}
+  .rep-btn .ic{width:18px;height:18px}
 @media print{
   @page{margin:16mm}
   body>*:not(#printReport){display:none!important}
@@ -182,12 +184,16 @@ section{padding:88px 0}
 <meta property="og:site_name" content="DATUM by SoluLab">
 <meta property="og:title" content="Manufacturing ERP ROI Calculator | DATUM by SoluLab">
 <meta property="og:description" content="Estimate annual savings, one-time inventory cash release and payback of an AI-powered manufacturing ERP, with transparent, adjustable assumptions.">
-<meta property="og:url" content="https://www.solulab.com/datum/manufacturing/roi-calculator">
-<meta property="og:image" content="https://www.solulab.com/datum/manufacturing/assets/img/og-image.png">
+<meta property="og:url" content="https://erpmanifacturing.vercel.app/roi-calculator">
+<meta property="og:image" content="https://erpmanifacturing.vercel.app/assets/img/og/roi.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<link rel="canonical" href="https://www.solulab.com/datum/manufacturing/roi-calculator">
+<meta property="og:image:alt" content="Manufacturing ERP ROI Calculator | DATUM by SoluLab">
+<link rel="canonical" href="https://erpmanifacturing.vercel.app/roi-calculator">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Manufacturing ERP ROI Calculator | DATUM by SoluLab">
+<meta name="twitter:description" content="Estimate annual savings, one-time inventory cash release and payback of an AI-powered manufacturing ERP, with transparent, adjustable assumptions.">
+<meta name="twitter:image" content="https://erpmanifacturing.vercel.app/assets/img/og/roi.jpg">
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/config.js" defer></script>
 <script src="/assets/site.js" defer></script>
@@ -276,6 +282,7 @@ section{padding:88px 0}
               <div class="chart-wrap" id="chart"></div>
               <div class="legend"><span><i style="background:var(--navy)"></i>Annual savings</span><span><i style="background:#B9C2D3"></i>Investment &amp; running cost</span><span><i style="background:var(--red)"></i>Cumulative net value</span></div>
               <div class="tbl-x"><table class="yr-tbl" id="yrTbl"></table></div>
+              <div class="rep-row"><button type="button" class="rep-btn" id="repBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download ROI report (PDF)</button><span>Opens the print dialog with a formatted report of your inputs and results. Choose “Save as PDF”.</span></div>
             </div>
           </div>
         </div>
@@ -300,7 +307,7 @@ section{padding:88px 0}
 
 <section class="cta-band" id="book"><div class="cb-in">
   <div><span class="cb-eyebrow">ROI review</span><h2>Turn this estimate into a business case your board will sign.</h2>
-  <p>In a personalised session, our manufacturing ERP specialists cover your biggest margin, production and inventory challenges, the DATUM workflows for your segment, where you could save, and a recommended way to implement.</p></div>
+  <p>Identify cost-saving opportunities, production bottlenecks and relevant ERP solutions in a personalised 30-minute session with our manufacturing specialists.</p></div>
   <div class="cb-act"><a class="cb-btn" id="bookBtn" href="/book-a-demo?from=roi" data-track="cta_band">Book a Demo <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   <ul><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>30 minutes</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>No obligation</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>Personalised to your business</li></ul></div>
 </div></section>
@@ -555,6 +562,7 @@ document.querySelectorAll('.scen button').forEach(b=>b.addEventListener('click',
 NUM.concat('company').forEach(k=>$('i-'+k).addEventListener('input',update));
 
 window.addEventListener('beforeprint',buildReport);
+document.getElementById('repBtn').addEventListener('click',()=>{buildReport();window.print()});
 function applyParams(){
   const q=new URLSearchParams(location.search);
   if(q.get('cur'))setCur(q.get('cur'),false);

@@ -1,6 +1,7 @@
 {
-  "_comment": "Where the DATUM site lives. Change here, then run: python .claude/site_build.py && python .claude/build_prod.py && python .claude/build_brochure.py",
+  "_comment": "Where the DATUM site lives. 'live' picks the address used for canonical/OG/sitemap/brochure links in the root build that Vercel serves today: 'preview' = preview_origin, 'production' = production_origin + base_path. build_prod.py always targets production. Change here, then run: python .claude/site_build.py && python .claude/build_brochure.py && python .claude/build_prod.py",
   "production_origin": "https://www.solulab.com",
   "base_path": "/datum/manufacturing",
-  "preview_origin": "https://erpmanifacturing.vercel.app"
+  "preview_origin": "https://erpmanifacturing.vercel.app",
+  "live": "preview"
 }
